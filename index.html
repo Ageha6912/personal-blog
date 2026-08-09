@@ -3,28 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#f5f6fa">
+    <meta name="theme-color" content="#f6f3ee">
     <title>过江伟 - 个人博客</title>
     <style>
         /* ==========================================
            主题变量：浅色（默认）
            ========================================== */
         :root {
-            --bg: #f5f6fa;
-            --surface: #ffffff;
-            --card-bg: rgba(255, 255, 255, 0.82);
-            --text: #1f2333;
-            --text-secondary: #71798f;
-            --accent: #6d5df6;
-            --accent-2: #22b8e0;
-            --accent-light: #eceafe;
-            --border: #e6e8f0;
-            --glow-1: rgba(109, 93, 246, 0.14);
-            --glow-2: rgba(34, 184, 224, 0.12);
-            --particle-1: 109, 93, 246;
-            --particle-2: 34, 184, 224;
-            --shadow: 0 1px 3px rgba(30, 30, 60, 0.06), 0 1px 2px rgba(30, 30, 60, 0.04);
-            --shadow-lg: 0 12px 40px rgba(30, 30, 60, 0.10);
+            --bg: #f6f3ee;
+            --surface: #fdfcf9;
+            --card-bg: rgba(253, 252, 248, 0.85);
+            --text: #262b26;
+            --text-secondary: #7a7870;
+            --accent: #3d7dd8;
+            --accent-2: #e26fa5;
+            --accent-light: #e3edfa;
+            --border: #e9e3d8;
+            --glow-1: rgba(61, 125, 216, 0.14);
+            --glow-2: rgba(226, 111, 165, 0.14);
+            --particle-1: 61, 125, 216;
+            --particle-2: 226, 111, 165;
+            --shadow: 0 1px 3px rgba(60, 55, 45, 0.06), 0 1px 2px rgba(60, 55, 45, 0.04);
+            --shadow-lg: 0 12px 40px rgba(60, 55, 45, 0.10);
             --radius: 14px;
             --max-width: 760px;
             --transition: 0.25s ease;
@@ -33,20 +33,20 @@
         /* ============================================
         主题变量：深色（通过 html 上的 data-theme 属性切换）
         ============================================ */
-        [data-theme="dark"] {
-            --bg: #0c101d;
-            --surface: #171d31;
-            --card-bg: rgba(23, 29, 49, 0.92);
-            --text: #f3f5fc;
-            --text-secondary: #c6cfdf;
-            --accent: #8b84f2;
-            --accent-2: #2dd4ee;
-            --accent-light: #232b4a;
-            --border: #2a3350;
-            --glow-1: rgba(139, 132, 242, 0.10);
-            --glow-2: rgba(45, 212, 238, 0.08);
-            --particle-1: 139, 132, 242;
-            --particle-2: 45, 212, 238;
+[data-theme="dark"] {
+            --bg: #14120c;
+            --surface: #1e1b14;
+            --card-bg: rgba(30, 27, 20, 0.92);
+            --text: #f5f0e7;
+            --text-secondary: #cbbfa9;
+            --accent: #6aa7f0;
+            --accent-2: #f28cb8;
+            --accent-light: #263752;
+            --border: #38332a;
+            --glow-1: rgba(106, 167, 240, 0.14);
+            --glow-2: rgba(242, 140, 184, 0.13);
+            --particle-1: 106, 167, 240;
+            --particle-2: 242, 140, 184;
             --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
             --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
         }
@@ -866,7 +866,7 @@
             const ctx = canvas.getContext('2d');
             let W = 0, H = 0, DPR = 1;
             let particles = [];
-            let colorCache = { p1: [109, 93, 246], p2: [34, 184, 224] };
+            let colorCache = { p1: [61, 125, 216], p2: [226, 111, 165] };
             let color = colorCache;
             /* 鼠标/手指位置（屏幕坐标，未乘 DPR） */
             const pointer = { x: -9999, y: -9999 };
@@ -989,7 +989,7 @@
                     const dm2 = dxm * dxm + dym * dym;
                     if (dm2 < MOUSE_RANGE * MOUSE_RANGE) {
                         const alpha = (1 - Math.sqrt(dm2) / MOUSE_RANGE) * 0.55;
-                        ctx.strokeStyle = `rgba(139, 132, 242, ${alpha})`;
+                        ctx.strokeStyle = `rgba(106, 167, 240, ${alpha})`;
                         ctx.beginPath();
                         ctx.moveTo(px * DPR, py * DPR);
                         ctx.lineTo(a.x * DPR, a.y * DPR);
@@ -1119,7 +1119,7 @@ id: 4,
             themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
             /* 移动端浏览器顶部状态栏颜色跟随主题（meta[name=theme-color]） */
             const meta = document.querySelector('meta[name="theme-color"]');
-            if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c101d' : '#f5f6fa');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#14120c' : '#f6f3ee');
         }
 
         const savedTheme = localStorage.getItem('theme');
