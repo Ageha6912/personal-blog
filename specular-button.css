@@ -1,0 +1,26 @@
+/* ============================================================
+ SpecularButton（React Bits 组件原生移植）
+ 只叠加效果层，不改动按钮原有的外观（圆角、填充、图标等）。
+ 高光颜色跟随主题：--spec-line 高光色，--spec-base 静态描边色。
+============================================================ */
+.specular-button {
+    --spec-line: var(--accent);
+    --spec-base: var(--border);
+}
+
+/* 宿主定位由 JS 处理：仅在元素自身 position 为 static 时才设为 relative，
+   避免覆盖 back-top 等已有的 fixed / relative 定位 */
+
+/* 画布从按钮边缘外扩 PAD=20px，让辉光可以溢出到边缘外 */
+.specular-button__fx {
+    position: absolute;
+    inset: -20px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.specular-button__fx canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
