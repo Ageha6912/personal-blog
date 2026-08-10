@@ -83,6 +83,8 @@ void main() {
     function init(btn) {
         if (btn.__specular) return;
         if (!window.WebGL2RenderingContext) return;
+        /* 触屏设备：无悬停概念，指针跟随高光在滚动/点按时会异常显形，直接跳过 */
+        if (window.matchMedia && matchMedia('(pointer: coarse)').matches) return;
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         /* fx 层需要定位参照：仅在元素自身是 static 时改为 relative，

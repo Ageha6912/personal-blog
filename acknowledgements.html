@@ -348,42 +348,25 @@
         .chroma-info .handle { grid-column: 2; grid-row: 1; align-self: end; text-align: right; font-size: 0.85rem; }
         .chroma-info .role { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 0.85rem; }
 
-        .chroma-overlay {
+        /* 灰度克隆层：整网格的静态灰度副本，mask 在光标处"挖洞"露出底层彩色。
+           常驻显示、无状态切换、无 backdrop-filter —— 滚动与进出场都不会闪烁。
+           --r（光圈半径）由 JS 用 gsap 在 0↔radius 间动画，实现聚光灯开启/淡回灰度 */
+        .chroma-ghost {
             position: absolute;
             inset: 0;
             pointer-events: none;
             z-index: 3;
-            backdrop-filter: grayscale(1) brightness(0.78);
-            -webkit-backdrop-filter: grayscale(1) brightness(0.78);
-            background: rgba(0, 0, 0, 0.001);
+            filter: grayscale(1) brightness(0.84);
             mask-image: radial-gradient(circle var(--r) at var(--x) var(--y),
-                transparent 0%, transparent 15%, rgba(0, 0, 0, 0.1) 30%,
-                rgba(0, 0, 0, 0.22) 45%, rgba(0, 0, 0, 0.35) 60%,
-                rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.68) 88%, white 100%);
+                transparent 0%, transparent 52%, rgba(0, 0, 0, 0.35) 68%, #000 80%);
             -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y),
-                transparent 0%, transparent 15%, rgba(0, 0, 0, 0.1) 30%,
-                rgba(0, 0, 0, 0.22) 45%, rgba(0, 0, 0, 0.35) 60%,
-                rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.68) 88%, white 100%);
+                transparent 0%, transparent 52%, rgba(0, 0, 0, 0.35) 68%, #000 80%);
         }
 
-        .chroma-fade {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            z-index: 4;
-            backdrop-filter: grayscale(1) brightness(0.78);
-            -webkit-backdrop-filter: grayscale(1) brightness(0.78);
-            background: rgba(0, 0, 0, 0.001);
-            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y),
-                white 0%, white 15%, rgba(255, 255, 255, 0.9) 30%,
-                rgba(255, 255, 255, 0.78) 45%, rgba(255, 255, 255, 0.65) 60%,
-                rgba(255, 255, 255, 0.5) 75%, rgba(255, 255, 255, 0.32) 88%, transparent 100%);
-            -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y),
-                white 0%, white 15%, rgba(255, 255, 255, 0.9) 30%,
-                rgba(255, 255, 255, 0.78) 45%, rgba(255, 255, 255, 0.65) 60%,
-                rgba(255, 255, 255, 0.5) 75%, rgba(255, 255, 255, 0.32) 88%, transparent 100%);
-            opacity: 1;
-            transition: opacity 0.25s ease;
+        /* 触屏设备：无光标聚光灯，隐藏克隆层，照片静态黑白 */
+        @media (hover: none), (pointer: coarse) {
+            .chroma-ghost { display: none !important; }
+            .chroma-grid .chroma-img-wrapper img { filter: grayscale(1) brightness(0.84) !important; }
         }
 
         /* ========== 页脚 ========== */
@@ -804,10 +787,16 @@
                 const radius = 240, damping = 0.45, fadeOut = 0.6, ease = 'power3.out';
                 const useGsap = typeof gsap !== 'undefined';
 
-                root.style.setProperty('--r', radius + 'px');
-                const fadeEl = document.createElement('div');
-                fadeEl.className = 'chroma-fade';
-                root.appendChild(fadeEl);
+                /* 聚光灯光圈：静止时 r=0（整体灰度），进入 r=radius（彩色洞打开），离开收回 0 */
+                const spot = { r: 0 };
+                let ghost = null;
+                const setR = () => {
+                    const v = Math.max(0, spot.r);
+                    root.style.setProperty('--r', v + 'px');
+                    /* 半径≈0 时 mask 为退化渐变（各浏览器渲染不一），直接关闭 mask 保证整层灰度 */
+                    if (ghost) ghost.style.maskImage = v < 1 ? 'none' : '';
+                };
+                setR();
 
                 items.forEach((c) => {
                     const card = document.createElement('article');
@@ -840,9 +829,12 @@
                     root.appendChild(card);
                 });
 
-                const overlay = document.createElement('div');
-                overlay.className = 'chroma-overlay';
-                root.appendChild(overlay);
+                /* 灰度克隆层：与真实网格同布局的静态副本，覆盖其上做"洞式"聚光灯 */
+                ghost = root.cloneNode(true);
+                ghost.removeAttribute('id');
+                ghost.className = 'chroma-grid chroma-ghost';
+                ghost.querySelectorAll('.chroma-ghost').forEach(n => n.remove());
+                root.appendChild(ghost);
 
                 const pos = { x: 0, y: 0 };
                 const rect0 = root.getBoundingClientRect();
@@ -877,19 +869,40 @@
                     }
                 };
 
+                /* rAF 衰减补间（无 gsap 时的降级） */
+                let rafTween = 0;
+                const tweenSpot = (to, dur) => {
+                    if (useGsap) {
+                        gsap.to(spot, { r: to, duration: dur, ease, onUpdate: setR, overwrite: true });
+                        return;
+                    }
+                    if (rafTween) cancelAnimationFrame(rafTween);
+                    const from = spot.r, t0 = performance.now();
+                    const step = (now) => {
+                        const t = Math.min((now - t0) / (dur * 1000), 1);
+                        spot.r = from + (to - from) * (1 - Math.pow(1 - t, 3));
+                        setR();
+                        if (t < 1) rafTween = requestAnimationFrame(step);
+                    };
+                    rafTween = requestAnimationFrame(step);
+                };
+
+                root.addEventListener('pointerenter', () => {
+                    if (matchMedia('(pointer: coarse)').matches) return;
+                    tweenSpot(radius, 0.5);
+                });
+
                 root.addEventListener('pointermove', (e) => {
                     const r = root.getBoundingClientRect();
                     moveTo(e.clientX - r.left, e.clientY - r.top);
-                    if (useGsap) gsap.to(fadeEl, { opacity: 0, duration: 0.25, overwrite: true });
-                    else fadeEl.style.opacity = '0';
                 });
 
                 root.addEventListener('pointerleave', () => {
-                    if (useGsap) gsap.to(fadeEl, { opacity: 1, duration: fadeOut, overwrite: true });
-                    else fadeEl.style.opacity = '1';
+                    tweenSpot(0, fadeOut);
                 });
 
-                root.querySelectorAll('.chroma-card').forEach(card => {
+                /* 卡片级光标聚光灯只绑定真实卡片（:scope 排除克隆层） */
+                root.querySelectorAll(':scope > .chroma-card').forEach(card => {
                     card.addEventListener('mousemove', (e) => {
                         const r = card.getBoundingClientRect();
                         card.style.setProperty('--mouse-x', (e.clientX - r.left) + 'px');

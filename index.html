@@ -2105,6 +2105,9 @@ id: 4,
         (function () {
             const btn = document.getElementById('backTop');
             if (!btn || !window.THREE) return;
+            /* 触屏设备：透镜的 transmission 折射在移动 GPU 上可能渲染成暗块/黑块，
+               且移动端没有指针跟随场景，直接降级为普通圆钮 */
+            if (window.matchMedia && matchMedia('(pointer: coarse)').matches) return;
             const host = btn.querySelector('.fluid-glass-host');
             if (!host) return;
             const THREE = window.THREE;
