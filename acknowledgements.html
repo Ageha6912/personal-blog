@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ececee">
+    <title>致谢 - 过江伟的个人博客</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        /* ==========================================
+           主题变量：浅色（默认）
+           ========================================== */
+        :root {
+            --bg: #ececee;
+            --surface: #f7f7f8;
+            --card-bg: rgba(247, 247, 248, 0.85);
+            --text: #262b26;
+            --text-secondary: #7a7870;
+            --accent: #3d7dd8;
+            --accent-2: #e26fa5;
+            --accent-light: #e3edfa;
+            --border: #dddddf;
+            --glow-1: rgba(61, 125, 216, 0.14);
+            --glow-2: rgba(226, 111, 165, 0.14);
+            --particle-1: 61, 125, 216;
+            --particle-2: 226, 111, 165;
+            --shadow: 0 1px 3px rgba(60, 55, 45, 0.06), 0 1px 2px rgba(60, 55, 45, 0.04);
+            --shadow-lg: 0 12px 40px rgba(60, 55, 45, 0.10);
+            --radius: 14px;
+            --max-width: 760px;
+            --transition: 0.25s ease;
+        }
+
+        /* ============================================
+         主题变量：深色（通过 html 上的 data-theme 属性切换）
+        ============================================ */
+        [data-theme="dark"] {
+            --bg: #14120c;
+            --surface: #1e1b14;
+            --card-bg: rgba(30, 27, 20, 0.92);
+            --text: #f5f0e7;
+            --text-secondary: #cbbfa9;
+            --accent: #6aa7f0;
+            --accent-2: #f28cb8;
+            --accent-light: #263752;
+            --border: #38332a;
+            --glow-1: rgba(106, 167, 240, 0.14);
+            --glow-2: rgba(242, 140, 184, 0.13);
+            --particle-1: 106, 167, 240;
+            --particle-2: 242, 140, 184;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        /* ========== 全局 ========== */
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            overscroll-behavior-y: none;
+            transition: background 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        a, button, .theme-toggle, .menu-btn, .back-top {
+            touch-action: manipulation;
+        }
+
+        /* 动态粒子背景（漂浮的发光小点） */
+        #particleBg {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        main { position: relative; z-index: 1; }
+
+        /* ========== 加载动画 ========== */
+        .loader {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+        }
+        .loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-ring {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-right-color: var(--accent-2);
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ========== 滚动进度条 ========== */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            z-index: 300;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        }
+
+        /* ========== 导航栏 ========== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg);
+            background: color-mix(in srgb, var(--bg) 82%, transparent);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 52px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .logo span { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 26px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .nav-links a {
+            position: relative;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color var(--transition);
+            padding: 4px 0;
+        }
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            inset: -10px -8px;
+            border-radius: 8px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -2px;
+            width: 100%;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: var(--accent); }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { transform: scaleX(1); }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .menu-btn span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text);
+            border-radius: 2px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .menu-btn.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .menu-btn.active span:nth-child(2) { opacity: 0; }
+        .menu-btn.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+        .theme-toggle {
+            background: none;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 1rem;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition);
+        }
+        .theme-toggle:hover {
+            border-color: var(--accent);
+            transform: rotate(20deg) scale(1.08);
+        }
+
+        /* ========== 主容器 ========== */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========== 分区标题 ========== */
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        section { padding: 40px 0 60px; }
+        .page-section { padding-top: 56px; }
+
+        /* ========== 致谢：ChromaGrid 照片墙（React Bits ChromaGrid 原生 JS 移植，依赖 gsap） ========== */
+        .thanks-intro {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin: -14px 0 28px;
+        }
+
+        .chroma-grid {
+            position: relative;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem;
+            max-width: 100%;
+            box-sizing: border-box;
+            --x: 50%;
+            --y: 50%;
+            --r: 300px;
+        }
+
+        @media (max-width: 768px) {
+            .chroma-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+        }
+        @media (max-width: 480px) {
+            .chroma-grid { grid-template-columns: 1fr; gap: 0.75rem; }
+        }
+
+        .chroma-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: border-color 0.3s ease;
+            background: var(--card-gradient);
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+            --spotlight-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .chroma-card:hover { border-color: var(--card-border); }
+
+        .chroma-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), var(--spotlight-color), transparent 70%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 2;
+        }
+        .chroma-card:hover::before { opacity: 1; }
+
+        .chroma-img-wrapper {
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            padding: 7px;
+            box-sizing: border-box;
+            background: transparent;
+            transition: background 0.3s ease;
+        }
+        .chroma-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 9px;
+            display: block;
+        }
+
+        .chroma-info {
+            position: relative;
+            z-index: 1;
+            padding: 0.6rem 0.8rem;
+            color: #fff;
+            font-family: system-ui, sans-serif;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            row-gap: 0.25rem;
+            column-gap: 0.75rem;
+        }
+        .chroma-info .role,
+        .chroma-info .handle { color: #aaa; }
+        .chroma-info h3.name { margin: 0; font-size: 1rem; line-height: 1.25; align-self: end; }
+        .chroma-info .handle { grid-column: 2; grid-row: 1; align-self: end; text-align: right; font-size: 0.85rem; }
+        .chroma-info .role { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 0.85rem; }
+
+        .chroma-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            backdrop-filter: grayscale(1) brightness(0.78);
+            -webkit-backdrop-filter: grayscale(1) brightness(0.78);
+            background: rgba(0, 0, 0, 0.001);
+            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y),
+                transparent 0%, transparent 15%, rgba(0, 0, 0, 0.1) 30%,
+                rgba(0, 0, 0, 0.22) 45%, rgba(0, 0, 0, 0.35) 60%,
+                rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.68) 88%, white 100%);
+            -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y),
+                transparent 0%, transparent 15%, rgba(0, 0, 0, 0.1) 30%,
+                rgba(0, 0, 0, 0.22) 45%, rgba(0, 0, 0, 0.35) 60%,
+                rgba(0, 0, 0, 0.5) 75%, rgba(0, 0, 0, 0.68) 88%, white 100%);
+        }
+
+        .chroma-fade {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 4;
+            backdrop-filter: grayscale(1) brightness(0.78);
+            -webkit-backdrop-filter: grayscale(1) brightness(0.78);
+            background: rgba(0, 0, 0, 0.001);
+            mask-image: radial-gradient(circle var(--r) at var(--x) var(--y),
+                white 0%, white 15%, rgba(255, 255, 255, 0.9) 30%,
+                rgba(255, 255, 255, 0.78) 45%, rgba(255, 255, 255, 0.65) 60%,
+                rgba(255, 255, 255, 0.5) 75%, rgba(255, 255, 255, 0.32) 88%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y),
+                white 0%, white 15%, rgba(255, 255, 255, 0.9) 30%,
+                rgba(255, 255, 255, 0.78) 45%, rgba(255, 255, 255, 0.65) 60%,
+                rgba(255, 255, 255, 0.5) 75%, rgba(255, 255, 255, 0.32) 88%, transparent 100%);
+            opacity: 1;
+            transition: opacity 0.25s ease;
+        }
+
+        /* ========== 页脚 ========== */
+        .footer {
+            text-align: center;
+            padding: 32px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ========== 回到顶部 ========== */
+        .back-top {
+            position: fixed;
+            right: 22px;
+            bottom: 24px;
+            z-index: 90;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--accent);
+            cursor: pointer;
+            background: transparent;
+            color: var(--accent);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 22px var(--glow-1);
+        }
+        .back-top.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .back-top:hover { transform: translateY(-3px); }
+
+        /* ========== 滚动出现动画 ========== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* ========== 响应式（移动端） ========== */
+        @media (max-width: 640px) {
+            .nav-inner, .container { padding: 0 18px; }
+
+            .nav-links {
+                position: fixed;
+                top: 52px;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                backdrop-filter: blur(12px);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 16px;
+                border-bottom: 1px solid var(--border);
+                transform: translateY(-120%);
+                transition: transform 0.3s ease;
+                box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+            }
+            .nav-links.open { transform: translateY(0); }
+            .menu-btn { display: flex; }
+
+            /* 照片墙：移动端变为单列 */
+            .thanks-grid { grid-template-columns: 1fr; gap: 18px; }
+            .thanks-card { padding: 12px; }
+            .thanks-name { font-size: 0.9rem; }
+
+            .section-title { font-size: 1.25rem; margin-bottom: 24px; }
+            section { padding: 28px 0 40px; }
+
+            .back-top { right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+        }
+
+        /* 触屏设备：屏蔽桌面端悬停动画 */
+        @media (hover: none), (pointer: coarse) {
+            .thanks-card:hover,
+            .theme-toggle:hover {
+                transform: none;
+                box-shadow: none;
+                border-color: var(--border);
+                color: var(--text-secondary);
+            }
+        }
+
+        /* 桌面端大屏也适当收紧 */
+        @media (min-width: 1600px) {
+            .container, .nav-inner { max-width: 860px; }
+        }
+
+        /* 尊重系统的"减少动态效果"设置 */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    <!-- SpecularButton 高光描边效果 -->
+    <link rel="stylesheet" href="specular-button.css">
+</head>
+<body>
+
+    <!-- ==================== 加载动画 ==================== -->
+    <div class="loader" id="loader">
+        <div class="loader-ring"></div>
+    </div>
+
+    <!-- ==================== 滚动进度条 ==================== -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ==================== 动态粒子背景 ==================== -->
+    <canvas id="particleBg"></canvas>
+
+    <!-- ==================== 导航栏 ==================== -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="index.html#home" class="logo">过江伟<span>.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#home">首页</a></li>
+                <li><a href="posts.html">文章</a></li>
+                <li><a href="about.html">关于</a></li>
+                <li><a href="index.html#contact">联系</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle specular-button" id="themeToggle" aria-label="切换深浅色模式">🌙</button>
+                <button class="menu-btn specular-button" id="menuBtn" aria-label="菜单">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- ==================== 致谢区 ==================== -->
+        <section class="container page-section" id="thanks">
+            <h2 class="section-title reveal">🙏 致谢</h2>
+            <p class="thanks-intro reveal">
+                感谢一路走来给予我帮助与支持的每一个人，你们让这段旅程更加温暖。
+            </p>
+
+            <!-- ChromaGrid 照片墙：卡片由下方 JS 根据 items 数据生成，
+                 实现光标聚光灯下呈现彩色、其余区域灰度隐去的光晕效果 -->
+            <div class="chroma-grid" id="chromaGrid"><!-- JS 生成 --></div>
+        </section>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="footer">
+        <p>© 2024 过江伟的个人博客 · 用 ❤️ 和代码构建</p>
+    </footer>
+
+    <!-- ==================== 回到顶部 ==================== -->
+    <button class="back-top specular-button" id="backTop" aria-label="回到顶部">↑</button>
+
+    <noscript>
+        <p style="text-align:center;padding:20px;">您的浏览器禁用了 JavaScript，本站需要开启 JavaScript 才能正常浏览。</p>
+    </noscript>
+
+    <!-- ==================== JavaScript ==================== -->
+<script>
+        'use strict';
+
+        /* ============================================================
+         一、动态粒子背景（与首页一致，颜色自动跟随主题变量）
+        ============================================================ */
+        (function () {
+            const canvas = document.getElementById('particleBg');
+            if (!canvas || !canvas.getContext) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const ctx = canvas.getContext('2d');
+            let W = 0, H = 0, DPR = 1;
+            let particles = [];
+            let colorCache = { p1: [61, 125, 216], p2: [226, 111, 165] };
+            let color = colorCache;
+            const pointer = { x: -9999, y: -9999 };
+
+            addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; });
+            addEventListener('pointerdown', e => { pointer.x = e.clientX; pointer.y = e.clientY; });
+            addEventListener('pointerleave', () => { pointer.x = -9999; pointer.y = -9999; });
+
+            const LINK_RANGE = 130;
+            const MOUSE_RANGE = 170;
+            const MOUSE_STRENGTH = 0.5;
+
+            function readColors() {
+                const cs = getComputedStyle(document.documentElement);
+                const p1 = cs.getPropertyValue('--particle-1').trim().split(',').map(Number);
+                const p2 = cs.getPropertyValue('--particle-2').trim().split(',').map(Number);
+                if (p1.length === 3 && p2.length === 3 && p1.every(n => !isNaN(n)) && p2.every(n => !isNaN(n))) {
+                    color = { p1: p1, p2: p2 };
+                }
+            }
+
+            function resize() {
+                DPR = Math.min(window.devicePixelRatio || 1, 2);
+                W = window.innerWidth;
+                H = window.innerHeight;
+                canvas.width = W * DPR;
+                canvas.height = H * DPR;
+                canvas.style.width = W + 'px';
+                canvas.style.height = H + 'px';
+                ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+            }
+
+            const COUNT = Math.min(90, Math.floor(innerWidth * innerHeight / 16000));
+
+            function makeParticle() {
+                const p = {
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    r: 1 + Math.random() * 2.2,
+                    hue: Math.random()
+                };
+                return p;
+            }
+
+            function initParticles() {
+                particles = [];
+                for (let i = 0; i < COUNT; i++) particles.push(makeParticle());
+            }
+
+            function readColorsEvery() {
+                readColors();
+            }
+
+            function tick() {
+                ctx.clearRect(0, 0, W, H);
+
+                const px = pointer.x, py = pointer.y;
+                const pr = color.p1, pg = color.p2;
+                const glows = [pr, pg];
+
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < -20) p.x = W + 20;
+                    if (p.x > W + 20) p.x = -20;
+                    if (p.y < -20) p.y = H + 20;
+                    if (p.y > H + 20) p.y = -20;
+
+                    const dx = px - p.x, dy = py - p.y;
+                    const d2 = dx * dx + dy * dy;
+                    if (d2 < MOUSE_RANGE * MOUSE_RANGE && d2 > 0.01) {
+                        const d = Math.sqrt(d2);
+                        const f = (1 - d / MOUSE_RANGE) * MOUSE_STRENGTH;
+                        p.vx += (dx / d) * f * 0.04;
+                        p.vy += (dy / d) * f * 0.04;
+                        const sp = Math.hypot(p.vx, p.vy);
+                        if (sp > 1.1) { p.vx = (p.vx / sp) * 1.1; p.vy = (p.vy / sp) * 1.1; }
+                    }
+
+                    const g = glows[p.hue < 0.5 ? 0 : 1];
+                    const rr = p.r * (1 + 0.6 * Math.sin(performance.now() * 0.002 + p.hue * 7));
+                    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rr * 3.2);
+                    grad.addColorStop(0, `rgba(${g[0]}, ${g[1]}, ${g[2]}, 0.85)`);
+                    grad.addColorStop(1, `rgba(${g[0]}, ${g[1]}, ${g[2]}, 0)`);
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, rr * 3.2, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = `rgba(${g[0]}, ${g[1]}, ${g[2]}, 0.9)`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, rr, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const a = particles[i], b = particles[j];
+                        const dx = a.x - b.x, dy = a.y - b.y;
+                        const d2 = dx * dx + dy * dy;
+                        if (d2 < LINK_RANGE * LINK_RANGE) {
+                            const alpha = (1 - Math.sqrt(d2) / LINK_RANGE) * 0.16;
+                            const g = a.hue < 0.5 ? glows[0] : glows[1];
+                            ctx.strokeStyle = `rgba(${g[0]}, ${g[1]}, ${g[2]}, ${alpha})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(tick);
+            }
+
+            addEventListener('resize', resize);
+            readColors();
+            resize();
+            new MutationObserver(readColorsEvery).observe(document.documentElement, {
+                attributes: true,
+                attributeFilter: ['data-theme']
+            });
+            initParticles();
+            tick();
+        })();
+
+        /* ============================================================
+         二、辅助工具
+        ============================================================ */
+        const $ = (sel) => document.querySelector(sel);
+        const $$ = (sel) => document.querySelectorAll(sel);
+
+        /* ============================================================
+         三、深浅色主题：跟随系统 + 手动切换（记忆在 localStorage）
+        ============================================================ */
+        const themeToggle = $('#themeToggle');
+
+        function applyTheme(theme) {
+            document.documentElement.dataset.theme = theme;
+            themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+            const meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', theme === 'dark' ? '#14120c' : '#ececee');
+        }
+
+        const savedTheme = localStorage.getItem('theme');
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        applyTheme(savedTheme || (systemDark ? 'dark' : 'light'));
+
+        themeToggle.addEventListener('click', () => {
+            const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme', next);
+            applyTheme(next);
+        });
+
+        /* ============================================================
+         四、移动端菜单
+        ============================================================ */
+        const menuBtn = $('#menuBtn');
+        const navLinks = $('#navLinks');
+
+        function closeMenu() {
+            navLinks.classList.remove('open');
+            menuBtn.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openMenu() {
+            navLinks.classList.add('open');
+            menuBtn.classList.add('active');
+            if (window.innerWidth <= 640) document.body.style.overflow = 'hidden';
+        }
+
+        menuBtn.addEventListener('click', () => {
+            const isOpen = navLinks.classList.contains('open');
+            isOpen ? closeMenu() : openMenu();
+        });
+        navLinks.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') closeMenu();
+        });
+        document.addEventListener('click', (e) => {
+            if (!navLinks.classList.contains('open')) return;
+            if (!navLinks.contains(e.target) && !menuBtn.contains(e.target)) closeMenu();
+        });
+
+        /* ============================================================
+         五、滚动联动：进度条 + 回到顶部 + 滚动出现动画
+        ============================================================ */
+        const progressBar = $('#scrollProgress');
+        const backTop = $('#backTop');
+
+        function onScroll() {
+            const doc = document.documentElement;
+            const max = doc.scrollHeight - innerHeight;
+            progressBar.style.width = (max > 0 ? scrollY / max : 0) * 100 + '%';
+            backTop.classList.toggle('show', scrollY > 400);
+        }
+        addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        backTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (en.isIntersecting) {
+                    en.target.classList.add('visible');
+                    revealObserver.unobserve(en.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        $$('.reveal').forEach(el => revealObserver.observe(el));
+
+        /* ============================================================
+         六、加载动画：页面就绪后淡出
+        ============================================================ */
+        const loader = $('#loader');
+        setTimeout(() => loader.classList.add('hide'), 700);
+
+        /* ============================================================
+         七、ChromaGrid 照片墙（React Bits ChromaGrid 原理解析移植，
+             依赖 gsap 做光标跟随，无 gsap 时降级为 rAF 简易跟随）
+        ============================================================ */
+        (function () {
+            const root = $('#chromaGrid');
+            if (!root) return;
+
+                const items = [
+                    { image: 'thanks/26eef4ad940df406047537f7e2449256.jpg', title: 'Yui', subtitle: '感谢一路同行', handle: '@yui', borderColor: '#3B82F6', gradient: 'linear-gradient(145deg, #3B82F6, #000)' },
+                    { image: 'thanks/320 (1).jpg', title: 'Tsumugii', subtitle: '感谢一路同行', handle: '@tsumugii', borderColor: '#10B981', gradient: 'linear-gradient(210deg, #10B981, #000)' },
+                    { image: 'thanks/320 (2).jpg', title: 'Mio', subtitle: '感谢一路同行', handle: '@mio', borderColor: '#F59E0B', gradient: 'linear-gradient(165deg, #F59E0B, #000)' },
+                    { image: 'thanks/320 (3).jpg', title: 'Ritsu', subtitle: '感谢一路同行', handle: '@ritsu', borderColor: '#EF4444', gradient: 'linear-gradient(195deg, #EF4444, #000)' },
+                    { image: 'thanks/320 (4).jpg', title: 'Sawako', subtitle: '感谢一路同行', handle: '@sawako', borderColor: '#8B5CF6', gradient: 'linear-gradient(225deg, #8B5CF6, #000)' },
+                    { image: 'thanks/320.jpg', title: 'Azusa', subtitle: '感谢一路同行', handle: '@azusa', borderColor: '#06B6D4', gradient: 'linear-gradient(135deg, #06B6D4, #000)' }
+                ];
+
+                const radius = 240, damping = 0.45, fadeOut = 0.6, ease = 'power3.out';
+                const useGsap = typeof gsap !== 'undefined';
+
+                root.style.setProperty('--r', radius + 'px');
+                const fadeEl = document.createElement('div');
+                fadeEl.className = 'chroma-fade';
+                root.appendChild(fadeEl);
+
+                items.forEach((c) => {
+                    const card = document.createElement('article');
+                    card.className = 'chroma-card';
+                    card.style.setProperty('--card-border', c.borderColor);
+                    card.style.setProperty('--card-gradient', c.gradient);
+
+                    const wrap = document.createElement('div');
+                    wrap.className = 'chroma-img-wrapper';
+                    const img = document.createElement('img');
+                    img.src = c.image;
+                    img.alt = c.title;
+                    img.loading = 'lazy';
+                    wrap.appendChild(img);
+
+                    const info = document.createElement('footer');
+                    info.className = 'chroma-info';
+                    const h3 = document.createElement('h3');
+                    h3.className = 'name';
+                    h3.textContent = c.title;
+                    const handle = document.createElement('span');
+                    handle.className = 'handle';
+                    handle.textContent = c.handle;
+                    const role = document.createElement('p');
+                    role.className = 'role';
+                    role.textContent = c.subtitle;
+                    info.append(h3, handle, role);
+
+                    card.append(wrap, info);
+                    root.appendChild(card);
+                });
+
+                const overlay = document.createElement('div');
+                overlay.className = 'chroma-overlay';
+                root.appendChild(overlay);
+
+                const pos = { x: 0, y: 0 };
+                const rect0 = root.getBoundingClientRect();
+                pos.x = rect0.width / 2;
+                pos.y = rect0.height / 2;
+                root.style.setProperty('--x', pos.x + 'px');
+                root.style.setProperty('--y', pos.y + 'px');
+
+                const paint = () => {
+                    root.style.setProperty('--x', pos.x + 'px');
+                    root.style.setProperty('--y', pos.y + 'px');
+                };
+
+                const moveTo = (x, y) => {
+                    if (useGsap) {
+                        gsap.to(pos, { x, y, duration: damping, ease,
+                            onUpdate: paint, overwrite: true });
+                    } else {
+                        const lerp = (a, b, t) => a + (b - a) * t;
+                        const raf = () => {
+                            const t0 = performance.now();
+                            const step = (now) => {
+                                const k = 1 - Math.exp(-(now - t0) / (damping * 800));
+                                pos.x = lerp(pos.x, x, k);
+                                pos.y = lerp(pos.y, y, k);
+                                paint();
+                                if (Math.abs(pos.x - x) > 0.5 || Math.abs(pos.y - y) > 0.5) requestAnimationFrame(step);
+                            };
+                            requestAnimationFrame(step);
+                        };
+                        raf();
+                    }
+                };
+
+                root.addEventListener('pointermove', (e) => {
+                    const r = root.getBoundingClientRect();
+                    moveTo(e.clientX - r.left, e.clientY - r.top);
+                    if (useGsap) gsap.to(fadeEl, { opacity: 0, duration: 0.25, overwrite: true });
+                    else fadeEl.style.opacity = '0';
+                });
+
+                root.addEventListener('pointerleave', () => {
+                    if (useGsap) gsap.to(fadeEl, { opacity: 1, duration: fadeOut, overwrite: true });
+                    else fadeEl.style.opacity = '1';
+                });
+
+                root.querySelectorAll('.chroma-card').forEach(card => {
+                    card.addEventListener('mousemove', (e) => {
+                        const r = card.getBoundingClientRect();
+                        card.style.setProperty('--mouse-x', (e.clientX - r.left) + 'px');
+                        card.style.setProperty('--mouse-y', (e.clientY - r.top) + 'px');
+                    });
+                });
+        })();
+    </script>
+
+    <!-- SpecularButton 高光描边效果 -->
+    <script src="specular-button.js"></script>
+
+</body>
+</html>

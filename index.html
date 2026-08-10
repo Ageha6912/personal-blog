@@ -1167,7 +1167,11 @@
         @media (max-width: 640px) {
             .container { padding: 0 18px; }
 
-            .card-nav-container { top: 12px; }
+            /* 菜单展开时锁定背景滚动（仅移动端） */
+            html.card-nav-locked,
+            html.card-nav-locked body { overflow: hidden; }
+
+            .card-nav-container { top: calc(12px + env(safe-area-inset-top)); }
             .card-nav-top { padding: 0.5rem 0.9rem; justify-content: space-between; }
             .hamburger-menu { order: 3; }
             .logo-container { position: static; transform: none; order: 1; }
@@ -1185,7 +1189,7 @@
             .nav-card-label { font-size: 18px; }
             .nav-card-link { font-size: 15px; }
 
-            .hero { padding: 84px 0 30px; }
+            .hero { padding: calc(84px + env(safe-area-inset-top)) 0 30px; }
             .hero h1 { font-size: 1.55rem; }
             .hero .bio { font-size: 0.88rem; line-height: 1.75; }
 
@@ -1357,6 +1361,10 @@
                 <a href="background.html" title="背景测试：弹性网格特效页" class="specular-button">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>
                     背景测试
+                </a>
+                <a href="acknowledgements.html" title="致谢" class="specular-button">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 5.5-8 11-8 11z"/></svg>
+                    致谢
                 </a>
             </div>
         </section>
@@ -2197,26 +2205,13 @@ id: 4,
                 }
             }
 
-            /* 兜底渐变：无快照时给透镜一个接近页面底色的玻璃底 */
+            /* 兜底底色：与页面背景同色，不产生彩色色块 */
             function paintFallback() {
                 const ctx = painter.getContext('2d');
-                const cs = getComputedStyle(document.documentElement);
-                const c1 = cs.getPropertyValue('--accent').trim() || '#3d7dd8';
-                const c2 = cs.getPropertyValue('--accent-2').trim() || '#e26fa5';
-                const bg = cs.getPropertyValue('--bg').trim() || '#ececee';
+                const bg = (getComputedStyle(document.documentElement)
+                    .getPropertyValue('--bg').trim()) || '#ececee';
                 ctx.fillStyle = bg;
                 ctx.fillRect(0, 0, painter.width, painter.height);
-                const g = ctx.createRadialGradient(
-                    painter.width * 0.35, painter.height * 0.3, 20,
-                    painter.width * 0.5, painter.height * 0.5,
-                    Math.max(painter.width, painter.height) * 0.9
-                );
-                g.addColorStop(0, c1);
-                g.addColorStop(1, c2);
-                ctx.globalAlpha = 0.35;
-                ctx.fillStyle = g;
-                ctx.fillRect(0, 0, painter.width, painter.height);
-                ctx.globalAlpha = 1;
                 bgTex.needsUpdate = true;
             }
 
