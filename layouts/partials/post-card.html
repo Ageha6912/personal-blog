@@ -1,0 +1,21 @@
+{{/* 单篇帖子卡片（首页近期文章用，横向布局） */}}
+{{ $p := .Post }}
+{{ $i := .Index }}
+{{ $viewsKey := replaceRE "\\\\" "/" (strings.TrimSuffix ".md" $p.File.Path) }}
+<article class="post-card home-post-card reveal" data-index="{{ $i }}" data-url="{{ $p.RelPermalink }}">
+  <div class="post-card__num" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</div>
+  <div class="post-card__body">
+    <div class="post-card__meta">
+      <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
+      {{ range $p.Params.tags }}<span class="post-card__tag">#{{ . }}</span>{{ end }}
+    </div>
+    <h3 class="post-card__title">
+      <a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+    </h3>
+    <p class="post-card__summary">{{ $p.Params.summary | default $p.Summary | plainify | truncate 90 }}</p>
+    <div class="post-card__foot">
+      <a class="post-card__more" href="{{ $p.RelPermalink }}">阅读全文 →</a>
+      <span class="post-views" data-views="{{ $viewsKey }}">👁 0 次阅读</span>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,59 @@
+/* ============================================================
+   平滑滚动（Lenis）+ 自动修复锚点定位：
+   列表页 ScrollStack 或首页使用 Lenis 时启用；
+   reducedMotion 时退化为原生滚动。
+   ============================================================ */
+'use strict';
+
+(function () {
+    if (reducedMotion) return;
+
+    /* 仅对包含长列表/滚动效果的页面启用 */
+    const needsSmooth = !!document.querySelector('.scroll-stack-card') ||
+        !!document.querySelector('.line-sidebar') ||
+        document.body.classList.contains('is-home');
+    if (!needsSmooth) return;
+
+    let lenis = null;
+
+    function init() {
+        if (lenis || !window.Lenis) return;
+        lenis = new Lenis({
+            duration: 1.1,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            touchMultiplier: 1.5
+        });
+        window.__lenis = lenis;
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        /* 锚点跳转交给 Lenis 平滑滚动到目标 */
+        document.addEventListener('click', (e) => {
+            const anchor = e.target.closest('a[href^="#"]');
+            if (!anchor) return;
+            const id = anchor.getAttribute('href').slice(1);
+            if (!id) return;
+            const target = document.getElementById(id);
+            if (!target) return;
+            e.preventDefault();
+            lenis.scrollTo(target, { offset: -96, duration: 1.2 });
+        });
+
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (prefersReduced.addEventListener) {
+            prefersReduced.addEventListener('change', (e) => {
+                if (e.matches && lenis) { lenis.destroy(); lenis = null; window.__lenis = null; }
+                else init();
+            });
+        }
+    }
+
+    /* CDN 异步加载可能晚于本脚本：立即尝试一次，再在 load 事件兜底 */
+    init();
+    window.addEventListener('load', init);
+})();

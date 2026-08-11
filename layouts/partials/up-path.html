@@ -1,0 +1,7 @@
+{{/* 输出当前页到站点根的相对前缀：首页=""，列表页="../"，文章页="../../" 依此类推。
+    配合相对路径资源使用，双击 index.html（file://）与任何子路径托管都能工作。 */}}
+{{- $rp := strings.TrimSuffix "/" .Page.RelPermalink -}}
+{{- $rp = strings.TrimPrefix "/" $rp -}}
+{{- if ne $rp "" -}}
+{{- strings.Repeat (len (split $rp "/")) "../" -}}
+{{- end -}}

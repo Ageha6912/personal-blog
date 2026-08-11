@@ -1,0 +1,34 @@
+{{ $up := partial "up-path.html" . }}
+{{/* CSS 全部走 Hugo 资产管线：合并 → 压缩 → 指纹（自动缓存失效）。
+     relativeURLs=true 时资源链接自动变为页内相对路径，file:// 双击也可用。 */}}
+{{ $css := slice
+    (resources.Get "css/base.css")
+    (resources.Get "css/nav-effects.css")
+    (resources.Get "css/pages.css")
+    (resources.Get "css/specular-button.css")
+    | resources.Concat "css/bundle.css"
+    | minify
+    | fingerprint }}
+<link rel="stylesheet" href="{{ $up }}{{ strings.TrimPrefix "/" $css.RelPermalink }}">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ site.Params.bio }}{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with .OutputFormats.Get "rss" -}}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{ end -}}
+<meta name="theme-color" content="#ececee">
+
+{{/* 首帧前设置主题，避免深浅色闪烁 */}}
+<script>
+(function () {
+    var t = 'light';
+    try { t = localStorage.getItem('theme') || t; } catch (e) {}
+    if (t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+    }
+})();
+</script>
+
+<link rel="icon" href="{{ $up }}{{ strings.TrimPrefix "/" (site.Params.avatar | default "/avatar.png") }}">

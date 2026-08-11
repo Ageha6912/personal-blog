@@ -1,0 +1,305 @@
+/* ============================================================
+   导航效果层：CardNav 卡片菜单 / 打字机光标 / LineSidebar 左侧导航
+   ============================================================ */
+
+/* ============================================================
+   CardNav：头部左上角悬浮胶囊，点击展开 4 张导航卡片
+   ============================================================ */
+.card-nav {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+    width: 3.5rem;
+    height: 3.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: height .4s cubic-bezier(.4, 0, .2, 1), border-radius .4s ease, width .35s ease;
+}
+
+.card-nav.open {
+    width: min(36rem, calc(100vw - 2rem));
+    height: auto;
+    border-radius: 1.5rem;
+}
+
+.hamburger-menu {
+    width: 3.5rem;
+    height: 3.5rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background .2s ease;
+}
+
+.hamburger-menu:hover { background: rgba(127, 127, 127, .08); }
+
+.hamburger-menu span {
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text);
+    transition: transform .3s ease, opacity .2s ease;
+}
+
+.hamburger-menu.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger-menu.open span:nth-child(2) { opacity: 0; }
+.hamburger-menu.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.card-nav-content {
+    padding: 0 1rem 1.1rem;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .3s ease .1s, transform .3s ease .1s;
+}
+
+.card-nav.open .card-nav-content { opacity: 1; transform: translateY(0); }
+
+.card-nav-top {
+    display: flex;
+    align-items: baseline;
+    gap: .6rem;
+    padding: .25rem .25rem .9rem;
+}
+
+.card-nav-title {
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--text);
+}
+
+.card-nav-hint { font-size: .78rem; color: var(--text-2); }
+
+.nav-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: .75rem;
+}
+
+.nav-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: .95rem .8rem;
+    border-radius: 1rem;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    transition: background .25s ease, transform .25s ease, border-color .25s ease;
+}
+
+.nav-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.nav-card-icon {
+    font-size: 1.4rem;
+    filter: saturate(.9);
+}
+
+.nav-card-label {
+    font-weight: 600;
+    font-size: .92rem;
+    color: var(--text);
+}
+
+.nav-card-link {
+    font-size: .8rem;
+    color: var(--text-2);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+
+.nav-card:hover .nav-card-link {
+    opacity: 1;
+    color: var(--accent);
+}
+
+@media (max-width: 640px) {
+    .card-nav { top: .75rem; left: .75rem; }
+    .nav-cards { grid-template-columns: repeat(2, 1fr); }
+    .card-nav.open { width: calc(100vw - 1.5rem); }
+}
+
+/* 菜单展开时固定视口（仅移动端，由 JS 添加） */
+html.card-nav-locked, html.card-nav-locked body { overflow: hidden; }
+
+/* ============================================================
+   打字机光标
+   ============================================================ */
+.typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: var(--accent);
+    animation: cursor-blink 1s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ============================================================
+   LineSidebar：左侧章节导航（桌面宽屏）
+   悬浮时当前项位移 + 高亮，由 --effect 变量驱动
+   ============================================================ */
+.line-sidebar {
+    display: none;
+    position: fixed;
+    left: 2.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 900;
+}
+
+@media (min-width: 1280px) {
+    .line-sidebar { display: block; }
+}
+
+.line-sidebar__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.line-sidebar__item {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .45rem .7rem;
+    border-radius: 999px;
+    transform: translateX(calc(var(--effect, 0) * 10px));
+    transition: transform .4s ease, background .3s ease;
+}
+
+.line-sidebar__item:hover { background: var(--card-2); }
+
+.line-sidebar__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--text-3);
+    box-shadow: 0 0 0 0 rgba(61, 125, 216, 0);
+    transition: background .3s ease, box-shadow .3s ease;
+}
+
+.line-sidebar__item[aria-current="true"] .line-sidebar__dot,
+.line-sidebar__item:hover .line-sidebar__dot {
+    background: var(--accent);
+    box-shadow: 0 0 10px 2px rgba(61, 125, 216, .35);
+}
+
+.line-sidebar__text {
+    font-size: .82rem;
+    color: var(--text-2);
+    opacity: calc(.35 + var(--effect, 0) * .65);
+    white-space: nowrap;
+}
+
+/* ============================================================
+   LogoLoop：技术栈横向无缝循环
+   ============================================================ */
+.logoloop {
+    --logoloop-gap: 1.1rem;
+    position: relative;
+    overflow: hidden;
+    padding: .6rem 0;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.logoloop::before,
+.logoloop::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4.5rem;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.logoloop::before {
+    left: 0;
+    background: linear-gradient(90deg, var(--bg), transparent);
+}
+
+.logoloop::after {
+    right: 0;
+    background: linear-gradient(270deg, var(--bg), transparent);
+}
+
+.logoloop__track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.logoloop__list {
+    display: flex;
+    align-items: center;
+    gap: var(--logoloop-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    padding-right: var(--logoloop-gap);
+}
+
+.logoloop__item {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--text-2);
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .55rem 1.15rem;
+    white-space: nowrap;
+    transition: transform .3s ease, color .3s ease, border-color .3s ease;
+}
+
+.logoloop__item::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tech, var(--accent));
+    box-shadow: 0 0 8px 1px color-mix(in srgb, var(--tech, var(--accent)) 55%, transparent);
+}
+
+.logoloop__item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.logoloop__item:hover {
+    color: var(--tech, var(--accent));
+    border-color: color-mix(in srgb, var(--tech, var(--accent)) 55%, transparent);
+    transform: translateY(-2px) scale(1.12);
+}
+
+@media (max-width: 640px) {
+    .logoloop { --logoloop-gap: .85rem; }
+}

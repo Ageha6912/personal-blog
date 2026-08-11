@@ -1,0 +1,27 @@
+{{ define "main" }}
+{{ $up := partial "up-path.html" . }}
+<div class="thanks-page">
+  <section class="thanks-hero section-wrap reveal">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <div class="prose">{{ .Content }}</div>
+  </section>
+
+  {{/* 致谢名单卡片（照片数据来自 data/thanks.toml，移动端立体堆叠由 tilt-dec.js 驱动） */}}
+  <div id="tiltDecks" class="tilt-decks section-wrap" aria-label="感谢卡片">
+    {{ range hugo.Data.thanks.people }}
+    <div class="tilt-deck tilt-deck--people" data-stack-card style="--glow: {{ .glow }}">
+      <div class="tilt-deck__avatar" style="--avatar-glow: {{ .glow }}">
+        <img src="{{ $up }}{{ strings.TrimPrefix "/" .image }}" alt="{{ .name }}" loading="lazy" decoding="async">
+      </div>
+      <h2 class="tilt-deck__title">{{ .name }}</h2>
+      <p class="tilt-deck__handle">@{{ .handle }} · {{ .title }}</p>
+      <span class="tilt-deck__status"><i class="tilt-deck__status-dot"></i>{{ .status }}</span>
+    </div>
+    {{ end }}
+  </div>
+
+  <nav class="page-foot-nav section-wrap">
+    <a class="btn btn-ghost" href="{{ $up }}">← 返回首页</a>
+  </nav>
+</div>
+{{ end }}

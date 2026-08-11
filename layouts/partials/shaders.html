@@ -1,0 +1,66 @@
+{{/* three.js 顶点/片元着色器：供 warp-text.js 的 ShaderMaterial 使用 */}}
+<script id="warpVert" type="x-shader/x-vertex">
+uniform float uTime;
+uniform float uWave;
+uniform vec2  uCursor;
+uniform vec2  uSize;
+
+varying vec2 vUv;
+varying float vGlow;
+
+const float PI = 3.141592653589793;
+
+void main() {
+    vUv = uv;
+
+    float fx = uv.x;
+    float fy = uv.y;
+    float d = distance(fx, uCursor.x);
+    d = clamp(d, 0.0, 1.0);
+    d = 1.0 - d;
+
+    /* 基准波浪：0.55 幅度随 uWave 增强 */
+    float wave = sin(fx * 4.0 * PI + uTime) * 0.55 * uWave;
+    /* 越靠近指针处扭得越明显 */
+    float pull = sin(fx * 6.0 * PI + uTime * 1.4) * 0.35 * d * uWave;
+
+    vec3 displaced = position;
+    displaced.y += wave + pull;
+
+    /* 轻微放大兜底余量，避免边缘裁切 */
+    displaced.x *= 1.02;
+
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
+
+    vGlow = d * uWave;
+}
+</script>
+<script id="warpFrag" type="x-shader/x-fragment">
+uniform sampler2D uMap;
+uniform vec3 uAccent;
+uniform vec3 uAccent2;
+uniform float uTime;
+uniform float uWave;
+
+varying vec2 vUv;
+varying float vGlow;
+
+void main() {
+    vec4 texel = texture2D(uMap, vUv);
+    if (texel.a < 0.05) { discard; }
+
+    /* 主体：贴图原色 */
+    vec3 color = texel.rgb;
+
+    /* 从贴图中心向外推渐变光晕，随 uWave 渐强 */
+    float distFromCenter = distance(vUv, vec2(0.5, 0.5));
+    float glow = vGlow * smoothstep(0.8, 0.2, distFromCenter);
+    color = mix(color, uAccent, glow * 0.45);
+    color = mix(color, uAccent2, glow * 0.18);
+
+    /* 底部一点氛围色 */
+    color += uAccent2 * (1.0 - vUv.y) * uWave * 0.06;
+
+    gl_FragColor = vec4(color, texel.a);
+}
+</script>

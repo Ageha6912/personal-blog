@@ -1,0 +1,69 @@
+[[tech]]
+title = "HTML5"
+color = "#e34f26"
+href = "https://developer.mozilla.org/zh-CN/docs/Web/HTML"
+
+[[tech]]
+title = "CSS3"
+color = "#1572b6"
+href = "https://developer.mozilla.org/zh-CN/docs/Web/CSS"
+
+[[tech]]
+title = "JavaScript"
+color = "#f7df1e"
+href = "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript"
+
+[[tech]]
+title = "TypeScript"
+color = "#3178c6"
+href = "https://www.typescriptlang.org"
+
+[[tech]]
+title = "Vue.js"
+color = "#42b883"
+href = "https://vuejs.org"
+
+[[tech]]
+title = "React"
+color = "#61dafb"
+href = "https://react.dev"
+
+[[tech]]
+title = "Node.js"
+color = "#339933"
+href = "https://nodejs.org"
+
+[[tech]]
+title = "Python"
+color = "#3776ab"
+href = "https://www.python.org"
+
+[[tech]]
+title = "MySQL"
+color = "#4479a1"
+href = "https://www.mysql.com"
+
+[[tech]]
+title = "Spark"
+color = "#e25a1c"
+href = "https://spark.apache.org"
+
+[[tech]]
+title = "Hadoop"
+color = "#66ccff"
+href = "https://hadoop.apache.org"
+
+[[tech]]
+title = "Docker"
+color = "#2496ed"
+href = "https://www.docker.com"
+
+[[tech]]
+title = "Git"
+color = "#f05032"
+href = "https://git-scm.com"
+
+[[tech]]
+title = "Linux"
+color = "#fcc624"
+href = "https://www.linux.org"

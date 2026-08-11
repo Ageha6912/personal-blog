@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{ $up := partial "up-path.html" . }}
+<div class="about-page">
+  <article class="surface section-wrap reveal">
+    <header class="about-head">
+      <div class="about-avatar-wrap">
+        <img class="about-avatar" src="{{ $up }}{{ strings.TrimPrefix "/" (site.Params.avatar | default "/avatar.png") }}" alt="{{ site.Params.author }}">
+      </div>
+      <div>
+        <h1 class="page-title">{{ .Title }}</h1>
+        <p class="page-subtitle">{{ site.Params.subtitle }}</p>
+      </div>
+    </header>
+    <div class="prose">{{ .Content }}</div>
+
+    <div class="about-contact" id="contact">
+      <h2 class="section-title small">联系方式</h2>
+      {{ with site.Params.email }}
+      <a class="btn btn-ghost" href="mailto:{{ . }}">📮 邮箱：{{ . }}</a>
+      {{ end }}
+      {{ with site.Params.github }}
+      <a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener">🐙 GitHub</a>
+      {{ end }}
+    </div>
+  </article>
+
+  {{/* 时光轴：可选，front matter 里提供 timeline 字段才会渲染 */}}
+  {{ with .Params.timeline }}
+  <section id="trailWrap" class="trail section-wrap" aria-label="我的时间线">
+    <h2 class="section-title reveal">一路走来</h2>
+    <div class="trail__line-wrap" aria-hidden="true">
+      <div class="trail__line-progress"></div>
+      <div class="trail-edge trail-edge--top" aria-hidden="true"></div>
+      <div class="trail-edge trail-edge--bottom" aria-hidden="true"></div>
+    </div>
+    <div class="trail__nodes">
+      {{ range . }}
+      <div class="trail-node" data-timeline-node>
+        <div class="trail-node__marker" aria-hidden="true">
+          <i class="trail-node__inner"></i>
+        </div>
+        <div class="trail-node__card">
+          <time class="trail-node__date">{{ .date }}</time>
+          <h3 class="trail-node__title">{{ .title }}</h3>
+          <p class="trail-node__desc">{{ .desc }}</p>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+  <nav class="page-foot-nav section-wrap">
+    <a class="btn btn-ghost" href="{{ $up }}">← 返回首页</a>
+  </nav>
+</div>
+{{ end }}

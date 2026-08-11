@@ -1,0 +1,14 @@
+{{/* 搜索索引：标题/摘要/标签/日期/正文纯文本，供 views-search.js 使用 */}}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+[
+{{ range $i, $p := $posts }}
+  {
+    "title": {{ $p.Title | jsonify }},
+    "summary": {{ ($p.Params.summary | default $p.Summary) | plainify | jsonify }},
+    "tags": {{ $p.Params.tags | jsonify }},
+    "date": {{ $p.Date.Format "2006-01-02" | jsonify }},
+    "url": {{ $p.RelPermalink | jsonify }},
+    "body": {{ $p.Content | plainify | jsonify }}
+  }{{ if lt (add $i 1) (len $posts) }},{{ end }}
+{{ end }}
+]

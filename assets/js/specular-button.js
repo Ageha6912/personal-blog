@@ -1,9 +1,10 @@
 /* ============================================================
- SpecularButton（React Bits 组件原生移植，零依赖：原生 WebGL2）
- 在任意 .specular-button 元素上叠加一道跟随指针的镜面高光描边。
- 保留元素自身的样式，只叠加效果层（fx 画布）。
- 颜色跟随 CSS 变量 --spec-line / --spec-base，主题切换时自动更新。
-============================================================ */
+   SpecularButton（React Bits 组件原生移植，零依赖，原生 WebGL2）：
+   在任意 .specular-button 元素上叠加一道跟随指针的镜面高光描边。
+   保留元素自身的样式，只叠加效果层（fx 画布）。
+   颜色跟随 CSS 变量 --spec-line / --spec-base，主题切换时自动更新。
+   触屏设备 / prefers-reduced-motion / 无 WebGL2 时自动跳过。
+   ============================================================ */
 'use strict';
 (function () {
     const PAD = 20;
@@ -158,7 +159,7 @@ void main() {
         }
         resolveColors();
 
-        /* 圆角取按钮真实的计算值：圆/药丸（百分比）取 min(w,h)/2，
+        /* 圆角取按钮真实计算值：百分比（胶囊）取 min(w,h)/2，
            px 值直接使用，避免光源与边框之间出现留白 */
         function getRadius(w, h) {
             const br = getComputedStyle(btn).borderRadius || '0px';
@@ -269,8 +270,9 @@ void main() {
         }
     }
 
+    /* .specular-button 显式标记 + 全站 .btn 按钮自动启用 */
     function boot() {
-        document.querySelectorAll('.specular-button').forEach(init);
+        document.querySelectorAll('.specular-button, .btn').forEach(init);
     }
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', boot);

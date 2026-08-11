@@ -1,0 +1,23 @@
+{{ $up := partial "up-path.html" . }}
+{{ $home := site.Home.RelPermalink }}
+{{ if .IsHome }}
+  {{ partial "cardnav.html" . }}
+{{ end }}
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-brand" href="{{ $home }}">
+      <span class="site-brand__dot"></span>
+      <span class="site-brand__text">过江伟的博客</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="{{ $home }}">首页</a>
+      <a href="{{ $up }}posts/">文章</a>
+      <a href="{{ $up }}about/">关于</a>
+      <a href="{{ $up }}acknowledgements/">致谢</a>
+    </nav>
+    <div class="site-header__actions">
+      <button id="themeToggle" class="theme-toggle specular-button" type="button" aria-label="切换深浅主题">🌙</button>
+    </div>
+  </div>
+</header>

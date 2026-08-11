@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "zh-CN" }}" data-theme="light">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="{{ if .IsHome }}is-home{{ end }}{{ if eq .Kind "section" }}is-list{{ end }}{{ if eq .Layout "thanks" }}is-thanks{{ end }}{{ if eq .Layout "about" }}is-about{{ end }}">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  {{ partial "loader.html" . }}
+  <canvas id="particleBg" aria-hidden="true"></canvas>
+
+  {{ if .IsHome }}
+    {{ partial "cardnav.html" . }}
+  {{ end }}
+
+  {{ partial "site-header.html" . }}
+
+  <div class="scroll-progress" aria-hidden="true"><div id="scrollProgress"></div></div>
+
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  {{ partial "footer.html" . }}
+  {{ partial "backtop.html" . }}
+
+  {{ partial "scripts.html" . }}
+  {{ block "scripts" . }}{{ end }}
+</body>
+</html>
