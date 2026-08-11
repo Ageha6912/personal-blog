@@ -197,6 +197,15 @@ void main() {
         if (window.ResizeObserver) new ResizeObserver(resize).observe(btn);
         resize();
 
+        /* 首帧同步绘制（透明底），避免导航加载瞬间 WebGL 画布以未初始化内容
+           闪现为白色方块 */
+        gl.uniform1f(U.uAngle, 2.4);
+        gl.uniform1f(U.uIntensity, 0);
+        gl.uniform3f(U.uLineColor, props.lineColor[0], props.lineColor[1], props.lineColor[2]);
+        gl.uniform3f(U.uBaseColor, props.baseColor[0], props.baseColor[1], props.baseColor[2]);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+
         /* 光源方向：指针在页面上任意位置都能控制，靠近按钮时高光渐显 */
         let pointerAngle = null;
         let proximityT = 0;

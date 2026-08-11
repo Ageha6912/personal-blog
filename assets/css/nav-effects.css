@@ -7,7 +7,7 @@
    ============================================================ */
 .card-nav {
     position: fixed;
-    top: 1rem;
+    top: calc(72px + 14px);
     left: 1rem;
     z-index: 1000;
     width: 3.5rem;
@@ -129,9 +129,15 @@
 }
 
 @media (max-width: 640px) {
-    .card-nav { top: .75rem; left: .75rem; }
+    .card-nav { top: calc(64px + 14px); left: .75rem; }
     .nav-cards { grid-template-columns: repeat(2, 1fr); }
     .card-nav.open { width: calc(100vw - 1.5rem); }
+}
+
+/* 移动端汉堡菜单展开时，避免与卡片导航重叠 */
+html.mobile-menu-open .card-nav {
+    opacity: 0;
+    pointer-events: none;
 }
 
 /* 菜单展开时固定视口（仅移动端，由 JS 添加） */

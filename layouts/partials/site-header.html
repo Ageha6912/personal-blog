@@ -1,20 +1,42 @@
 {{ $up := partial "up-path.html" . }}
 {{ $home := printf "%sindex.html" $up }}
+{{ $posts := printf "%sposts/index.html" $up }}
+{{ $about := printf "%sabout/index.html" $up }}
+{{ $thanks := printf "%sacknowledgements/index.html" $up }}
 
-<header class="site-header">
-  <div class="site-header__inner">
-    <a class="site-brand" href="{{ $home }}">
-      <span class="site-brand__dot"></span>
-      <span class="site-brand__text">过江伟的博客</span>
+{{ $active := "none" }}
+{{ if .IsHome }}{{ $active = "home" }}{{ else if eq .Section "posts" }}{{ $active = "posts" }}{{ else if eq .Layout "about" }}{{ $active = "about" }}{{ else if eq .Layout "thanks" }}{{ $active = "thanks" }}{{ end }}
+
+<header class="site-header pill-nav-wrap">
+  <div class="pill-nav" id="topNav">
+    <a class="pill-logo" href="{{ $home }}" aria-label="回到首页">
+      <img src="{{ $up }}avatar.png" alt="{{ site.Params.author }}">
     </a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="{{ $home }}">首页</a>
-      <a href="{{ $up }}posts/index.html">文章</a>
-      <a href="{{ $up }}about/index.html">关于</a>
-      <a href="{{ $up }}acknowledgements/index.html">致谢</a>
+
+    <nav class="pill-nav-items" aria-label="主导航">
+      <ul class="pill-list">
+        <li><a class="pill{{ if eq $active "home" }} is-active{{ end }}" href="{{ $home }}"{{ if eq $active "home" }} aria-current="page"{{ end }}><span class="pill-label">首页</span></a></li>
+        <li><a class="pill{{ if eq $active "posts" }} is-active{{ end }}" href="{{ $posts }}"{{ if eq $active "posts" }} aria-current="page"{{ end }}><span class="pill-label">文章</span></a></li>
+        <li><a class="pill{{ if eq $active "about" }} is-active{{ end }}" href="{{ $about }}"{{ if eq $active "about" }} aria-current="page"{{ end }}><span class="pill-label">关于</span></a></li>
+        <li><a class="pill{{ if eq $active "thanks" }} is-active{{ end }}" href="{{ $thanks }}"{{ if eq $active "thanks" }} aria-current="page"{{ end }}><span class="pill-label">致谢</span></a></li>
+      </ul>
     </nav>
-    <div class="site-header__actions">
-      <button id="themeToggle" class="theme-toggle specular-button" type="button" aria-label="切换深浅主题">🌙</button>
+
+    <div class="pill-top-actions">
+      <button id="themeToggle" class="pill-theme-toggle specular-button" type="button" aria-label="切换深浅主题">🌙</button>
+      <button class="mobile-menu-button" type="button" aria-label="打开菜单" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
     </div>
+  </div>
+
+  <div class="mobile-menu-popover" aria-hidden="true">
+    <ul class="mobile-menu-list">
+      <li><a class="mobile-menu-link{{ if eq $active "home" }} is-active{{ end }}" href="{{ $home }}">首页</a></li>
+      <li><a class="mobile-menu-link{{ if eq $active "posts" }} is-active{{ end }}" href="{{ $posts }}">文章</a></li>
+      <li><a class="mobile-menu-link{{ if eq $active "about" }} is-active{{ end }}" href="{{ $about }}">关于</a></li>
+      <li><a class="mobile-menu-link{{ if eq $active "thanks" }} is-active{{ end }}" href="{{ $thanks }}">致谢</a></li>
+    </ul>
   </div>
 </header>

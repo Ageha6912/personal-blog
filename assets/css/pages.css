@@ -1009,16 +1009,7 @@
     padding: 0 0;
 }
 
-.site-header.scrolled::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--bg) 78%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    z-index: -1;
-}
+/* 顶部导航由 pill-nav.css 的毛玻璃顶栏接管 */
 
 .site-brand {
     display: inline-flex;

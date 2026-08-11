@@ -15,6 +15,8 @@
     (resources.Get "js/views-search.js")
     (resources.Get "js/trail-explorer.js")
     (resources.Get "js/tilt-dec.js")
+    (resources.Get "js/profile-card.js")
+    (resources.Get "js/pill-nav.js")
     | resources.Concat "js/bundle.js"
     | fingerprint }}
 <script defer src="{{ $up }}{{ strings.TrimPrefix "/" $js.RelPermalink }}"></script>

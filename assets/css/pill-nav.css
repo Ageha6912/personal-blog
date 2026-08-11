@@ -1,0 +1,343 @@
+/* ============================================================
+   顶部导航：MioAni 式毛玻璃顶栏
+   - 页面顶部：全宽 72px 半透明毛玻璃条
+   - 滚动后：收缩为居中悬浮胶囊（圆角 999px + 玻璃模糊 + 微光描边）
+   - 链接：胶囊形小按钮，悬停变亮，当前页有底色
+   ============================================================ */
+
+.pill-nav-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    height: 72px;
+    pointer-events: none;
+}
+
+.pill-nav {
+    --nav-h: 72px;
+    --compact-h: 54px;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --bar-tint: color-mix(in srgb, var(--accent) 6%, transparent);
+    --bar-bg: color-mix(in srgb, var(--bg) 55%, transparent);
+    --bar-line: color-mix(in srgb, var(--accent) 13%, transparent);
+    --bar-highlight: color-mix(in srgb, var(--text) 5%, transparent);
+    --bar-shadow: 0 12px 40px rgba(60, 55, 45, 0.10);
+    --compact-bg: color-mix(in srgb, var(--bg) 80%, transparent);
+    --compact-line: color-mix(in srgb, var(--accent) 16%, transparent);
+    --compact-shadow: inset 0 1px color-mix(in srgb, var(--text) 6%, transparent), 0 10px 36px rgba(60, 55, 45, 0.16), 0 0 0 1px color-mix(in srgb, var(--border) 55%, transparent);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 clamp(18px, 4vw, 68px);
+    box-sizing: border-box;
+    z-index: 900;
+    pointer-events: auto;
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    background:
+        linear-gradient(var(--bar-tint), transparent 70%),
+        var(--bar-bg);
+    border-bottom: 1px solid var(--bar-line);
+    box-shadow: inset 0 1px var(--bar-highlight), var(--bar-shadow);
+    transform-origin: 50% 0;
+    will-change: left, right, top, height, border-radius, box-shadow;
+    transition:
+        top .52s var(--ease),
+        left .56s var(--ease),
+        right .56s var(--ease),
+        height .48s var(--ease),
+        padding .48s var(--ease),
+        border-radius .52s var(--ease),
+        border-color .4s ease,
+        background .4s ease,
+        box-shadow .48s var(--ease);
+}
+
+[data-theme="dark"] .pill-nav {
+    --bar-shadow: 0 12px 40px rgba(0, 0, 0, 0.30);
+    --compact-shadow: inset 0 1px rgba(242, 245, 241, 0.06), 0 10px 36px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(0, 0, 0, 0.20);
+}
+
+/* 滚动后：悬浮胶囊 */
+.pill-nav.is-compact {
+    top: max(10px, env(safe-area-inset-top, 0px));
+    left: max(14px, 50% - 480px);
+    right: max(14px, 50% - 480px);
+    height: var(--compact-h);
+    border-radius: 999px;
+    border-bottom: 1px solid var(--compact-line);
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
+    backdrop-filter: blur(32px) saturate(190%);
+    background:
+        linear-gradient(color-mix(in srgb, var(--accent) 8%, transparent), color-mix(in srgb, var(--accent) 2%, transparent) 55%, transparent),
+        var(--compact-bg);
+    box-shadow: var(--compact-shadow);
+    padding: 0 16px;
+}
+
+/* 圆形头像 Logo */
+.pill-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: inline-flex;
+    transition: width .45s var(--ease), height .45s var(--ease);
+}
+
+.pill-nav.is-compact .pill-logo {
+    width: 40px;
+    height: 40px;
+}
+
+.pill-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 50%;
+}
+
+/* 居中导航链接 */
+.pill-nav-items {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    z-index: 2;
+}
+
+.pill-list {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 600;
+    letter-spacing: .2px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: color .2s ease, background .2s ease;
+}
+
+.pill:hover {
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.pill.is-active {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.pill-nav.is-compact .pill.is-active {
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--text);
+}
+
+/* 右侧操作区：主题切换 / 汉堡按钮 */
+.pill-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+}
+
+.pill-theme-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    padding: 0;
+    flex-shrink: 0;
+    transition: width .35s var(--ease), height .35s var(--ease), background .2s ease, transform .25s ease, border-radius .35s var(--ease);
+}
+
+.pill-theme-toggle:hover {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    transform: rotate(18deg) scale(1.05);
+}
+
+.pill-nav.is-compact .pill-theme-toggle {
+    width: 34px;
+    height: 34px;
+}
+
+.mobile-menu-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    flex-shrink: 0;
+    transition: width .35s var(--ease), height .35s var(--ease), background .2s ease, border-radius .35s var(--ease);
+}
+
+.mobile-menu-button:hover {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.pill-nav.is-compact .mobile-menu-button {
+    width: 34px;
+    height: 34px;
+}
+
+.hamburger-line {
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 1px;
+    transition: transform .3s ease, opacity .2s ease;
+}
+
+.mobile-menu-button.is-open .hamburger-line:nth-child(1) {
+    transform: translateY(3.5px) rotate(45deg);
+}
+
+.mobile-menu-button.is-open .hamburger-line:nth-child(2) {
+    transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* 移动端下拉菜单 */
+.mobile-menu-popover {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 72px);
+    left: 1rem;
+    right: 1rem;
+    z-index: 899;
+    pointer-events: auto;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(170%);
+    backdrop-filter: blur(24px) saturate(170%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    padding: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity .28s ease, transform .28s ease, visibility 0s linear .28s;
+}
+
+.mobile-menu-popover.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity .28s ease, transform .28s ease;
+}
+
+.mobile-menu-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mobile-menu-link {
+    display: block;
+    padding: 11px 16px;
+    border-radius: 14px;
+    color: var(--text-secondary);
+    background: transparent;
+    text-decoration: none;
+    font-size: .95rem;
+    font-weight: 600;
+    transition: color .2s ease, background .2s ease;
+}
+
+.mobile-menu-link:hover,
+.mobile-menu-link.is-active {
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* 移动端 */
+@media (max-width: 720px) {
+    .pill-nav-wrap {
+        height: 64px;
+    }
+
+    .pill-nav {
+        height: 64px;
+        padding: 0 15px;
+    }
+
+    .pill-nav.is-compact {
+        height: 48px;
+        left: max(14px, 50% - 138px);
+        right: max(14px, 50% - 138px);
+        padding: 0 10px 0 12px;
+    }
+
+    .pill-nav-items,
+    .pill-theme-toggle {
+        display: none;
+    }
+
+    .mobile-menu-button {
+        display: flex;
+    }
+
+    .pill-logo {
+        width: 38px;
+        height: 38px;
+    }
+
+    .pill-nav.is-compact .pill-logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .pill-nav.is-compact .mobile-menu-button {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* 减弱动态效果 */
+@media (prefers-reduced-motion: reduce) {
+    .pill-nav,
+    .pill-nav * {
+        transition-duration: .01ms !important;
+    }
+}

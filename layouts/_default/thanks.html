@@ -9,18 +9,42 @@
   {{/* 致谢名单卡片（照片数据来自 data/thanks.toml，移动端立体堆叠由 tilt-dec.js 驱动） */}}
   <div id="tiltDecks" class="tilt-decks section-wrap" aria-label="感谢卡片">
     {{ range hugo.Data.thanks.people }}
-    {{ if .link }}<a class="tilt-deck tilt-deck--people tilt-deck--link" data-stack-card style="--glow: {{ .glow | safeCSS }}" href="{{ .link }}" target="_blank" rel="noopener">{{ else }}<div class="tilt-deck tilt-deck--people" data-stack-card style="--glow: {{ .glow | safeCSS }}">{{ end }}
-      <div class="tilt-deck__avatar" style="--avatar-glow: {{ .glow | safeCSS }}">
-        {{ if .image }}
-        <img src="{{ $up }}{{ strings.TrimPrefix "/" .image }}" alt="{{ .name }}" loading="lazy" decoding="async">
-        {{ else }}
-        <span class="tilt-deck__avatar-letter">{{ upper (substr .name 0 1) }}</span>
-        {{ end }}
+    <div class="pc-card-wrapper" data-stack-card style="--avatar-glow: {{ .glow | safeCSS }}; --inner-gradient: {{ .gradient | safeCSS }}">
+      <div class="pc-behind" aria-hidden="true"></div>
+      <div class="pc-card-shell">
+        <section class="pc-card">
+          <div class="pc-inside" aria-hidden="true"></div>
+          <div class="pc-shine" aria-hidden="true"></div>
+          <div class="pc-glare" aria-hidden="true"></div>
+          <div class="pc-scrim" aria-hidden="true"></div>
+          <div class="pc-content pc-avatar-content">
+            {{ if .image }}
+            <img class="pc-avatar" src="{{ $up }}{{ strings.TrimPrefix "/" .image }}" alt="{{ .name }}" loading="lazy" decoding="async">
+            {{ else }}
+            <span class="pc-avatar pc-avatar--letter" aria-hidden="true">{{ upper (substr .name 0 1) }}</span>
+            {{ end }}
+          </div>
+          <div class="pc-content pc-details">
+            <h3>{{ .name }}</h3>
+            <p>{{ .title }}</p>
+          </div>
+          <div class="pc-user-info">
+            <div class="pc-user-details">
+              <div class="pc-mini-avatar">
+                {{ if .image }}<img src="{{ $up }}{{ strings.TrimPrefix "/" .image }}" alt="" loading="lazy" decoding="async">{{ else }}<span class="pc-mini-letter" aria-hidden="true">{{ upper (substr .name 0 1) }}</span>{{ end }}
+              </div>
+              <div class="pc-user-text">
+                <div class="pc-handle">@{{ .handle }}</div>
+                <div class="pc-status"><i class="pc-status-dot"></i>{{ .status }}</div>
+              </div>
+            </div>
+            {{ if .link }}
+            <a class="pc-contact-btn pc-contact-btn--float" href="{{ .link }}" target="_blank" rel="noopener">访问站点</a>
+            {{ end }}
+          </div>
+        </section>
       </div>
-      <h2 class="tilt-deck__title">{{ .name }}</h2>
-      <p class="tilt-deck__handle">@{{ .handle }} · {{ .title }}</p>
-      <span class="tilt-deck__status"><i class="tilt-deck__status-dot"></i>{{ .status }}</span>
-    {{ if .link }}</a>{{ else }}</div>{{ end }}
+    </div>
     {{ end }}
   </div>
 

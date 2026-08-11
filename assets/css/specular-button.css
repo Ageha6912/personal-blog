@@ -19,6 +19,7 @@
     inset: -20px;
     pointer-events: none;
     z-index: 1;
+    border-radius: inherit;
 }
 
 .specular-button__fx canvas {
