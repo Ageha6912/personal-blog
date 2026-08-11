@@ -216,7 +216,13 @@ function onScroll() {
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-if (backTop) backTop.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+if (backTop) {
+    backTop.addEventListener('click', () => {
+        const lenis = window.__lenis;
+        if (lenis) lenis.scrollTo(0);
+        else scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
 
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(en => {

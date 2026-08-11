@@ -8,7 +8,6 @@
 
 (function () {
     const wrapper = $('#postsGrid');
-    const endEl = $('#scrollStackEnd');
     if (!wrapper || reducedMotion) return;
 
     /* 筛选：只处理当前有尺寸的卡片（避免隐藏的搜索空态干扰） */
@@ -27,17 +26,27 @@
     function measureLevels() {
         levels = cards.map((card, i) => {
             const top = card.getBoundingClientRect().top + window.scrollY;
-            const afterBottom = endEl
-                ? (endEl.getBoundingClientRect().top + window.scrollY)
-                : (top + card.getBoundingClientRect().height);
-            /* 每张卡片的“激活阈值”按其文档高度 + 1.5 屏推进 */
-            const threshold = afterBottom + getVH() * 1.5;
+            const vh = getVH();
+            const h = card.getBoundingClientRect().height;
+            let threshold;
+            if (top + h <= vh) {
+                /* 整卡都在首屏内：初始即归位 */
+                threshold = -1;
+            } else if (top < vh) {
+                /* 跨越首屏底边的卡片：初始停在“露出半张”的位置，顶部时正好看到 2.5 张 */
+                const ty0 = Math.max(0, vh - h / 2 - top);
+                threshold = 0.375 * ty0;
+            } else {
+                /* 首屏下方：进入视口下半部开始释放，到视口中部完全归位 */
+                threshold = top - vh * 0.6;
+            }
             return { top, threshold };
         });
     }
 
     /* 进入各自阈值后，按各自节奏拉平到 y=0（卡片原生位置），超时之后淡出至原样 */
     const progress = {};
+    let initialized = false;
     const resetCard = (card, i) => {
         card.style.willChange = 'auto';
         card.style.opacity = '';
@@ -50,6 +59,7 @@
     function update() {
         const vh = getVH();
         const limit = Math.max(1, vh * 0.6);
+        const firstRun = !initialized;
 
         cards.forEach((card, i) => {
             const lv = levels[i];
@@ -71,12 +81,16 @@
                     card.style.opacity = '0';
                     card.style.transform = 'translateY(' + (vh * 1.2) + 'px) scale(0.9)';
                     card.style.filter = 'brightness(0.7)';
-                    pr.current = 0;
+                    pr.current = firstRun ? p : 0;
                 }
                 pr.target = p;
                 /* 指数平滑，越接近终点越快 */
-                const k = 1 - Math.exp(-0.35);
-                pr.current += (pr.target - pr.current) * k;
+                if (firstRun) {
+                    pr.current = p;
+                } else {
+                    const k = 1 - Math.exp(-0.35);
+                    pr.current += (pr.target - pr.current) * k;
+                }
                 const v = Math.max(0, Math.min(1, pr.current));
 
                 /* 位移：堆叠时悬停空中约 1.2 屏，逐渐下落到 0 */
@@ -92,6 +106,7 @@
     /* 滚动由 Lenis 驱动时也同步 */
     measureLevels();
     update();
+    initialized = true;
     addEventListener('scroll', update, { passive: true });
     addEventListener('resize', () => { measureLevels(); update(); }, { passive: true });
     const lenis = window.__lenis;

@@ -20,19 +20,19 @@
 
   <nav class="post-nav section-wrap" aria-label="文章导航">
     {{ if .PrevInSection }}
-    <a class="post-nav__item post-nav__item--prev" href="{{ .PrevInSection.RelPermalink }}">
+    <a class="post-nav__item post-nav__item--prev" href="{{ $up }}{{ strings.TrimPrefix "/" .PrevInSection.RelPermalink }}index.html">
       <small>← 上一篇</small>
       <span>{{ .PrevInSection.Title }}</span>
     </a>
     {{ end }}
     {{ if .NextInSection }}
-    <a class="post-nav__item post-nav__item--next" href="{{ .NextInSection.RelPermalink }}">
+    <a class="post-nav__item post-nav__item--next" href="{{ $up }}{{ strings.TrimPrefix "/" .NextInSection.RelPermalink }}index.html">
       <small>下一篇 →</small>
       <span>{{ .NextInSection.Title }}</span>
     </a>
     {{ end }}
   </nav>
 
-  <a class="btn btn-ghost post-back section-wrap" href="{{ $up }}posts/">← 返回文章列表</a>
+  <a class="btn btn-ghost post-back section-wrap" href="{{ $up }}posts/index.html">← 返回文章列表</a>
 </article>
 {{ end }}

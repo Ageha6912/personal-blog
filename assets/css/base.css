@@ -60,6 +60,10 @@
 
 html { scroll-behavior: smooth; }
 
+/* Lenis 平滑滚动激活时关闭 CSS 平滑，避免双重平滑冲突（Lenis 官方推荐） */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     background: var(--bg);

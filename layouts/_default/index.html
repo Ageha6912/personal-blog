@@ -3,7 +3,7 @@
 <div class="home">
   {{/* ============ 英雄区（玻璃扭曲文字 + 打字机副标题） ============ */}}
   <section id="home" class="hero section-wrap">
-    <a class="hero-avatar reveal" href="{{ $up }}about/" aria-label="查看关于页">
+    <a class="hero-avatar reveal" href="{{ $up }}about/index.html" aria-label="查看关于页">
       <img src="{{ $up }}{{ strings.TrimPrefix "/" (site.Params.avatar | default "/avatar.png") }}" alt="{{ site.Params.author }}" width="96" height="96">
     </a>
     <div id="warpText" class="warp-text" aria-label="你好，我是过江伟">
@@ -12,8 +12,8 @@
     <p class="hero-subtitle reveal">我没有标签，只有想去的地方 ——</p>
     <p class="hero-typed reveal"><span id="typedText"></span></p>
     <div class="hero-cta reveal">
-      <a class="btn btn-primary" href="{{ $up }}posts/">阅读文章</a>
-      <a class="btn btn-ghost" href="{{ $up }}about/">认识我</a>
+      <a class="btn btn-primary" href="{{ $up }}posts/index.html">阅读文章</a>
+      <a class="btn btn-ghost" href="{{ $up }}about/index.html">认识我</a>
     </div>
   </section>
 
@@ -44,13 +44,14 @@
   <section id="posts" class="section-wrap">
     <h2 class="section-title reveal">最近文章<small>近期的思考与手记</small></h2>
     <div id="postsGrid" class="home-posts-grid">
+      {{ $page := . }}
       {{ $recent := where site.RegularPages "Section" "posts" | first 4 }}
       {{ range $i, $p := $recent }}
-        {{ partial "post-card.html" (dict "Post" $p "Index" $i) }}
+        {{ partial "post-card.html" (dict "Post" $p "Index" $i "Page" $page) }}
       {{ end }}
     </div>
     <div class="section-more reveal">
-      <a class="btn btn-ghost" href="{{ $up }}posts/">查看全部文章 →</a>
+      <a class="btn btn-ghost" href="{{ $up }}posts/index.html">查看全部文章 →</a>
     </div>
   </section>
 
@@ -61,7 +62,7 @@
     <div class="about-preview__links reveal">
       {{ with site.Params.email }}<a class="btn btn-ghost" href="mailto:{{ . }}">发邮件</a>{{ end }}
       {{ with site.Params.github }}<a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
-      <a class="btn btn-ghost" href="{{ $up }}about/">完整介绍 →</a>
+      <a class="btn btn-ghost" href="{{ $up }}about/index.html">完整介绍 →</a>
     </div>
   </section>
 </div>

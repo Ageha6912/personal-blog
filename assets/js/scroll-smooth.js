@@ -19,8 +19,9 @@
     function init() {
         if (lenis || !window.Lenis) return;
         lenis = new Lenis({
-            duration: 1.1,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            /* 用 lerp 指数平滑替代 duration+渐近缓动：
+               方向反转即时响应，避免"滑到底后向上滚要等缓动尾巴"的粘滞感 */
+            lerp: 0.1,
             smoothWheel: true,
             touchMultiplier: 1.5
         });

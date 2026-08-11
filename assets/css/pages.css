@@ -48,9 +48,11 @@
 .btn:active { transform: scale(.97); }
 
 .btn-primary {
-    background: var(--accent);
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
     color: #fff;
-    box-shadow: 0 6px 18px -6px rgba(61, 125, 216, .55);
+    box-shadow:
+        0 6px 18px -6px rgba(61, 125, 216, .55),
+        0 6px 24px -8px rgba(226, 111, 165, .5);
 }
 
 .btn-primary:hover { transform: translateY(-2px); }
@@ -62,6 +64,9 @@
 }
 
 .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); color: var(--accent); }
+
+/* 页脚导航（关于页 / 致谢页的返回首页按钮）：与上方主卡片留出间距 */
+.page-foot-nav { margin-top: 2.5rem; }
 
 /* 评论区占位（正文下方） */
 .section-divider {
@@ -219,6 +224,9 @@
     flex-direction: column;
     gap: 1.1rem;
     position: relative;
+    /* 预留滚动堆叠的底部空间：卡片最多下移 1.2 屏，避免 transform 撑出虚高
+       导致 Lenis 记录的上限与实际可滚动高度不一致（到底后卡住、返回顶部失效） */
+    padding-bottom: calc(100vh * 1.2);
 }
 
 .post-card {
@@ -798,6 +806,31 @@
     object-fit: cover;
     display: block;
     background: var(--card-2);
+}
+
+.tilt-deck__avatar-letter {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--avatar-glow, var(--accent)), color-mix(in srgb, var(--avatar-glow, var(--accent)) 30%, #141828));
+}
+
+.tilt-deck--link {
+    text-decoration: none;
+    color: inherit;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.tilt-deck--link:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
 }
 
 .tilt-deck__title { margin: 0; font-size: 1.1rem; font-weight: 800; color: var(--text); }

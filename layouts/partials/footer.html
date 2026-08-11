@@ -2,7 +2,7 @@
 <footer id="contact" class="site-footer">
   <div class="site-footer__inner">
     <div class="site-footer__info">
-      <a class="site-brand" href="{{ site.Home.RelPermalink }}">
+      <a class="site-brand" href="{{ $up }}index.html">
         <span class="site-brand__dot"></span>
         <span class="site-brand__text">过江伟的博客</span>
       </a>
@@ -10,16 +10,16 @@
     </div>
     <nav class="site-footer__nav" aria-label="页脚导航">
       <h2 class="site-footer__heading">站点</h2>
-      <a href="{{ site.Home.RelPermalink }}">首页</a>
-      <a href="{{ $up }}posts/">文章</a>
-      <a href="{{ $up }}about/">关于</a>
-      <a href="{{ $up }}acknowledgements/">致谢</a>
+      <a href="{{ $up }}index.html">首页</a>
+      <a href="{{ $up }}posts/index.html">文章</a>
+      <a href="{{ $up }}about/index.html">关于</a>
+      <a href="{{ $up }}acknowledgements/index.html">致谢</a>
     </nav>
     <div class="site-footer__contact">
       <h2 class="site-footer__heading">联系</h2>
       {{ with site.Params.email }}<a href="mailto:{{ . }}">邮箱</a>{{ end }}
       {{ with site.Params.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
-      {{ with .OutputFormats.Get "rss" }}<a href="{{ .Permalink }}" rel="alternate" type="application/rss+xml">RSS 订阅</a>{{ end }}
+      {{ with .OutputFormats.Get "rss" }}<a href="{{ $up }}{{ strings.TrimPrefix "/" .Permalink }}" rel="alternate" type="application/rss+xml">RSS 订阅</a>{{ end }}
     </div>
   </div>
   <div class="site-footer__bottom">
