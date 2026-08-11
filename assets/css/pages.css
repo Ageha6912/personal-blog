@@ -103,6 +103,14 @@
     cursor: default;
 }
 
+/* 扭曲画布绝对定位：不参与 flex 布局，
+   避免透明画布把 fallback 文字挤出中心 */
+#warpText canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
 .hero-avatar {
     display: block;
     width: 92px;
@@ -377,7 +385,9 @@
 }
 
 .post-card__foot {
-    margin-top: .2rem;
+    /* 吸附到卡片底部：无论摘要长短，"阅读全文/次数阅读"始终在左下/右下 */
+    margin-top: auto;
+    padding-top: .45rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -860,7 +870,8 @@
 
 @media (min-width: 901px) {
     .tilt-decks {
-        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        /* 8 张卡片固定两行四列 */
+        grid-template-columns: repeat(4, 1fr);
         perspective: none;
     }
 }

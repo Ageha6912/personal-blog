@@ -22,7 +22,6 @@
     <div id="warpLabelRect" class="warp-label">你好，我是过江伟</div>
   </div>
   <script id="warpGradientScheme" type="application/json">{{ .Page.Store.Get "warpScheme" | default "{\"accent\":\"#3d7dd8\",\"accent2\":\"#e26fa5\"}" }}</script>
-  {{ partial "shaders.html" . }}
 
   {{/* ============ 技术栈 Logo 循环 ============ */}}
   <section id="stack" class="stack section-wrap" aria-label="技术栈">

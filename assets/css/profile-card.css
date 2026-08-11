@@ -36,7 +36,9 @@
     perspective: 500px;
     transform: translate3d(0, 0, 0.1px);
     position: relative;
-    touch-action: none;
+    /* 允许纵向触摸滚动：卡片铺满移动端屏幕时，页面仍能正常滑动；
+       横向手势仍留给 tilt 堆叠交互 */
+    touch-action: pan-y;
 }
 
 .pc-behind {
@@ -541,6 +543,15 @@
 }
 
 @media (max-width: 480px) {
+    /* 移动端缩小卡片：宽度收窄 + 接近正方形，避免卡片占满整屏 */
+    .tilt-decks {
+        max-width: min(86vw, 320px);
+    }
+
+    .tilt-decks .pc-card {
+        aspect-ratio: 1;
+    }
+
     .pc-details {
         top: .8rem;
     }
