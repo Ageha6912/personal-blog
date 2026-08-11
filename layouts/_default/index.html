@@ -30,7 +30,7 @@
     <div id="logoLoop" class="logoloop">
       <div class="logoloop__track" id="logoLoopTrack">
         <ul class="logoloop__list">
-          {{ range hugo.Data.tech.tech }}
+          {{ range site.Data.tech.tech }}
           <li class="logoloop__item" style="--tech: {{ .color }}">
             <a href="{{ .href }}" target="_blank" rel="noopener">{{ .title }}</a>
           </li>
@@ -85,4 +85,3 @@
   </ul>
 </nav>
 {{ end }}
-

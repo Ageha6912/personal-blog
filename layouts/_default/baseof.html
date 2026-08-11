@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.Locale | default "zh-CN" }}" data-theme="light">
+{{/* 站点为中文，固定 zh-CN；避免依赖 Hugo 新版本才有的 site.Language.Locale */}}
+<html lang="zh-CN" data-theme="light">
 <head>
   {{ partial "head.html" . }}
 </head>

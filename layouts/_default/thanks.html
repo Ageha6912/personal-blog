@@ -8,7 +8,7 @@
 
   {{/* 致谢名单卡片（照片数据来自 data/thanks.toml，移动端立体堆叠由 tilt-dec.js 驱动） */}}
   <div id="tiltDecks" class="tilt-decks section-wrap" aria-label="感谢卡片">
-    {{ range hugo.Data.thanks.people }}
+    {{ range site.Data.thanks.people }}
     <div class="pc-card-wrapper" data-stack-card style="--avatar-glow: {{ .glow | safeCSS }}; --inner-gradient: {{ .gradient | safeCSS }}">
       <div class="pc-behind" aria-hidden="true"></div>
       <div class="pc-card-shell">
