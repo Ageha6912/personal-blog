@@ -1,0 +1,15 @@
+{
+  // 显式配置后，wrangler 不会再运行自动配置（auto-config），
+  // 也就不会把构建命令注入成无法解析的 `npx hugo`。
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "personal-blog",
+  "compatibility_date": "2026-08-11",
+  "assets": {
+    // Hugo 构建输出目录
+    "directory": "public"
+  },
+  "build": {
+    // Cloudflare Workers 构建镜像自带 Hugo，直接调用系统二进制即可
+    "command": "hugo --gc"
+  }
+}
