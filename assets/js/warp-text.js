@@ -207,9 +207,9 @@ window.App && App.register('home', function () {
 
         paintOnce();
         const mo = new MutationObserver(() => {
-            if (document.documentElement.hasAttribute('data-theme')) paintOnce();
+            if (document.documentElement.classList.contains('dark')) paintOnce();
         });
-        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
         resizeHandler();
         addEventListener('resize', resizeHandler);

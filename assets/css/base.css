@@ -42,8 +42,8 @@
     --code-bg: #f7f7f7;
 }
 
-/* ---- 深色主题（中性炭黑） ---- */
-[data-theme="dark"] {
+/* ---- 深色主题（中性炭黑）：复用若依模式，以 <html>.dark 类切换 ---- */
+html.dark {
     --bg: #191919;
     --surface: #202020;
     --card: #202020;
@@ -155,7 +155,7 @@ main { position: relative; z-index: 1; }
 @keyframes sk-shimmer {
     100% { transform: translateX(100%); }
 }
-[data-theme="dark"] .sk::after {
+html.dark .sk::after {
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
 }
 
@@ -230,6 +230,20 @@ section[id] { scroll-margin-top: 96px; }
     transition: background var(--transition), color var(--transition);
 }
 .theme-toggle:hover { background: var(--card-2); color: var(--text); }
+
+/* ---- 主题切换：以切换按钮为圆心的圆形覆盖层 ----
+   common.js 创建固定全屏覆盖层，用 WAAPI 直接驱动其 clip-path 圆形扩散，
+   圆心取按钮中心坐标。覆盖层置于所有内容之上，完整盖住页面（复用若依效果）。 */
+.theme-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+}
 
 /* ---- 尊重系统“减少动效”设置 ---- */
 @media (prefers-reduced-motion: reduce) {

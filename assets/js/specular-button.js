@@ -276,7 +276,7 @@ void main() {
         let mo = null;
         if (window.MutationObserver) {
             mo = new MutationObserver(() => resolveColors());
-            mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+            mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
         }
 
         return () => {
