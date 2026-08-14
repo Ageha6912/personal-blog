@@ -1,8 +1,9 @@
 /* ============================================================
-   首页英雄区玻璃扭曲文字（WarpText，three.js）：
+   首页英雄区玻璃扭曲文字（WarpText，three.js）—— 首页 mount：
    1. 把 DOM 里的真实文本转到 SVG foreignObject 再绘到离屏画布
    2. three.js 建片，vertex shader 用意 0.55 按正弦波扭曲 (warpX)
    3. 指针靠近时提升 wave strength，松开渐隐
+   每次进入首页时重建，离开时由返回的 cleaner 释放资源。
    ============================================================ */
 'use strict';
 
@@ -74,13 +75,16 @@ void main() {
 }
 `;
 
-(function () {
+window.App && App.register('home', function () {
     const host = $('#warpText');
     if (!host) return;
     if (reducedMotion) return;
 
     const sandbox = $('#warpSandbox');
     if (!sandbox) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let cleaner = null;
 
     /* --- 离屏贴图：直接用 canvas 2D 绘制文字 ---
        旧实现把 DOM 文字转成 SVG foreignObject 再画到画布，Chrome/Edge
@@ -128,9 +132,7 @@ void main() {
     /* --- three.js 渲染 --- */
     let scene, camera, renderer, mesh;
     let uniforms;
-    let cleaner = null;
     let repaint = null;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     /* 从首页 script type="application/json" 读渐变配色，读不到用默认 */
     function readScheme() {
@@ -259,5 +261,5 @@ void main() {
     };
     boot();
 
-    addEventListener('beforeunload', () => { if (cleaner) cleaner(); });
-})();
+    return () => { if (cleaner) cleaner(); };
+});

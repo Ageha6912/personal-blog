@@ -245,18 +245,23 @@ if (backTopRocket) {
     });
 }
 
-const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(en => {
-        if (en.isIntersecting) {
-            en.target.classList.add('visible');
-            if (en.target.classList.contains('border-glow-card') && !reducedMotion) sweepCard(en.target);
-            en.target.addEventListener('transitionend', () => {
-                en.target.style.transitionDelay = '';
-            }, { once: true });
-            revealObserver.unobserve(en.target);
-        }
-    });
-}, { threshold: 0.12 });
+function initReveal() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+            if (en.isIntersecting) {
+                en.target.classList.add('visible');
+                if (en.target.classList.contains('border-glow-card') && !reducedMotion) sweepCard(en.target);
+                en.target.addEventListener('transitionend', () => {
+                    en.target.style.transitionDelay = '';
+                }, { once: true });
+                observer.unobserve(en.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    $$('.reveal').forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+}
+window.App && App.register('*', initReveal);
 
 /* ============================================================
   BorderGlow 交互：指针靠近卡片边缘时写入
@@ -298,9 +303,13 @@ function sweepCard(card) {
     });
 }
 
-const postsGrid = $('#postsGrid');
-if (postsGrid) {
-    postsGrid.addEventListener('pointermove', (e) => {
+/* 卡片/按钮的指针高光（BorderGlow 描边 + postsGrid 光锥）是页面级效果，
+   每次路由切换后需对新的 .post-card 重新挂载，因此注册为 mount 函数。
+   BorderGlow 的 edge 注入由 border-glow.js 负责，这里只做 pointermove 光锥。 */
+function initPostsGridGlow() {
+    const grid = $('#postsGrid');
+    if (!grid) return;
+    grid.addEventListener('pointermove', (e) => {
         const card = e.target.closest('.border-glow-card');
         if (!card) return;
 
@@ -322,14 +331,32 @@ if (postsGrid) {
         card.style.setProperty('--cursor-angle', angle.toFixed(3) + 'deg');
     });
 }
+window.App && App.register('*', initPostsGridGlow);
 
-$$('.reveal').forEach(el => revealObserver.observe(el));
-
-/* ============================================================
-  加载动画：页面就绪后淡出
-  ============================================================ */
-const loader = $('#loader');
-if (loader) setTimeout(() => loader.classList.add('hide'), 700);
+/* 图片懒加载：对 data-src 占位的 <img> 用 IntersectionObserver 滚动到才加载。
+   原生 loading="lazy" 已覆盖多数场景；此观察器负责路由换页后注入的图片，
+   确保滚动到视口附近才真正请求资源。 */
+function initLazyImages() {
+    const imgs = Array.from(document.querySelectorAll('img[data-src]'));
+    if (!imgs.length) return;
+    let observer;
+    if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver((entries) => {
+            entries.forEach(en => {
+                if (!en.isIntersecting) return;
+                const img = en.target;
+                img.src = img.getAttribute('data-src');
+                img.removeAttribute('data-src');
+                observer.unobserve(img);
+            });
+        }, { rootMargin: '200px' });
+        imgs.forEach(img => observer.observe(img));
+    } else {
+        imgs.forEach(img => { img.src = img.getAttribute('data-src'); });
+    }
+    return () => { if (observer) observer.disconnect(); };
+}
+window.App && App.register('*', initLazyImages);
 
 /* ============================================================
   其余平滑滚动兜底（对没有 scroll-behavior 的旧浏览器）

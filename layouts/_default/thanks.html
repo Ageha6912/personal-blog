@@ -6,47 +6,19 @@
     <div class="prose">{{ .Content }}</div>
   </section>
 
-  {{/* 致谢名单卡片（照片数据来自 data/thanks.toml，移动端立体堆叠由 tilt-dec.js 驱动） */}}
-  <div id="tiltDecks" class="tilt-decks section-wrap" aria-label="感谢卡片">
-    {{ range site.Data.thanks.people }}
-    <div class="pc-card-wrapper" data-stack-card style="--avatar-glow: {{ .glow | safeCSS }}; --inner-gradient: {{ .gradient | safeCSS }}">
-      <div class="pc-behind" aria-hidden="true"></div>
-      <div class="pc-card-shell">
-        <section class="pc-card">
-          <div class="pc-inside" aria-hidden="true"></div>
-          <div class="pc-shine" aria-hidden="true"></div>
-          <div class="pc-glare" aria-hidden="true"></div>
-          <div class="pc-scrim" aria-hidden="true"></div>
-          <div class="pc-content pc-avatar-content">
-            {{ if .image }}
-            <img class="pc-avatar" src="{{ $up }}{{ strings.TrimPrefix "/" .image }}" alt="{{ .name }}" loading="lazy" decoding="async"{{ if .link }} style="object-position:center"{{ end }}>
-            {{ else }}
-            <span class="pc-avatar pc-avatar--letter" aria-hidden="true">{{ upper (substr .name 0 1) }}</span>
-            {{ end }}
-          </div>
-          <div class="pc-content pc-details">
-            <h3>{{ .name }}</h3>
-            <p>{{ .title }}</p>
-          </div>
-          <div class="pc-user-info">
-            <div class="pc-user-details">
-              <div class="pc-mini-avatar">
-                {{ if .image }}<img src="{{ $up }}{{ strings.TrimPrefix "/" .image }}" alt="" loading="lazy" decoding="async">{{ else }}<span class="pc-mini-letter" aria-hidden="true">{{ upper (substr .name 0 1) }}</span>{{ end }}
-              </div>
-              <div class="pc-user-text">
-                <div class="pc-handle">@{{ .handle }}</div>
-                <div class="pc-status"><i class="pc-status-dot"></i>{{ .status }}</div>
-              </div>
-            </div>
-            {{ if .link }}
-            <a class="pc-contact-btn pc-contact-btn--float" href="{{ .link }}" target="_blank" rel="noopener">访问站点</a>
-            {{ end }}
-          </div>
-        </section>
-      </div>
-    </div>
-    {{ end }}
-  </div>
+  {{/* 友情链接：仅两个站，极简链接卡 */}}
+  <section class="thanks-links section-wrap reveal" aria-label="感谢链接">
+    <a class="thanks-link" href="https://tak1na.cn" target="_blank" rel="noopener">
+      <span class="thanks-link__name">tak1na.cn</span>
+      <span class="thanks-link__note">好友站点</span>
+      <span class="thanks-link__arrow" aria-hidden="true">↗</span>
+    </a>
+    <a class="thanks-link" href="https://19y.cc" target="_blank" rel="noopener">
+      <span class="thanks-link__name">19y.cc</span>
+      <span class="thanks-link__note">好友站点</span>
+      <span class="thanks-link__arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
 
   <nav class="page-foot-nav section-wrap">
     <a class="btn btn-ghost" href="{{ $up }}index.html">← 返回首页</a>

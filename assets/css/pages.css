@@ -8,7 +8,7 @@
    通用：区块宽度 / 标题 / 按钮
    ============================================================ */
 .section-wrap {
-    width: min(720px, calc(100% - 3rem));
+    width: min(1100px, calc(100% - 3rem));
     margin-inline: auto;
 }
 
@@ -65,7 +65,7 @@
 
 .section-divider {
     display: block;
-    width: min(720px, calc(100% - 3rem));
+    width: min(1100px, calc(100% - 3rem));
     margin: 3rem auto 0;
     text-align: center;
     color: var(--text-3);
@@ -237,9 +237,23 @@
     border: 1px solid var(--border);
     border-radius: 0;
     padding: 1.5rem;
-    transition: border-color var(--transition), background var(--transition);
+    transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow .28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color var(--transition), background var(--transition);
 }
-.post-card:hover { background: var(--card-2); border-color: var(--border-strong); box-shadow: none; }
+/* 悬浮：卡片轻轻上浮 + 背景变色 + 柔和投影。
+   用网格容器提升特异性，确保压过首页卡片的 .reveal.visible{transform:translateY(0)}（后者声明更靠后）。 */
+.home-posts-grid .post-card:hover,
+.posts-grid .post-card:hover {
+    transform: translateY(-5px);
+    background: var(--card-2);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-posts-grid .post-card:hover,
+    .posts-grid .post-card:hover { transform: none; }
+}
 
 .post-card__bar,
 .post-card__num { display: none; }
@@ -671,25 +685,58 @@
 
 .thanks-hero .prose { color: var(--text-2); }
 
-.tilt-decks {
-    position: relative;
+/* 致谢页友情链接：极简链接卡 */
+.thanks-links {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
+    max-width: 720px;
     padding: 2.5rem 0 3.5rem;
 }
 
-@media (min-width: 901px) {
-    .tilt-decks { grid-template-columns: repeat(4, 1fr); }
+.thanks-link {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    padding: 1.4rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow .28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color var(--transition), background var(--transition);
+}
+.thanks-link:hover {
+    transform: translateY(-4px);
+    background: var(--card-2);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-lg);
+}
+@media (prefers-reduced-motion: reduce) {
+    .thanks-link:hover { transform: none; }
 }
 
-.tilt-deck {
-    border: 1px solid var(--border);
-    background: var(--card);
-    border-radius: var(--radius);
-    padding: 1.5rem 1.25rem;
-    text-align: center;
-    box-shadow: none;
+.thanks-link__name {
+    font-size: 1.05rem;
+    font-weight: 650;
+    letter-spacing: -.01em;
+}
+.thanks-link__note {
+    margin-left: auto;
+    font-size: .82rem;
+    color: var(--text-3);
+}
+.thanks-link__arrow {
+    font-size: 1.05rem;
+    color: var(--text-2);
+    transition: transform var(--transition);
+}
+.thanks-link:hover .thanks-link__arrow { transform: translate(2px, -2px); }
+
+@media (max-width: 640px) {
+    .thanks-links { grid-template-columns: 1fr; }
 }
 
 /* ============================================================
@@ -703,7 +750,7 @@
 }
 
 .site-footer__inner {
-    width: min(720px, calc(100% - 3rem));
+    width: min(1100px, calc(100% - 3rem));
     margin-inline: auto;
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
@@ -758,7 +805,7 @@
 .site-footer__contact a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
 .site-footer__bottom {
-    width: min(720px, calc(100% - 3rem));
+    width: min(1100px, calc(100% - 3rem));
     margin: 2rem auto 0;
     padding-top: 1.2rem;
     border-top: 1px solid var(--border);
@@ -818,7 +865,7 @@
 }
 
 .site-header__inner {
-    width: min(720px, calc(100% - 3rem));
+    width: min(1100px, calc(100% - 3rem));
     margin-inline: auto;
     display: flex;
     align-items: center;

@@ -1,12 +1,12 @@
 /* ============================================================
-   关于页时光轴（Trail Explorer）：
+   关于页时光轴（Trail Explorer）—— 关于页 mount：
    基于列表滚动的渐进线系统 —— 中心竖线随滚动生长，
    交互元素（指针跟随、渐变卡片）由 CSS 变量驱动。
    服务端已渲染节点，这里只做入场与生长动画。
    ============================================================ */
 'use strict';
 
-(function () {
+window.App && App.register('about', function () {
     const trail = $('#trailWrap');
     if (!trail || reducedMotion) return;
     const nodes = Array.from(trail.querySelectorAll('[data-timeline-node]'));
@@ -60,8 +60,17 @@
     }
 
     render();
-    addEventListener('scroll', render, { passive: true });
-    addEventListener('resize', render, { passive: true });
+    const onScroll = () => render();
+    const onResize = () => render();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onResize, { passive: true });
     const lenis = window.__lenis;
-    if (lenis) lenis.on('scroll', render);
-})();
+    if (lenis) lenis.on('scroll', onScroll);
+
+    return () => {
+        removeEventListener('scroll', onScroll);
+        removeEventListener('resize', onResize);
+        const l2 = window.__lenis;
+        if (l2 && l2.off) l2.off('scroll', onScroll);
+    };
+});

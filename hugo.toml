@@ -1,12 +1,12 @@
 baseURL = "/"
 locale = "zh-CN"
-title = "过江伟 - 个人博客"
+title = "heandrao - 个人博客"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 relativeURLs = true
 
 [params]
-  author = "过江伟"
+  author = "heandrao"
   email = "heandrao@gmail.com"
   github = "https://github.com/Ageha920"
   avatar = "/avatar.png"

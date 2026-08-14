@@ -1,11 +1,11 @@
 /* ============================================================
-   技术栈 Logo 循环（LogoLoop）：
+   技术栈 Logo 循环（LogoLoop）—— 首页 mount：
    多条列表副本无缝滚动，速度指数平滑趋近目标值、
    悬停暂停、缩放悬停、两端淡出（条目已由 Hugo 服务端渲染）
    ============================================================ */
 'use strict';
 
-(function () {
+window.App && App.register('home', function () {
     const loop = $('#logoLoop');
     const track = $('#logoLoopTrack');
     if (!loop || !track) return;
@@ -22,6 +22,7 @@
     let hovered = false;
     let rafId = null;
     let lastTs = null;
+    let resizeObserver = null;
 
     function cloneLists(copies) {
         const lists = track.querySelectorAll('.logoloop__list');
@@ -66,14 +67,25 @@
 
     /* 容器尺寸变化时重建副本数 */
     if (window.ResizeObserver) {
-        new ResizeObserver(() => { build(); }).observe(loop);
+        resizeObserver = new ResizeObserver(() => { build(); });
+        resizeObserver.observe(loop);
     } else {
         addEventListener('resize', build, { passive: true });
     }
 
-    track.addEventListener('pointerenter', () => { hovered = true; });
-    track.addEventListener('pointerleave', () => { hovered = false; });
+    const onEnter = () => { hovered = true; };
+    const onLeave = () => { hovered = false; };
+    track.addEventListener('pointerenter', onEnter);
+    track.addEventListener('pointerleave', onLeave);
 
     build();
     if (!reducedMotion) rafId = requestAnimationFrame(tick);
-})();
+
+    return () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        if (resizeObserver) resizeObserver.disconnect();
+        removeEventListener('resize', build);
+        track.removeEventListener('pointerenter', onEnter);
+        track.removeEventListener('pointerleave', onLeave);
+    };
+});

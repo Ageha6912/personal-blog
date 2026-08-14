@@ -1,10 +1,10 @@
 /* ============================================================
-   左侧导航侧边栏（LineSidebar）：
+   左侧导航侧边栏（LineSidebar）—— 首页 mount：
    悬浮高亮 + 点击跳转 + 滚动联动（仅 >=1280px 宽屏显示）
    ============================================================ */
 'use strict';
 
-(function () {
+window.App && App.register('home', function () {
     const sidebarList = $('#lineSidebarList');
     if (!sidebarList) return;
 
@@ -28,6 +28,13 @@
     let rafId = null;
     let last = 0;
     let activeIdx = 0;
+
+    function syncActive() {
+        itemEls.forEach((el, i) => {
+            if (activeIdx === i) el.setAttribute('aria-current', 'true');
+            else el.removeAttribute('aria-current');
+        });
+    }
 
     itemEls.forEach((li, i) => {
         li.addEventListener('click', () => {
@@ -70,15 +77,8 @@
         rafId = requestAnimationFrame(runFrame);
     }
 
-    function syncActive() {
-        itemEls.forEach((el, i) => {
-            if (activeIdx === i) el.setAttribute('aria-current', 'true');
-            else el.removeAttribute('aria-current');
-        });
-    }
-
     /* 指针悬浮：越靠近某一项，该项越亮、越右移 */
-    sidebarList.addEventListener('pointermove', (e) => {
+    const onMove = (e) => {
         const listRect = sidebarList.getBoundingClientRect();
         const pointerY = e.clientY - listRect.top;
         itemEls.forEach((el, i) => {
@@ -88,15 +88,17 @@
             targets[i] = ease(Math.max(0, 1 - distance / proximityRadius));
         });
         startLoop();
-    });
-
-    sidebarList.addEventListener('pointerleave', () => {
+    };
+    const onLeave = () => {
         targets.forEach((_, i) => { targets[i] = 0; });
         startLoop();
-    });
+    };
+
+    sidebarList.addEventListener('pointermove', onMove);
+    sidebarList.addEventListener('pointerleave', onLeave);
 
     /* 滚动联动：当前所在区块对应的项保持高亮 */
-    addEventListener('scroll', () => {
+    const onScroll = () => {
         let currentSection = 'home';
         sectionMap.forEach((id, i) => {
             const el = document.getElementById(id);
@@ -108,5 +110,13 @@
             syncActive();
             startLoop();
         }
-    }, { passive: true });
-})();
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+
+    return () => {
+        if (rafId != null) cancelAnimationFrame(rafId);
+        sidebarList.removeEventListener('pointermove', onMove);
+        sidebarList.removeEventListener('pointerleave', onLeave);
+        removeEventListener('scroll', onScroll);
+    };
+});

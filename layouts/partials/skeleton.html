@@ -1,0 +1,5 @@
+{{/* 骨架屏遮罩：替代旧的加载转圈。首屏由 JS 依据当前 body 类填充占位结构；
+     SPA 切换时由路由按目标页类型填充。JS 负责 show/hide，这里只放容器。 */}}
+<div id="skeleton" class="skeleton" aria-hidden="true">
+  <div class="skeleton__body" id="skeletonBody"></div>
+</div>

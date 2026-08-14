@@ -4,11 +4,9 @@
   {{/* ============ 英雄区（玻璃扭曲文字 + 打字机副标题） ============ */}}
   <section id="home" class="hero section-wrap">
     <div class="hero-inner reveal">
-      <div id="warpText" class="warp-text" aria-label="你好，我是过江伟">
-        <span class="warp-fallback" aria-hidden="true">👋 你好，我是过江伟</span>
+      <div id="warpText" class="warp-text" aria-label="你好，我是 heandrao">
+        <span class="warp-fallback" aria-hidden="true">你好，我是 heandrao</span>
       </div>
-      <p class="hero-subtitle">我没有标签，只有想去的地方 ——</p>
-      <p class="hero-typed"><span id="typedText"></span></p>
       <div class="hero-cta">
         <a class="btn" href="{{ $up }}posts/index.html">阅读文章 →</a>
         <a class="btn" href="{{ $up }}about/index.html">认识我 →</a>
@@ -18,19 +16,9 @@
 
   {{/* 扭曲文字所需的离屏渲染源与渐变方案 */}}
   <div id="warpSandbox" class="warp-sandbox" aria-hidden="true">
-    <div id="warpLabelRect" class="warp-label">你好，我是过江伟</div>
+    <div id="warpLabelRect" class="warp-label">你好，我是 heandrao</div>
   </div>
   <script id="warpGradientScheme" type="application/json">{{ .Page.Store.Get "warpScheme" | default "{\"accent\":\"#37352f\",\"accent2\":\"#6b6a67\"}" }}</script>
-
-  {{/* ============ 技术栈 Logo 循环 ============ */}}
-  <section id="stack" class="stack section-wrap" aria-label="技术栈">
-    <h2 class="section-title reveal">🧰 技能栈<small>我在使用的工具与语言</small></h2>
-    <div class="tech-tags reveal">
-      {{ range site.Data.tech.tech }}
-      <a class="tech-tag" href="{{ .href }}" target="_blank" rel="noopener">#{{ .title }}</a>
-      {{ end }}
-    </div>
-  </section>
 
   {{/* ============ 最近文章（横向卡片） ============ */}}
   <section id="posts" class="section-wrap">
@@ -44,6 +32,16 @@
     </div>
     <div class="section-more reveal">
       <a class="btn btn-ghost" href="{{ $up }}posts/index.html">查看全部文章 →</a>
+    </div>
+  </section>
+
+  {{/* ============ 技术栈 Logo 循环 ============ */}}
+  <section id="stack" class="stack section-wrap" aria-label="技术栈">
+    <h2 class="section-title reveal">🧰 技能栈<small>我在使用的工具与语言</small></h2>
+    <div class="tech-tags reveal">
+      {{ range site.Data.tech.tech }}
+      <a class="tech-tag" href="{{ .href }}" target="_blank" rel="noopener">#{{ .title }}</a>
+      {{ end }}
     </div>
   </section>
 

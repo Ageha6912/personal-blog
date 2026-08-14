@@ -1,12 +1,12 @@
 /* ============================================================
-   文章列表页滚动堆积效果（ScrollStack）：
+   文章列表页滚动堆积效果（ScrollStack）—— 文章页 mount：
    首屏外的卡片从底部堆叠，向上滚动时逐张释放到原位，
    向下滚动重新叠回；已释放的卡片带轻微纵向错位与亮度衰减。
    依赖 Lenis 平滑滚动（由 scroll-smooth.js 统一初始化）。
    ============================================================ */
 'use strict';
 
-(function () {
+window.App && App.register('posts', function () {
     const wrapper = $('#postsGrid');
     if (!wrapper || reducedMotion) return;
 
@@ -107,11 +107,25 @@
     measureLevels();
     update();
     initialized = true;
-    addEventListener('scroll', update, { passive: true });
-    addEventListener('resize', () => { measureLevels(); update(); }, { passive: true });
+    const onScroll = () => update();
+    const onResize = () => { measureLevels(); update(); };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onResize, { passive: true });
     const lenis = window.__lenis;
-    if (lenis) lenis.on('scroll', update);
+    if (lenis) lenis.on('scroll', onScroll);
 
     /* 搜索过滤后移除隐藏卡片参与计算（显示时再恢复） */
-    if (window.__searchHooks) window.__searchHooks.push(update);
-})();
+    const searchHook = () => update();
+    if (window.__searchHooks) window.__searchHooks.push(searchHook);
+
+    return () => {
+        removeEventListener('scroll', onScroll);
+        removeEventListener('resize', onResize);
+        const l2 = window.__lenis;
+        if (l2 && l2.off) l2.off('scroll', onScroll);
+        if (window.__searchHooks) {
+            const i = window.__searchHooks.indexOf(searchHook);
+            if (i >= 0) window.__searchHooks.splice(i, 1);
+        }
+    };
+});

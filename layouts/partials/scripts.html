@@ -2,6 +2,7 @@
 {{/* 核心脚本走 Hugo 资产管线（合并+指纹），第三方库 async 异步加载。
      即使 CDN 被墙/超时，主题、加载动画、reveal 等基础功能也始终可用。 */}}
 {{ $js := slice
+    (resources.Get "js/router.js")
     (resources.Get "js/common.js")
     (resources.Get "js/specular-button.js")
     (resources.Get "js/border-glow.js")
@@ -14,8 +15,6 @@
     (resources.Get "js/scroll-stack.js")
     (resources.Get "js/views-search.js")
     (resources.Get "js/trail-explorer.js")
-    (resources.Get "js/tilt-dec.js")
-    (resources.Get "js/profile-card.js")
     (resources.Get "js/pill-nav.js")
     | resources.Concat "js/bundle.js"
     | fingerprint }}

@@ -1,12 +1,13 @@
 /* ============================================================
-   BorderGlow（React Bits 组件原生移植的轻量版）：
+   BorderGlow（React Bits 组件原生移植的轻量版）—— 全站 mount：
    指针靠近 .post-card 时，卡片边缘渐变描边 + 光锥随指针位置亮起。
    由 JS 写入 --edge-proximity / --cursor-x / --cursor-y 变量，
    CSS 负责两层的样式与透明度过渡。
+   路由换页后新卡片需重新注入 edge 层并挂载监听，故注册为 mount。
    ============================================================ */
 'use strict';
 
-(function () {
+window.App && App.register('*', function () {
     if (reducedMotion) return;
     const cards = Array.from(document.querySelectorAll('.post-card'));
     if (!cards.length) return;
@@ -40,8 +41,15 @@
         }
     }
 
-    window.addEventListener('pointermove', apply, { passive: true });
-    document.addEventListener('pointerleave', () => {
+    const onLeave = () => {
         cards.forEach((card) => card.style.setProperty('--edge-proximity', '0'));
-    });
-})();
+    };
+
+    window.addEventListener('pointermove', apply, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
+
+    return () => {
+        window.removeEventListener('pointermove', apply);
+        document.removeEventListener('pointerleave', onLeave);
+    };
+});

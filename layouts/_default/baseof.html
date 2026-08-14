@@ -6,7 +6,7 @@
 </head>
 <body class="{{ if .IsHome }}is-home{{ end }}{{ if eq .Kind "section" }}is-list{{ end }}{{ if eq .Layout "thanks" }}is-thanks{{ end }}{{ if eq .Layout "about" }}is-about{{ end }}">
   <a class="skip-link" href="#main">跳到主要内容</a>
-  {{ partial "loader.html" . }}
+  {{ partial "skeleton.html" . }}
   <canvas id="particleBg" aria-hidden="true"></canvas>
 
   {{ if .IsHome }}

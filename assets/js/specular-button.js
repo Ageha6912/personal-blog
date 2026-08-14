@@ -1,12 +1,13 @@
 /* ============================================================
-   SpecularButton（React Bits 组件原生移植，零依赖，原生 WebGL2）：
-   在任意 .specular-button 元素上叠加一道跟随指针的镜面高光描边。
-   保留元素自身的样式，只叠加效果层（fx 画布）。
+   SpecularButton（React Bits 组件原生移植，零依赖，原生 WebGL2）——
+   全站 mount：在任意 .specular-button / .btn 元素上叠加一道跟随指针的
+   镜面高光描边。保留元素自身的样式，只叠加效果层（fx 画布）。
    颜色跟随 CSS 变量 --spec-line / --spec-base，主题切换时自动更新。
    触屏设备 / prefers-reduced-motion / 无 WebGL2 时自动跳过。
+   路由换页后新按钮需重新初始化，故注册为 mount。
    ============================================================ */
 'use strict';
-(function () {
+window.App && App.register('*', function () {
     const PAD = 20;
 
     const VERT = `#version 300 es
@@ -194,7 +195,8 @@ void main() {
             gl.uniform1f(U.uShineFade, props.shineFade * Math.PI / 180);
         }
 
-        if (window.ResizeObserver) new ResizeObserver(resize).observe(btn);
+        let ro = null;
+        if (window.ResizeObserver) { ro = new ResizeObserver(resize); ro.observe(btn); }
         resize();
 
         /* 首帧同步绘制（透明底），避免导航加载瞬间 WebGL 画布以未初始化内容
@@ -271,21 +273,27 @@ void main() {
         }
 
         /* 主题切换时用新色值重新取色 */
+        let mo = null;
         if (window.MutationObserver) {
-            new MutationObserver(() => resolveColors()).observe(document.documentElement, {
-                attributes: true,
-                attributeFilter: ['data-theme']
-            });
+            mo = new MutationObserver(() => resolveColors());
+            mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
         }
+
+        return () => {
+            if (raf) cancelAnimationFrame(raf);
+            if (ro) ro.disconnect();
+            if (mo) mo.disconnect();
+            window.removeEventListener('pointermove', onPointerMove);
+            if (fx.parentNode) fx.remove();
+            btn.__specular = false;
+        };
     }
 
-    /* .specular-button 显式标记 + 全站 .btn 按钮自动启用 */
-    function boot() {
-        document.querySelectorAll('.specular-button, .btn').forEach(init);
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot);
-    } else {
-        boot();
-    }
-})();
+    const cleanups = [];
+    document.querySelectorAll('.specular-button, .btn').forEach((btn) => {
+        const c = init(btn);
+        if (typeof c === 'function') cleanups.push(c);
+    });
+
+    return () => { cleanups.forEach((c) => { try { c(); } catch (e) { /* 忽略 */ } }); };
+});

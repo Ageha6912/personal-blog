@@ -9,14 +9,14 @@
 
 <header class="site-header pill-nav-wrap">
   <div class="pill-nav" id="topNav">
-    <a class="pill-brand" href="{{ $home }}">{{ site.Params.author }}</a>
+    <a class="pill-brand" href="{{ $home }}" data-nav="home">{{ site.Params.author }}</a>
 
     <nav class="pill-nav-items" aria-label="主导航">
       <ul class="pill-list">
-        <li><a class="pill{{ if eq $active "home" }} is-active{{ end }}" href="{{ $home }}"{{ if eq $active "home" }} aria-current="page"{{ end }}><span class="pill-label">首页</span></a></li>
-        <li><a class="pill{{ if eq $active "posts" }} is-active{{ end }}" href="{{ $posts }}"{{ if eq $active "posts" }} aria-current="page"{{ end }}><span class="pill-label">文章</span></a></li>
-        <li><a class="pill{{ if eq $active "about" }} is-active{{ end }}" href="{{ $about }}"{{ if eq $active "about" }} aria-current="page"{{ end }}><span class="pill-label">关于</span></a></li>
-        <li><a class="pill{{ if eq $active "thanks" }} is-active{{ end }}" href="{{ $thanks }}"{{ if eq $active "thanks" }} aria-current="page"{{ end }}><span class="pill-label">致谢</span></a></li>
+        <li><a class="pill{{ if eq $active "home" }} is-active{{ end }}" href="{{ $home }}" data-nav="home"{{ if eq $active "home" }} aria-current="page"{{ end }}><span class="pill-label">首页</span></a></li>
+        <li><a class="pill{{ if eq $active "posts" }} is-active{{ end }}" href="{{ $posts }}" data-nav="posts"{{ if eq $active "posts" }} aria-current="page"{{ end }}><span class="pill-label">文章</span></a></li>
+        <li><a class="pill{{ if eq $active "about" }} is-active{{ end }}" href="{{ $about }}" data-nav="about"{{ if eq $active "about" }} aria-current="page"{{ end }}><span class="pill-label">关于</span></a></li>
+        <li><a class="pill{{ if eq $active "thanks" }} is-active{{ end }}" href="{{ $thanks }}" data-nav="thanks"{{ if eq $active "thanks" }} aria-current="page"{{ end }}><span class="pill-label">致谢</span></a></li>
       </ul>
     </nav>
 
@@ -38,10 +38,10 @@
 
   <div class="mobile-menu-popover" aria-hidden="true">
     <ul class="mobile-menu-list">
-      <li><a class="mobile-menu-link{{ if eq $active "home" }} is-active{{ end }}" href="{{ $home }}">首页</a></li>
-      <li><a class="mobile-menu-link{{ if eq $active "posts" }} is-active{{ end }}" href="{{ $posts }}">文章</a></li>
-      <li><a class="mobile-menu-link{{ if eq $active "about" }} is-active{{ end }}" href="{{ $about }}">关于</a></li>
-      <li><a class="mobile-menu-link{{ if eq $active "thanks" }} is-active{{ end }}" href="{{ $thanks }}">致谢</a></li>
+      <li><a class="mobile-menu-link{{ if eq $active "home" }} is-active{{ end }}" href="{{ $home }}" data-nav="home">首页</a></li>
+      <li><a class="mobile-menu-link{{ if eq $active "posts" }} is-active{{ end }}" href="{{ $posts }}" data-nav="posts">文章</a></li>
+      <li><a class="mobile-menu-link{{ if eq $active "about" }} is-active{{ end }}" href="{{ $about }}" data-nav="about">关于</a></li>
+      <li><a class="mobile-menu-link{{ if eq $active "thanks" }} is-active{{ end }}" href="{{ $thanks }}" data-nav="thanks">致谢</a></li>
     </ul>
   </div>
 </header>

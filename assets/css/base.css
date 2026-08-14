@@ -111,47 +111,86 @@ a, button, .post-card, .theme-toggle, .menu-btn, .back-top, .hamburger-menu {
 
 main { position: relative; z-index: 1; }
 
-/* ---- 加载动画（极简） ---- */
-.loader {
+/* 页面切换：新内容从侧向滑入（方向类由路由按前进/后退注入） */
+#main { transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease; }
+#main.sk-enter-left  { transform: translateX(42px); opacity: 0; }
+#main.sk-enter-right { transform: translateX(-42px); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { #main { transition: none; } }
+
+/* ---- 骨架屏（替代旧的全屏加载转圈） ----
+   固定遮罩铺满视口，由 JS 依据当前/目标页类型填充占位结构。
+   占位块复用主题变量，带轻微 shimmer 扫光，内容就绪后淡出。 */
+.skeleton {
     position: fixed;
     inset: 0;
     z-index: 999;
     background: var(--bg);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-    transition: opacity 0.4s ease, visibility 0.4s ease;
+    opacity: 0;
+    visibility: hidden;
+    overflow-y: auto;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
     pointer-events: none;
-    animation: loader-autohide 0.4s ease 1.4s forwards;
 }
-@keyframes loader-autohide { to { opacity: 0; visibility: hidden; } }
-.loader.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+.skeleton.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
 
-.loader-ring {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 2px solid var(--border);
-    border-top-color: var(--text);
-    animation: spin 0.8s linear infinite;
+/* 占位块通用：浅色块 + 扫光，扫光随主题反色 */
+.sk {
+    position: relative;
+    overflow: hidden;
+    background: var(--card-2);
+    border-radius: var(--radius-sm);
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+.sk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, var(--glow-2), transparent);
+    animation: sk-shimmer 1.3s infinite;
+}
+@keyframes sk-shimmer {
+    100% { transform: translateX(100%); }
+}
+[data-theme="dark"] .sk::after {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+}
 
-.loader-dots { display: flex; gap: 6px; }
-.loader-dots span {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--text-3);
-    animation: loader-bounce 1.2s ease-in-out infinite;
+/* ---- 骨架内容容器（路由/首屏填充时限制在站点内容宽度内） ---- */
+.skeleton__body {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 96px 24px 60px;
 }
-.loader-dots span:nth-child(2) { animation-delay: .15s; }
-.loader-dots span:nth-child(3) { animation-delay: .3s; }
-@keyframes loader-bounce {
-    0%, 100% { transform: translateY(0); opacity: .4; }
-    50% { transform: translateY(-6px); opacity: 1; }
+
+/* 按页面类型的骨架布局 */
+.skeleton__head { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
+.skeleton__head .sk { height: 64px; width: 64px; border-radius: 8px; flex: none; }
+.skeleton__head .skeleton__lines { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.skeleton__title { height: 26px; width: 40%; }
+.skeleton__sub { height: 16px; width: 65%; }
+
+.skeleton__line { height: 14px; width: 100%; margin-bottom: 10px; }
+.skeleton__line--short { width: 80%; }
+.skeleton__line--sm { width: 55%; }
+
+.skeleton__card { height: 120px; margin-bottom: 16px; }
+.skeleton__card--sm { height: 92px; }
+
+.skeleton__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+.skeleton__grid .sk { height: 150px; }
+
+.skeleton__stack { display: flex; flex-direction: column; gap: 16px; }
+
+@media (max-width: 640px) {
+    .skeleton__grid { grid-template-columns: 1fr; }
 }
 
 /* ---- 滚动进度条（细线） ---- */
