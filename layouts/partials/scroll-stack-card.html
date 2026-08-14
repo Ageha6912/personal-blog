@@ -4,7 +4,7 @@
 {{ $up := partial "up-path.html" .Page }}
 {{ $viewsKey := replaceRE "\\\\" "/" (strings.TrimSuffix ".md" $p.File.Path) }}
 {{ $rel := printf "%s%s" $up (strings.TrimPrefix "/" $p.RelPermalink) }}
-<article class="post-card scroll-stack-card" data-index="{{ $i }}">
+<article class="post-card" data-index="{{ $i }}">
   <div class="post-card__bar" aria-hidden="true"></div>
   <div class="post-card__body">
     <div class="post-card__meta">

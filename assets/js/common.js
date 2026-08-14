@@ -18,7 +18,7 @@ function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     if (themeToggle) themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#14120c' : '#ececee');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#191919' : '#ffffff');
 }
 
 const savedTheme = localStorage.getItem('theme');
@@ -156,7 +156,7 @@ if (themeToggle) {
             const dm2 = dxm * dxm + dym * dym;
             if (dm2 < MOUSE_RANGE * MOUSE_RANGE) {
                 const alpha = (1 - Math.sqrt(dm2) / MOUSE_RANGE) * 0.55;
-                ctx.strokeStyle = `rgba(106, 167, 240, ${alpha})`;
+                ctx.strokeStyle = `rgba(120, 119, 116, ${alpha})`;
                 ctx.beginPath();
                 ctx.moveTo(px * DPR, py * DPR);
                 ctx.lineTo(a.x * DPR, a.y * DPR);

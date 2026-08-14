@@ -3,17 +3,16 @@
 <div class="home">
   {{/* ============ 英雄区（玻璃扭曲文字 + 打字机副标题） ============ */}}
   <section id="home" class="hero section-wrap">
-    <a class="hero-avatar reveal" href="{{ $up }}about/index.html" aria-label="查看关于页">
-      <img src="{{ $up }}{{ strings.TrimPrefix "/" (site.Params.avatar | default "/avatar.png") }}" alt="{{ site.Params.author }}" width="96" height="96">
-    </a>
-    <div id="warpText" class="warp-text" aria-label="你好，我是过江伟">
-      <span class="warp-fallback" aria-hidden="true">你好，我是过江伟</span>
-    </div>
-    <p class="hero-subtitle reveal">我没有标签，只有想去的地方 ——</p>
-    <p class="hero-typed reveal"><span id="typedText"></span></p>
-    <div class="hero-cta reveal">
-      <a class="btn btn-primary" href="{{ $up }}posts/index.html">阅读文章</a>
-      <a class="btn btn-ghost" href="{{ $up }}about/index.html">认识我</a>
+    <div class="hero-inner reveal">
+      <div id="warpText" class="warp-text" aria-label="你好，我是过江伟">
+        <span class="warp-fallback" aria-hidden="true">👋 你好，我是过江伟</span>
+      </div>
+      <p class="hero-subtitle">我没有标签，只有想去的地方 ——</p>
+      <p class="hero-typed"><span id="typedText"></span></p>
+      <div class="hero-cta">
+        <a class="btn" href="{{ $up }}posts/index.html">阅读文章 →</a>
+        <a class="btn" href="{{ $up }}about/index.html">认识我 →</a>
+      </div>
     </div>
   </section>
 
@@ -21,27 +20,21 @@
   <div id="warpSandbox" class="warp-sandbox" aria-hidden="true">
     <div id="warpLabelRect" class="warp-label">你好，我是过江伟</div>
   </div>
-  <script id="warpGradientScheme" type="application/json">{{ .Page.Store.Get "warpScheme" | default "{\"accent\":\"#3d7dd8\",\"accent2\":\"#e26fa5\"}" }}</script>
+  <script id="warpGradientScheme" type="application/json">{{ .Page.Store.Get "warpScheme" | default "{\"accent\":\"#37352f\",\"accent2\":\"#6b6a67\"}" }}</script>
 
   {{/* ============ 技术栈 Logo 循环 ============ */}}
   <section id="stack" class="stack section-wrap" aria-label="技术栈">
-    <h2 class="section-title reveal">技能栈<small>我在用的工具们</small></h2>
-    <div id="logoLoop" class="logoloop">
-      <div class="logoloop__track" id="logoLoopTrack">
-        <ul class="logoloop__list">
-          {{ range site.Data.tech.tech }}
-          <li class="logoloop__item" style="--tech: {{ .color }}">
-            <a href="{{ .href }}" target="_blank" rel="noopener">{{ .title }}</a>
-          </li>
-          {{ end }}
-        </ul>
-      </div>
+    <h2 class="section-title reveal">🧰 技能栈<small>我在使用的工具与语言</small></h2>
+    <div class="tech-tags reveal">
+      {{ range site.Data.tech.tech }}
+      <a class="tech-tag" href="{{ .href }}" target="_blank" rel="noopener">#{{ .title }}</a>
+      {{ end }}
     </div>
   </section>
 
   {{/* ============ 最近文章（横向卡片） ============ */}}
   <section id="posts" class="section-wrap">
-    <h2 class="section-title reveal">最近文章<small>近期的思考与手记</small></h2>
+    <h2 class="section-title reveal">📝 最近文章<small>近期的思考与手记</small></h2>
     <div id="postsGrid" class="home-posts-grid">
       {{ $page := . }}
       {{ $recent := where site.RegularPages "Section" "posts" | first 4 }}
@@ -56,7 +49,7 @@
 
   {{/* ============ 关于预览 ============ */}}
   <section id="about" class="section-wrap about-preview">
-    <h2 class="section-title reveal">关于我<small>认识一下</small></h2>
+    <h2 class="section-title reveal">👤 关于我<small>认识一下</small></h2>
     <p class="about-preview__bio reveal">{{ site.Params.bio }}</p>
     <div class="about-preview__links reveal">
       {{ with site.Params.email }}<a class="btn btn-ghost" href="mailto:{{ . }}">发邮件</a>{{ end }}

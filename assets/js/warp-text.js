@@ -135,7 +135,7 @@ void main() {
     /* 从首页 script type="application/json" 读渐变配色，读不到用默认 */
     function readScheme() {
         const el = $('#warpGradientScheme');
-        let scheme = { accent: '#3d7dd8', accent2: '#e26fa5', textLight: '#1a1a1a' };
+        let scheme = { accent: '#37352f', accent2: '#6b6a67', textLight: '#1a1a1a' };
         if (el) {
             try { const parsed = JSON.parse(el.textContent); if (parsed) scheme = Object.assign(scheme, parsed); }
             catch (e) { /* 忽略 */ }
