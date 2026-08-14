@@ -1001,6 +1001,111 @@
     70%, 100% { transform: scale(1.35); opacity: 0; }
 }
 
+/* 点击返回顶部时的小火箭特效 */
+.back-top-rocket {
+    position: fixed;
+    left: -999px;
+    top: -999px;
+    z-index: 951;
+    width: 20px;
+    height: 20px;
+    color: var(--accent-2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.back-top-rocket.launching {
+    animation: backtop-rocket-launch .9s cubic-bezier(.55, .05, .8, .4) forwards;
+    will-change: transform, opacity;
+}
+
+.back-top-rocket__body {
+    display: block;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3));
+}
+
+.back-top-rocket__window {
+    fill: none;
+    stroke: var(--bg);
+    stroke-width: 1.4;
+}
+
+.back-top-rocket__flame {
+    position: absolute;
+    left: 50%;
+    top: 13px;
+    width: 8px;
+    height: 14px;
+    transform: translateX(-50%);
+    transform-origin: top center;
+    border-radius: 55% 55% 55% 55% / 75% 75% 25% 25%;
+    background: radial-gradient(ellipse at 50% 30%, #ffd166 0%, #ff8c42 50%, rgba(255, 94, 58, 0) 78%);
+    filter: drop-shadow(0 0 3px rgba(255, 140, 66, .7));
+    animation: backtop-rocket-flame .13s ease-in-out infinite alternate;
+}
+
+.back-top-rocket__flame--inner {
+    top: 15px;
+    width: 4px;
+    height: 9px;
+    background: radial-gradient(ellipse at 50% 35%, #fff3c4 0%, #ffd166 60%, rgba(255, 209, 102, 0) 82%);
+    filter: drop-shadow(0 0 2px rgba(255, 220, 120, .9));
+    animation-duration: .08s;
+}
+
+.back-top-rocket__smoke {
+    position: absolute;
+    left: 50%;
+    top: 13px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateX(-50%);
+}
+
+.back-top-rocket.launching .back-top-rocket__smoke {
+    animation: backtop-rocket-smoke 1.15s ease-out forwards;
+}
+
+.back-top-rocket.launching .back-top-rocket__smoke--2 {
+    animation-delay: .1s;
+}
+
+@keyframes backtop-rocket-launch {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(0) rotate(0deg) scale(.6);
+    }
+    6% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translateY(0) rotate(0deg) scale(1);
+    }
+    55% {
+        transform: translate(-50%, -50%) translateY(-36vh) rotate(4deg) scale(1);
+    }
+    82% {
+        transform: translate(-50%, -50%) translateY(-58vh) rotate(-5deg) scale(.97);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translateY(-70vh) rotate(-3deg) scale(.92);
+    }
+}
+
+@keyframes backtop-rocket-flame {
+    from { transform: translateX(-50%) scaleY(1) scaleX(1); }
+    to { transform: translateX(-50%) scaleY(1.4) scaleX(.7); }
+}
+
+@keyframes backtop-rocket-smoke {
+    0% { opacity: .28; transform: translate(-50%, 0) scale(.5); }
+    100% { opacity: 0; transform: translate(calc(-50% + 16px), -8vh) scale(1.7); }
+}
+
 /* ============================================================
    顶栏
    ============================================================ */

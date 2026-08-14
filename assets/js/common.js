@@ -218,9 +218,30 @@ onScroll();
 
 if (backTop) {
     backTop.addEventListener('click', () => {
+        launchBackTopRocket();
         const lenis = window.__lenis;
         if (lenis) lenis.scrollTo(0);
         else scrollTo({ top: 0, behavior: 'smooth' });
+    });
+}
+
+const backTopRocket = $('#backTopRocket');
+
+function launchBackTopRocket() {
+    if (reducedMotion || !backTopRocket) return;
+    const rect = backTop.getBoundingClientRect();
+    backTopRocket.style.left = rect.left + rect.width / 2 + 'px';
+    backTopRocket.style.top = rect.top + rect.height / 2 + 'px';
+    backTopRocket.classList.remove('launching');
+    void backTopRocket.offsetWidth;
+    backTopRocket.classList.add('launching');
+}
+
+if (backTopRocket) {
+    backTopRocket.addEventListener('animationend', (e) => {
+        if (e.animationName === 'backtop-rocket-launch') {
+            backTopRocket.classList.remove('launching');
+        }
     });
 }
 
