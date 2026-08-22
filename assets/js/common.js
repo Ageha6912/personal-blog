@@ -9,11 +9,11 @@ const $$ = (sel) => document.querySelectorAll(sel);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============================================================
-  深浅色主题：复用若依（RuoYi-Vue3）的切换模式
+  深浅色主题
   - 以 <html> 上的 .dark 类切换（无独立的 light 类）
   - 记忆在 localStorage['vueuse-color-scheme']（值为 dark / light）
   - 未记忆时首次加载跟随系统 prefers-color-scheme
-  - 点击按钮时用 View Transition 以点击位置为圆心做圆形扩散揭示
+  - 点击按钮直接切换主题，无切换动画
   初始主题由 <head> 内联脚本已设好（避免首屏闪烁），这里同步图标与 meta。
   ============================================================ */
 const themeToggle = $('#themeToggle');
@@ -41,66 +41,12 @@ function setThemeDark(dark) {
     syncThemeUI(dark ? 'dark' : 'light');
 }
 
-/* 若依式切换：以主题按钮为圆心的圆形覆盖扩散。
-   用一个固定全屏覆盖层，圆心取主题按钮中心坐标（getBoundingClientRect），
-   用 WAAPI 直接驱动该元素的 clip-path 圆形扩散——不依赖 View Transition
-   伪元素或自定义属性继承，圆心能精确落在按钮上（深→浅、浅→深统一
-   “新主题色圆从按钮向外扩覆盖”，盖满后切主题、再淡出覆盖层）。 */
-let themeOverlay = null;
-
-function getThemeOverlay() {
-    if (!themeOverlay) {
-        themeOverlay = document.createElement('div');
-        themeOverlay.className = 'theme-overlay';
-        themeOverlay.setAttribute('aria-hidden', 'true');
-        document.body.appendChild(themeOverlay);
-    }
-    return themeOverlay;
-}
-
-function themeBg(theme) { return theme === 'dark' ? '#191919' : '#ffffff'; }
-
-function toggleThemeWithTransition() {
-    const wasDark = document.documentElement.classList.contains('dark');
-    const nextDark = !wasDark;
-    const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (isReduced) {
-        setThemeDark(nextDark);
-        return;
-    }
-
-    /* 圆心固定在主题按钮中心 */
-    let x = window.innerWidth / 2, y = window.innerHeight / 2;
-    if (themeToggle) {
-        const r = themeToggle.getBoundingClientRect();
-        x = Math.round(r.left + r.width / 2);
-        y = Math.round(r.top + r.height / 2);
-    }
-
-    const ov = getThemeOverlay();
-    if (ov._anim) { ov._anim.cancel(); ov._anim = null; }
-
-    const at = (r) => `circle(${r}% at ${x}px ${y}px)`;
-    const DURATION = 650;
-    const EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
-
-    /* 新主题色圆从按钮向外扩盖满页面，盖满时切主题（同色无感）、淡出覆盖层 */
-    ov.style.background = themeBg(nextDark ? 'dark' : 'light');
-    ov.style.opacity = '1';
-    ov.style.visibility = 'visible';
-    ov._anim = ov.animate([{ clipPath: at(0) }, { clipPath: at(150) }],
-        { duration: DURATION, easing: EASE, fill: 'forwards' });
-    ov._anim.onfinish = () => {
-        setThemeDark(nextDark);
-        ov.style.opacity = '0';
-        ov.style.visibility = 'hidden';
-        ov._anim = null;
-    };
+function toggleTheme() {
+    setThemeDark(!document.documentElement.classList.contains('dark'));
 }
 
 if (themeToggle) {
-    themeToggle.addEventListener('click', toggleThemeWithTransition);
+    themeToggle.addEventListener('click', toggleTheme);
 }
 
 /* ============================================================

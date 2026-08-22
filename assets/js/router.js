@@ -75,20 +75,56 @@ window.App = {
 
     /* ---- 骨架屏占位（按目标页类型） ---- */
     const SKELETON = {
+        /* 首页：英雄区 + 最近文章（两列卡片）+ 技能栈（标签）+ 关于预览 */
+        home: `
+            <div class="skeleton__hero">
+                <div class="sk skeleton__hero-title"></div>
+                <div class="sk skeleton__hero-title skeleton__hero-title--short"></div>
+                <div class="skeleton__hero-cta">
+                    <div class="sk skeleton__btn"></div>
+                    <div class="sk skeleton__btn"></div>
+                </div>
+            </div>
+            <div class="skeleton__section">
+                <div class="sk skeleton__section-title"></div>
+                <div class="skeleton__row">
+                    <div class="sk skeleton__hcard"></div>
+                    <div class="sk skeleton__hcard"></div>
+                    <div class="sk skeleton__hcard"></div>
+                    <div class="sk skeleton__hcard"></div>
+                </div>
+            </div>
+            <div class="skeleton__section">
+                <div class="sk skeleton__section-title"></div>
+                <div class="skeleton__tags">
+                    <div class="sk skeleton__tag"></div>
+                    <div class="sk skeleton__tag"></div>
+                    <div class="sk skeleton__tag"></div>
+                    <div class="sk skeleton__tag"></div>
+                    <div class="sk skeleton__tag"></div>
+                    <div class="sk skeleton__tag"></div>
+                </div>
+            </div>
+            <div class="skeleton__section">
+                <div class="sk skeleton__section-title"></div>
+                <div class="skeleton__line"></div>
+                <div class="skeleton__line skeleton__line--short"></div>
+                <div class="skeleton__btns">
+                    <div class="sk skeleton__btn skeleton__btn--sm"></div>
+                    <div class="sk skeleton__btn skeleton__btn--sm"></div>
+                </div>
+            </div>`,
+        /* 文章列表：页头 + 搜索栏 + 堆叠卡片 */
         posts: `
             <div class="skeleton__head"><div class="sk skeleton__title"></div></div>
             <div class="skeleton__line skeleton__line--short"></div>
+            <div class="sk skeleton__search"></div>
             <div class="skeleton__stack">
                 <div class="sk skeleton__card"></div>
                 <div class="sk skeleton__card"></div>
                 <div class="sk skeleton__card"></div>
             </div>`,
-        home: `
-            <div class="skeleton__head"><div class="sk skeleton__title"></div></div>
-            <div class="skeleton__line skeleton__line--short"></div>
-            <div class="skeleton__grid">
-                <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
-            </div>`,
+        /* 关于：头像 + 标题副标题 + 正文行 + 联系按钮 */
         about: `
             <div class="skeleton__head">
                 <div class="sk"></div>
@@ -97,22 +133,37 @@ window.App = {
             <div class="skeleton__line"></div>
             <div class="skeleton__line"></div>
             <div class="skeleton__line skeleton__line--short"></div>
-            <div class="skeleton__line skeleton__line--sm"></div>`,
+            <div class="skeleton__line skeleton__line--sm"></div>
+            <div class="skeleton__btns">
+                <div class="sk skeleton__btn skeleton__btn--sm"></div>
+                <div class="sk skeleton__btn skeleton__btn--sm"></div>
+            </div>`,
+        /* 致谢：标题 + 两条好友链接卡 */
         thanks: `
             <div class="skeleton__head"><div class="sk skeleton__title"></div></div>
             <div class="skeleton__line skeleton__line--short"></div>
-            <div class="skeleton__grid">
-                <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+            <div class="skeleton__stack">
+                <div class="sk skeleton__linkcard"></div>
+                <div class="sk skeleton__linkcard"></div>
             </div>`
     };
+
+    /* 骨架最少停留时长：避免快速加载时骨架一闪而过、看不到模块占位 */
+    const MIN_SKELETON_MS = 350;
+    let skeletonShownAt = 0;
+    let skeletonHideTimer = null;
 
     function showSkeleton(key) {
         if (!skeleton) return;
         skeletonBody.innerHTML = SKELETON[key] || SKELETON.home;
         skeleton.classList.add('show');
+        skeletonShownAt = performance.now();
     }
     function hideSkeleton() {
-        if (skeleton) skeleton.classList.remove('show');
+        if (!skeleton) return;
+        clearTimeout(skeletonHideTimer);
+        const wait = Math.max(0, MIN_SKELETON_MS - (performance.now() - skeletonShownAt));
+        skeletonHideTimer = setTimeout(() => skeleton.classList.remove('show'), wait);
     }
 
     /* ---- 新内容按方向滑入 ----

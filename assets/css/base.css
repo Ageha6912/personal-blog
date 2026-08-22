@@ -135,6 +135,7 @@ main { position: relative; z-index: 1; }
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transition: none; /* 出现即时可见，避免快速切换时骨架尚未淡入就被撤掉 */
 }
 
 /* 占位块通用：浅色块 + 扫光，扫光随主题反色 */
@@ -189,8 +190,27 @@ html.dark .sk::after {
 
 .skeleton__stack { display: flex; flex-direction: column; gap: 16px; }
 
+/* 模块化骨架：占位结构与各页真实模块对应（首页四模块 / 文章列表 / 关于 / 致谢） */
+.skeleton__hero { padding: 44px 0 28px; text-align: center; }
+.skeleton__hero-title { height: 36px; width: 62%; margin: 0 auto 14px; border-radius: 8px; }
+.skeleton__hero-title--short { width: 44%; margin-bottom: 0; }
+.skeleton__hero-cta { display: flex; justify-content: center; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
+.skeleton__btn { height: 40px; width: 124px; border-radius: 999px; }
+.skeleton__btn--sm { height: 36px; width: 100px; }
+.skeleton__section { margin-top: 48px; }
+.skeleton__section-title { height: 22px; width: 34%; margin-bottom: 20px; }
+.skeleton__row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.skeleton__hcard { height: 150px; }
+.skeleton__tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.skeleton__tag { height: 28px; width: 78px; border-radius: 999px; }
+.skeleton__search { height: 44px; border-radius: 8px; margin-bottom: 20px; }
+.skeleton__btns { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.skeleton__linkcard { height: 84px; border-radius: 10px; }
+
 @media (max-width: 640px) {
     .skeleton__grid { grid-template-columns: 1fr; }
+    .skeleton__row { grid-template-columns: 1fr; }
+    .skeleton__hero-title { width: 84%; }
 }
 
 /* ---- 滚动进度条（细线） ---- */
@@ -230,20 +250,6 @@ section[id] { scroll-margin-top: 96px; }
     transition: background var(--transition), color var(--transition);
 }
 .theme-toggle:hover { background: var(--card-2); color: var(--text); }
-
-/* ---- 主题切换：以切换按钮为圆心的圆形覆盖层 ----
-   common.js 创建固定全屏覆盖层，用 WAAPI 直接驱动其 clip-path 圆形扩散，
-   圆心取按钮中心坐标。覆盖层置于所有内容之上，完整盖住页面（复用若依效果）。 */
-.theme-overlay {
-    position: fixed;
-    inset: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: 9999;
-    pointer-events: none;
-    opacity: 0;
-    visibility: hidden;
-}
 
 /* ---- 尊重系统“减少动效”设置 ---- */
 @media (prefers-reduced-motion: reduce) {
