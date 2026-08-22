@@ -1,14 +1,14 @@
 baseURL = "/"
 locale = "zh-CN"
-title = "heandrao - 个人博客"
+title = "Ageha - 个人博客"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 relativeURLs = true
 
 [params]
-  author = "heandrao"
-  email = "heandrao@gmail.com"
-  github = "https://github.com/Ageha920"
+  author = "Ageha"
+  email = "ageha6912@gmail.com"
+  github = "https://github.com/Ageha6912"
   avatar = "/avatar.png"
   subtitle = "大数据专业学生 · 前端开发爱好者 · 终身学习践行者"
   bio = "这里记录我在大数据、前端开发与日常学习中的思考与探索。喜欢用代码创造有趣的东西，也享受把一路上的收获写成文字、分享给你。"
