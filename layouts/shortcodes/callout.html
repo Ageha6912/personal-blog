@@ -1,0 +1,12 @@
+{{- /* 提示块 shortcode，用法见 README：第一个参数是图标，第二个是颜色；也可用命名参数 icon、color。内容支持 Markdown */ -}}
+{{- $icon := "" -}}
+{{- $color := "" -}}
+{{- if .IsNamedParams -}}
+  {{- $icon = .Get "icon" -}}
+  {{- $color = .Get "color" -}}
+{{- else -}}
+  {{- $icon = .Get 0 -}}
+  {{- $color = .Get 1 -}}
+{{- end -}}
+{{- $content := .InnerDeindent | strings.TrimSpace | .Page.RenderString (dict "display" "block") -}}
+{{- partial "callout.html" (dict "icon" $icon "color" $color "content" $content) -}}

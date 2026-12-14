@@ -479,35 +479,26 @@ html.dark .page-cover img { filter: brightness(.82); }
 
 .post-head {
     text-align: left;
-    padding-bottom: 2rem;
-}
-
-.post-head__meta {
-    display: flex;
-    align-items: center;
-    gap: .9rem;
-    flex-wrap: wrap;
-    font-size: .82rem;
-    color: var(--text-3);
-    margin-bottom: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
 }
 
 .post-head__title {
-    font-size: clamp(1.7rem, 4.5vw, 2.5rem);
-    font-weight: 800;
-    letter-spacing: -.02em;
-    line-height: 1.25;
-    margin: 0 0 .9rem;
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.2;
+    margin: 0 0 1.25rem;
     color: var(--text);
 }
 
-.post-head__summary {
-    color: var(--text-2);
-    font-size: 1rem;
-    line-height: 1.7;
-    max-width: 60ch;
-    margin: 0;
-}
+/* Notion 页面属性栏：左列「图标 + 名称」，右列值 */
+.post-props { margin: 0; display: flex; flex-direction: column; gap: 2px; font-size: .9rem; }
+.post-prop { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: center; min-height: 32px; }
+.post-prop dt { display: flex; align-items: center; gap: .5rem; color: var(--text-3); }
+.post-prop__icon { width: 1.2em; text-align: center; font-size: .95em; }
+.post-prop dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; color: var(--text); }
 
 /* 正文区：标题、正文、上下篇统一收窄到阅读宽度（约 720px）；宽屏时目录挂在正文栏右侧 */
 .single-page .post-head,
@@ -578,6 +569,30 @@ html.dark .page-cover img { filter: brightness(.82); }
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .92rem; }
 .prose th, .prose td { border: 1px solid var(--border); padding: .45rem .7rem; text-align: left; vertical-align: top; }
 .prose th { background: var(--card-2); font-weight: 600; }
+
+/* ---- 提示块（Notion callout）：summary 自动生成，也可用 callout shortcode ---- */
+.callout {
+    --callout-bg: color-mix(in srgb, var(--tag-gray) 50%, var(--bg));
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    padding: 1rem 1.15rem 1rem .95rem;
+    border-radius: var(--radius-sm);
+    background: var(--callout-bg);
+}
+.callout[data-color="brown"] { --callout-bg: color-mix(in srgb, var(--tag-brown) 50%, var(--bg)); }
+.callout[data-color="orange"] { --callout-bg: color-mix(in srgb, var(--tag-orange) 50%, var(--bg)); }
+.callout[data-color="yellow"] { --callout-bg: color-mix(in srgb, var(--tag-yellow) 50%, var(--bg)); }
+.callout[data-color="green"] { --callout-bg: color-mix(in srgb, var(--tag-green) 50%, var(--bg)); }
+.callout[data-color="blue"] { --callout-bg: color-mix(in srgb, var(--tag-blue) 50%, var(--bg)); }
+.callout[data-color="purple"] { --callout-bg: color-mix(in srgb, var(--tag-purple) 50%, var(--bg)); }
+.callout[data-color="pink"] { --callout-bg: color-mix(in srgb, var(--tag-pink) 50%, var(--bg)); }
+.callout[data-color="red"] { --callout-bg: color-mix(in srgb, var(--tag-red) 50%, var(--bg)); }
+.callout__icon { flex: none; font-size: 1.2em; line-height: 1.5; }
+.callout__body { flex: 1; min-width: 0; }
+.callout__body > * + * { margin-top: .6em; }
+.callout__body > :first-child { margin-top: 0; }
+.prose > .callout--summary + * { margin-top: 1.75em; }
 
 /* 上一篇 / 下一篇 */
 .post-nav {
@@ -1044,4 +1059,5 @@ html.dark .page-cover img { filter: brightness(.82); }
     .single-page .post-head,
     .single-page .post-body,
     .single-page .post-nav { width: calc(100% - 2.5rem); }
+    .post-prop { grid-template-columns: 6.5rem minmax(0, 1fr); }
 }

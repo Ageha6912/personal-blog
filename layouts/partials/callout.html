@@ -1,0 +1,8 @@
+{{- /* 提示块（Notion callout）。参数 dict：icon、color（Notion 色板名，无效时回落 gray）、content（已渲染的 HTML）、class */ -}}
+{{- $palette := slice "gray" "brown" "orange" "yellow" "green" "blue" "purple" "pink" "red" -}}
+{{- $color := .color | default "gray" -}}
+{{- if not (in $palette $color) }}{{ $color = "gray" }}{{ end -}}
+<aside class="callout{{ with .class }} {{ . }}{{ end }}" data-color="{{ $color }}">
+  <span class="callout__icon" aria-hidden="true">{{ .icon | default "💡" }}</span>
+  <div class="callout__body">{{ .content | safeHTML }}</div>
+</aside>

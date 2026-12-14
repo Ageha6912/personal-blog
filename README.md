@@ -37,6 +37,18 @@ hugo new posts/my-post.md
 
 front matter 可选 `icon`（卡片封面上的 emoji）和 `cover`（卡片封面图，`static/` 下的路径）。不填 `cover` 时，封面用第一个标签的颜色做底、中间放 `icon`。
 
+提示块（Notion callout）：
+
+```markdown
+{{< callout "💡" "blue" >}}
+支持 **Markdown**。
+{{< /callout >}}
+```
+
+第一个参数是图标，第二个是颜色（gray brown orange yellow green blue purple pink red，默认 gray），也可以写成 `icon="⚠️" color="red"`。文章的 `summary` 会自动显示成正文开头的 💡 提示块。
+
+「最后更新」默认取 git 提交时间；只改了标记、不想让日期变化时，可以在 front matter 里写 `lastmod`。
+
 ## 部署
 
 推送到 `main` 后，GitHub Actions 先运行 `npm test`，通过后执行 `hugo --gc` 并用 Wrangler 部署到 Cloudflare。测试不通过不会部署。

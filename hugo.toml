@@ -4,6 +4,10 @@ title = "Ageha - 个人博客"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 relativeURLs = true
+# 中文按字数估算阅读时长（默认按英文单词数，中文会严重偏少）
+hasCJKLanguage = true
+# 「最后更新」取 git 提交时间（CI 里 checkout 需要 fetch-depth: 0）
+enableGitInfo = true
 
 [params]
   author = "Ageha"
@@ -20,6 +24,10 @@ relativeURLs = true
   bio = "这里记录我在大数据、前端开发与日常学习中的思考与探索。喜欢用代码创造有趣的东西，也享受把一路上的收获写成文字、分享给你。"
   tagline = ["大数据专业学生", "前端开发爱好者", "终身学习践行者"]
   skills = ["HTML / CSS", "JavaScript", "Python", "Hadoop", "Spark", "SQL", "Git", "Vue.js"]
+
+[frontmatter]
+  # 最后更新：front matter 的 lastmod 优先，其次 git 提交时间，最后回落到发布日期
+  lastmod = ["lastmod", ":git", ":default"]
 
 [markup]
   # 代码高亮输出 class，不内联颜色；样式见 assets/css/syntax.css（浅色、深色各一套）
