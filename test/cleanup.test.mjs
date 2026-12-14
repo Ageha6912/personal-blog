@@ -42,7 +42,7 @@ test('已停用特效的 DOM 已移除', stage(1), () => {
 test('CSS 里不再有已停用特效的样式', stage(1), () => {
   const css = cssText();
   const words = ['warp', 'particle', 'lenis', 'border-glow', 'rocket', 'specular', 'card-nav', 'typing-cursor',
-    'hero-typed', 'post-views', 'post-card__num', 'post-card__bar', 'back-top__ring'];
+    'hero-typed', 'post-views', 'post-card__num', 'post-card__bar', 'back-top__ring', 'line-sidebar'];
   assert.deepEqual(words.filter((w) => css.includes(w)), []);
 });
 
@@ -56,7 +56,7 @@ test('JS 打包已压缩，且语法有效', stage(1), () => {
 test('保留的功能仍在打包里：路由、骨架屏、主题、搜索、导航、回到顶部、时光轴', stage(1), () => {
   const js = jsText();
   const hooks = ['skeletonBody', 'data-nav', 'vueuse-color-scheme', 'searchInput', 'postsIndex',
-    'mobile-menu-button', 'line-sidebar__item', 'backTop', 'data-timeline-node'];
+    'mobile-menu-button', 'backTop', 'data-timeline-node'];
   assert.deepEqual(hooks.filter((h) => !js.includes(h)), []);
 });
 

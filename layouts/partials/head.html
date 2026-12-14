@@ -3,7 +3,6 @@
      relativeURLs=true 时资源链接自动变为页内相对路径，file:// 双击也可用。 */}}
 {{ $css := slice
     (resources.Get "css/base.css")
-    (resources.Get "css/nav-effects.css")
     (resources.Get "css/pages.css")
     (resources.Get "css/pill-nav.css")
     | resources.Concat "css/bundle.css"

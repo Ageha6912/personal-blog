@@ -6,19 +6,9 @@ import { ROOT, page, srcsetUrls, stage } from './helpers/site.mjs';
 
 const HOME = 'index.html';
 
-test('首页左侧章节导航的每一项都指向真实区块', stage(4), () => {
-  const root = page(HOME);
-  const targets = root.querySelectorAll('.line-sidebar__item[data-target]').map((i) => i.getAttribute('data-target'));
-  assert.ok(targets.length > 0, '没有找到章节导航');
-  assert.deepEqual(targets.filter((id) => !root.getElementById(id)), []);
-});
-
-// 首页每个主要区块都要出现在导航里且顺序一致；导航里额外的项（如指向页脚的「联系」）由上一条测试保证目标存在
-test('首页章节导航覆盖所有主要区块，顺序一致', stage(4), () => {
-  const root = page(HOME);
-  const targets = root.querySelectorAll('.line-sidebar__item[data-target]').map((i) => i.getAttribute('data-target'));
-  const sections = root.querySelectorAll('.home > section[id]').map((s) => s.getAttribute('id'));
-  assert.deepEqual(targets.filter((id) => sections.includes(id)), sections);
+// 章节导航一直被 CSS 隐藏、访客看不到，已按决定整体删除
+test('首页不再有章节导航', () => {
+  assert.equal(page(HOME).querySelector('.line-sidebar'), null);
 });
 
 test('封面图输出多尺寸 WebP，带 srcset、sizes 和宽高', stage(4), () => {

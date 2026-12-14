@@ -288,7 +288,7 @@ window.App = {
     setTimeout(hideSkeleton, 2500); /* 兜底：CDN 卡死也不永久遮住 */
 
     /* 首屏 mount 需放在宏任务里执行：本文件位于 bundle 首位，若在此处同步
-       调用 App.mount，此时其他脚本（common/sidebar/search 等）尚未注册，
+       调用 App.mount，此时其他脚本（common/search 等）尚未注册，
        registry 为空导致页面级特效不生效。延迟到当前脚本执行完再挂载。 */
     setTimeout(() => App.mount(getCurrentKey()), 0);
 })();
