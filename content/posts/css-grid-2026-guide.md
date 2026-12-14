@@ -1,6 +1,7 @@
 ---
 title: "CSS Grid 布局指南 2026 版：从入门到 subgrid 进阶"
 date: 2026-08-02
+lastmod: 2026-08-02
 tags: ["前端开发"]
 icon: "🧩"
 summary: "时隔两年，CSS Grid 已从“新特性”变成“基础设施”。结合 subgrid、容器查询等新能力，这篇保姆级指南带你彻底吃透这套二维布局体系。"

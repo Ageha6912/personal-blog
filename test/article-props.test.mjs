@@ -69,6 +69,14 @@ for (const slug of postSlugs()) {
 }
 
 // 现有文章都不到 500 字，开不开 hasCJKLanguage 都是 1 分钟；是否真正按中文字数估算，由 shortcode.test.mjs 里的长文 fixture 验证
+test('front matter 里的 lastmod 不早于发布日期', stage(7), () => {
+  const bad = postSlugs().filter((s) => {
+    const lm = fmVal(src(s), 'lastmod');
+    return lm && new Date(lm) < new Date(fmVal(src(s), 'date'));
+  });
+  assert.deepEqual(bad, []);
+});
+
 test('配置了 hasCJKLanguage（中文按字数估算阅读时长）', stage(7), () => {
   assert.match(readFileSync(join(ROOT, 'hugo.toml'), 'utf8'), /^hasCJKLanguage\s*=\s*true/m);
 });
