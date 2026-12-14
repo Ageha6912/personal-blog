@@ -1093,3 +1093,40 @@ html.dark .page-cover img { filter: brightness(.82); }
     .single-page .post-nav { width: calc(100% - 2.5rem); }
     .post-prop { grid-template-columns: 6.5rem minmax(0, 1fr); }
 }
+
+/* ============================================================
+   首屏背景 + 宽屏（≥1440px）
+   ============================================================ */
+/* 首屏背景：铺满整个视口宽度的淡点阵 + 顶部暖色光晕，向下渐隐为底色（纯 CSS，深色模式同步调色） */
+.home { overflow-x: clip; }
+.home-hero { position: relative; isolation: isolate; }
+.home-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background:
+        radial-gradient(ellipse 55% 60% at 50% 0%, var(--hero-glow), transparent 72%),
+        radial-gradient(circle, var(--hero-dot) 1px, transparent 1.5px) 0 0 / 22px 22px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    pointer-events: none;
+}
+
+/* 首页最近文章输出 4 篇：3 列时只显示前 3 篇，避免第二行孤零零一张 */
+@media (min-width: 861px) and (max-width: 1439.98px) {
+    .home-posts-grid > .post-card:nth-child(n+4) { display: none; }
+}
+
+/* 宽屏：首页、文章列表（含页脚）版心加宽到 1200px，卡片 4 列；文章正文仍是阅读宽度 */
+@media (min-width: 1440px) {
+    body.is-home,
+    body.is-list { --layout-width: var(--layout-wide); }
+    .home-posts-grid,
+    .posts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .home-hero { padding: 6rem 0 5rem; }
+}

@@ -23,11 +23,11 @@
     </div>
   </section>
 
-  {{/* ============ 最近文章（Notion 画廊视图） ============ */}}
+  {{/* ============ 最近文章（Notion 画廊视图）：输出 4 篇，3 列布局时 CSS 只显示前 3 篇 ============ */}}
   <section id="posts" class="section-wrap">
     <h2 class="section-title reveal"><span class="title-icon" aria-hidden="true">📝</span>最近文章<small>近期的思考与手记</small></h2>
     <div id="postsGrid" class="home-posts-grid">
-      {{ range $i, $p := first 3 $posts }}
+      {{ range $i, $p := first 4 $posts }}
         {{ partial "post-card.html" (dict "Post" $p "Index" $i "Page" $page "Heading" "h3") }}
       {{ end }}
     </div>

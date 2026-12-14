@@ -28,6 +28,10 @@
     --radius-sm: 4px;   /* 标签、导航链接 */
     --radius-pill: 999px; /* 按钮（胶囊形） */
     --layout-width: 900px; /* 版心 */
+    --layout-wide: 1200px; /* 宽屏（≥1440px）时首页、列表页的版心 */
+    /* 首屏背景：淡点阵 + 暖色光晕 */
+    --hero-dot: rgba(55, 53, 47, 0.12);
+    --hero-glow: rgba(255, 186, 120, 0.28);
     --radius-card: 5px;    /* 画廊卡片、技能卡片（参考 super.so） */
     --radius-lg: 12px;     /* 大卡片（底部 CTA） */
     /* 卡片阴影：Notion 描边环 + 柔和投影 */
@@ -79,6 +83,8 @@ html.dark {
     --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.5);
     --code-bg: #262626;
     --card-ring: rgba(255, 255, 255, 0.08) 0 0 0 1px, rgba(0, 0, 0, 0.35) 0 2px 4px;
+    --hero-dot: rgba(255, 255, 255, 0.07);
+    --hero-glow: rgba(255, 166, 87, 0.10);
     --link: #529cca;
     --link-ring: rgba(82, 156, 202, 0.3);
     --code-inline: #ff7369;

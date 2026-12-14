@@ -41,7 +41,7 @@ test('首屏大标题：居中、clamp(2.6rem, 6vw, 4rem)、字间距收紧', st
   assert.match(css, /\.home-hero__title\{[^}]*letter-spacing:-/);
 });
 
-for (const [rel, count] of [[HOME, 3], [LIST, postSlugs().length]]) {
+for (const [rel, count] of [[HOME, 4], [LIST, postSlugs().length]]) {
   test(`${rel}：文章卡片是画廊视图（封面 + 标题），封面底色取第一个标签的颜色`, stage(6), () => {
     const cards = page(rel).querySelectorAll('.post-card');
     assert.equal(cards.length, count);
