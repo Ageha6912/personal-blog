@@ -1,0 +1,9 @@
+{{- /* 标签颜色：取 data/tags.toml 的 [colors]；没配置或配置无效时按名字哈希到 Notion 色板，保证同名同色。返回色名 */ -}}
+{{- $palette := slice "gray" "brown" "orange" "yellow" "green" "blue" "purple" "pink" "red" -}}
+{{- $name := . -}}
+{{- $color := "" -}}
+{{- with hugo.Data.tags }}{{ with .colors }}{{ with index . $name }}{{ $color = . }}{{ end }}{{ end }}{{ end -}}
+{{- if not (in $palette $color) -}}
+  {{- $color = index $palette (mod (hash.FNV32a $name) (len $palette)) -}}
+{{- end -}}
+{{- return $color -}}

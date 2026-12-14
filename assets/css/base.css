@@ -28,6 +28,10 @@
     --radius-sm: 4px;   /* 标签、导航链接 */
     --radius-pill: 999px; /* 按钮（胶囊形） */
     --layout-width: 900px; /* 版心 */
+    --radius-card: 5px;    /* 画廊卡片、技能卡片（参考 super.so） */
+    --radius-lg: 12px;     /* 大卡片（底部 CTA） */
+    /* 卡片阴影：Notion 描边环 + 柔和投影 */
+    --card-ring: rgba(15, 15, 15, 0.1) 0 0 0 1px, rgba(15, 15, 15, 0.1) 0 2px 4px;
     --max-width: 760px;
     --content-width: 720px;
     --transition: 0.2s ease;
@@ -74,6 +78,7 @@ html.dark {
     --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.45);
     --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.5);
     --code-bg: #262626;
+    --card-ring: rgba(255, 255, 255, 0.08) 0 0 0 1px, rgba(0, 0, 0, 0.35) 0 2px 4px;
     --link: #529cca;
     --link-ring: rgba(82, 156, 202, 0.3);
     --code-inline: #ff7369;
@@ -203,6 +208,19 @@ html.dark .sk::after {
 .skeleton__cover { height: 280px; margin: -40px calc(50% - 50vw) 0; border-radius: 0; }
 .skeleton__icon { width: 96px; height: 96px; margin: -48px 0 20px; border-radius: 50%; border: 3px solid var(--bg); }
 .skeleton__page-title { height: 36px; width: 48%; margin-bottom: 14px; }
+/* 首页：居中首屏 + 画廊 + 技能网格 + CTA（与真实首页对应）；关于页：横幅封面 */
+.skeleton__intro { display: flex; flex-direction: column; align-items: center; padding: 24px 0 8px; }
+.skeleton__pill { height: 30px; width: 280px; max-width: 86%; border-radius: var(--radius-pill); }
+.skeleton__avatar { width: 64px; height: 64px; margin: 28px 0 20px; border-radius: 50%; }
+.skeleton__display { height: 56px; width: 72%; margin-bottom: 18px; }
+.skeleton__intro .skeleton__line { width: 46%; margin-bottom: 0; }
+.skeleton__intro .skeleton__btns { justify-content: center; margin-top: 28px; }
+.skeleton__gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.skeleton__gcard { height: 290px; border-radius: var(--radius-card); }
+.skeleton__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.skeleton__tile { height: 58px; border-radius: var(--radius-card); }
+.skeleton__cta { height: 220px; border-radius: var(--radius-lg); }
+.skeleton__cover + .skeleton__head { margin-top: 24px; }
 .skeleton__section { margin-top: 48px; }
 .skeleton__section-title { height: 22px; width: 34%; margin-bottom: 20px; }
 .skeleton__row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -220,6 +238,10 @@ html.dark .sk::after {
 @media (max-width: 640px) {
     .skeleton__grid { grid-template-columns: 1fr; }
     .skeleton__row { grid-template-columns: 1fr; }
+    .skeleton__gallery { grid-template-columns: 1fr; }
+    .skeleton__gcard { height: 250px; }
+    .skeleton__tiles { grid-template-columns: repeat(2, 1fr); }
+    .skeleton__display { width: 88%; }
     .skeleton__cover { height: 160px; }
     .skeleton__icon { width: 72px; height: 72px; margin-top: -36px; }
     .skeleton__page-title { width: 70%; }

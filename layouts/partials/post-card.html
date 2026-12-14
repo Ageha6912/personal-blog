@@ -1,20 +1,30 @@
-{{/* 单篇帖子卡片（首页近期文章用，横向布局） */}}
+{{/* 文章卡片（Notion 画廊视图）：封面 + 标题 + 摘要 + 日期/标签。首页、列表页共用。
+     封面：front matter 有 cover（static/ 下的路径）就用图片；否则用第一个标签的颜色做底，中间放 icon（emoji）。
+     参数：Post、Index、Page、Heading（h2 / h3，默认 h3） */}}
 {{ $p := .Post }}
-{{ $i := .Index }}
+{{ $h := .Heading | default "h3" }}
 {{ $up := partial "up-path.html" .Page }}
-{{ $rel := printf "%s%s" $up (strings.TrimPrefix "/" $p.RelPermalink) }}
-<article class="post-card home-post-card reveal" data-index="{{ $i }}" data-url="{{ $p.RelPermalink }}">
+{{ $rel := printf "%s%sindex.html" $up (strings.TrimPrefix "/" $p.RelPermalink) }}
+{{ $color := "gray" }}
+{{ with $p.Params.tags }}{{ $color = partial "tag-color.html" (index . 0) }}{{ end }}
+<article class="post-card reveal" data-index="{{ .Index }}">
+  <div class="post-card__cover" data-color="{{ $color }}" aria-hidden="true">
+    {{ with $p.Params.cover }}
+    <img src="{{ $up }}{{ strings.TrimPrefix "/" . }}" alt="" loading="lazy" decoding="async">
+    {{ else }}
+    <span class="post-card__icon">{{ $p.Params.icon | default "📄" }}</span>
+    {{ end }}
+  </div>
   <div class="post-card__body">
+    {{ if eq $h "h2" }}
+    <h2 class="post-card__title"><a href="{{ $rel }}">{{ $p.Title }}</a></h2>
+    {{ else }}
+    <h3 class="post-card__title"><a href="{{ $rel }}">{{ $p.Title }}</a></h3>
+    {{ end }}
+    <p class="post-card__summary">{{ $p.Params.summary | default $p.Summary | plainify | truncate 80 }}</p>
     <div class="post-card__meta">
       <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
       {{ range $p.Params.tags }}{{ partial "tag.html" . }}{{ end }}
-    </div>
-    <h3 class="post-card__title">
-      <a href="{{ $rel }}index.html">{{ $p.Title }}</a>
-    </h3>
-    <p class="post-card__summary">{{ $p.Params.summary | default $p.Summary | plainify | truncate 90 }}</p>
-    <div class="post-card__foot">
-      <a class="post-card__more" href="{{ $rel }}index.html">阅读全文 →</a>
     </div>
   </div>
 </article>

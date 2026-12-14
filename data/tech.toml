@@ -1,69 +1,83 @@
 [[tech]]
 title = "HTML5"
+desc = "网页结构与语义"
 color = "#e34f26"
 href = "https://developer.mozilla.org/zh-CN/docs/Web/HTML"
 
 [[tech]]
 title = "CSS3"
+desc = "样式、布局与动画"
 color = "#1572b6"
 href = "https://developer.mozilla.org/zh-CN/docs/Web/CSS"
 
 [[tech]]
 title = "JavaScript"
+desc = "交互与前端逻辑"
 color = "#f7df1e"
 href = "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript"
 
 [[tech]]
 title = "TypeScript"
+desc = "带类型的 JavaScript"
 color = "#3178c6"
 href = "https://www.typescriptlang.org"
 
 [[tech]]
 title = "Vue.js"
+desc = "渐进式前端框架"
 color = "#42b883"
 href = "https://vuejs.org"
 
 [[tech]]
 title = "React"
+desc = "组件化 UI 库"
 color = "#61dafb"
 href = "https://react.dev"
 
 [[tech]]
 title = "Node.js"
+desc = "服务端 JavaScript"
 color = "#339933"
 href = "https://nodejs.org"
 
 [[tech]]
 title = "Python"
+desc = "数据分析与脚本"
 color = "#3776ab"
 href = "https://www.python.org"
 
 [[tech]]
 title = "MySQL"
+desc = "关系型数据库"
 color = "#4479a1"
 href = "https://www.mysql.com"
 
 [[tech]]
 title = "Spark"
+desc = "分布式计算引擎"
 color = "#e25a1c"
 href = "https://spark.apache.org"
 
 [[tech]]
 title = "Hadoop"
+desc = "大数据存储与计算"
 color = "#66ccff"
 href = "https://hadoop.apache.org"
 
 [[tech]]
 title = "Docker"
+desc = "容器化部署"
 color = "#2496ed"
 href = "https://www.docker.com"
 
 [[tech]]
 title = "Git"
+desc = "版本控制"
 color = "#f05032"
 href = "https://git-scm.com"
 
 [[tech]]
 title = "Linux"
+desc = "服务器与命令行"
 color = "#fcc624"
 href = "https://www.linux.org"

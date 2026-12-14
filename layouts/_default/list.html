@@ -21,7 +21,7 @@
     {{ $page := . }}
     {{ $posts := where site.RegularPages "Section" "posts" }}
     {{ range $i, $p := $posts }}
-      {{ partial "scroll-stack-card.html" (dict "Post" $p "Index" $i "Page" $page) }}
+      {{ partial "post-card.html" (dict "Post" $p "Index" $i "Page" $page "Heading" "h2") }}
     {{ end }}
   </div>
   <p id="scrollStackEnd" class="scroll-stack-end section-wrap">—— 已经到底了，谢谢阅读 ——</p>

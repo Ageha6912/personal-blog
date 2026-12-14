@@ -1,42 +1,34 @@
 {{ define "main" }}
 {{ $up := partial "up-path.html" . }}
+{{ $page := . }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
 <div class="home">
-  {{/* ============ 封面（Notion 页面横幅）：生成 800 / 1440 宽的 WebP，按屏幕宽度选用 ============ */}}
-  {{ with resources.Get (site.Params.cover | default "images/cover.jpg") }}
-  {{ $sm := .Resize "800x webp q78" }}
-  {{ $lg := .Resize "1440x webp q80" }}
-  {{ $pos := site.Params.coverPosition | default "center 40%" }}
-  <div class="page-cover">
-    <img src="{{ $up }}{{ strings.TrimPrefix "/" $lg.RelPermalink }}"
-         srcset="{{ $up }}{{ strings.TrimPrefix "/" $sm.RelPermalink }} {{ $sm.Width }}w, {{ $up }}{{ strings.TrimPrefix "/" $lg.RelPermalink }} {{ $lg.Width }}w"
-         sizes="100vw" width="{{ $lg.Width }}" height="{{ $lg.Height }}"
-         alt="" fetchpriority="high" decoding="async"
-         style="object-position: {{ $pos | safeCSS }}">
-  </div>
-  {{ end }}
-
-  {{/* ============ 页面头部：头像作为页面图标 + 名字 + 一句简介 + 链接 ============ */}}
-  <header id="home" class="home-head section-wrap">
-    <div class="page-icon">
-      <img src="{{ $up }}{{ strings.TrimPrefix "/" (site.Params.avatar | default "/avatar.png") }}" alt="{{ site.Params.author }} 的头像" width="96" height="96">
+  {{/* ============ 首屏（参考 super.so）：公告胶囊 + 头像 + 大标题 + 副标题 + 两个胶囊按钮 ============ */}}
+  <section id="home" class="home-hero section-wrap">
+    {{ range first 1 $posts }}
+    <a class="announce" href="{{ $up }}{{ strings.TrimPrefix "/" .RelPermalink }}index.html">
+      <span class="announce__badge">⚡ 新文章</span>
+      <span class="announce__text">{{ .Title }}</span>
+      <span class="announce__arrow" aria-hidden="true">→</span>
+    </a>
+    {{ end }}
+    <div class="home-hero__avatar">
+      <img src="{{ $up }}{{ strings.TrimPrefix "/" (site.Params.avatar | default "/avatar.png") }}" alt="{{ site.Params.author }} 的头像" width="64" height="64">
     </div>
-    <h1 class="home-head__title">你好，我是 {{ site.Params.author }}</h1>
-    <p class="home-head__bio">{{ site.Params.subtitle }}</p>
-    <div class="home-head__links">
-      <a class="btn btn-primary" href="{{ $up }}posts/index.html">阅读文章 →</a>
-      {{ with site.Params.github }}<a class="btn" href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
-      {{ with site.Params.email }}<a class="btn" href="mailto:{{ . }}">发邮件</a>{{ end }}
+    <h1 class="home-hero__title">{{ site.Params.heroTitle | default (printf "你好，我是 %s" site.Params.author) }}</h1>
+    <p class="home-hero__subtitle">{{ site.Params.subtitle }}</p>
+    <div class="home-hero__links">
+      <a class="btn btn-primary btn-lg" href="{{ $up }}posts/index.html">阅读文章 →</a>
+      <a class="btn btn-lg" href="{{ $up }}about/index.html">认识我</a>
     </div>
-  </header>
+  </section>
 
-  {{/* ============ 最近文章（横向卡片） ============ */}}
+  {{/* ============ 最近文章（Notion 画廊视图） ============ */}}
   <section id="posts" class="section-wrap">
     <h2 class="section-title reveal"><span class="title-icon" aria-hidden="true">📝</span>最近文章<small>近期的思考与手记</small></h2>
     <div id="postsGrid" class="home-posts-grid">
-      {{ $page := . }}
-      {{ $recent := where site.RegularPages "Section" "posts" | first 4 }}
-      {{ range $i, $p := $recent }}
-        {{ partial "post-card.html" (dict "Post" $p "Index" $i "Page" $page) }}
+      {{ range $i, $p := first 3 $posts }}
+        {{ partial "post-card.html" (dict "Post" $p "Index" $i "Page" $page "Heading" "h3") }}
       {{ end }}
     </div>
     <div class="section-more reveal">
@@ -44,22 +36,39 @@
     </div>
   </section>
 
-  {{/* ============ 技能栈 ============ */}}
+  {{/* ============ 技能栈（网格卡片） ============ */}}
   <section id="stack" class="stack section-wrap" aria-label="技术栈">
     <h2 class="section-title reveal"><span class="title-icon" aria-hidden="true">🧰</span>技能栈<small>我在使用的工具与语言</small></h2>
-    <div class="tech-tags reveal">
+    <div class="tech-grid reveal">
       {{ range hugo.Data.tech.tech }}
-      <a class="tech-tag" href="{{ .href }}" target="_blank" rel="noopener">{{ .title }}</a>
+      <a class="tech-card" href="{{ .href }}" target="_blank" rel="noopener" style="--c: {{ .color | safeCSS }}">
+        <span class="tech-card__icon" aria-hidden="true">{{ substr .title 0 1 }}</span>
+        <span class="tech-card__text">
+          <span class="tech-card__name">{{ .title }}</span>
+          <span class="tech-card__desc">{{ .desc }}</span>
+        </span>
+      </a>
       {{ end }}
     </div>
   </section>
 
-  {{/* ============ 关于预览（GitHub / 邮箱已在页面头部，这里不重复） ============ */}}
+  {{/* ============ 关于预览 ============ */}}
   <section id="about" class="section-wrap about-preview">
     <h2 class="section-title reveal"><span class="title-icon" aria-hidden="true">👤</span>关于我<small>认识一下</small></h2>
     <p class="about-preview__bio reveal">{{ site.Params.bio }}</p>
     <div class="about-preview__links reveal">
       <a class="btn btn-ghost" href="{{ $up }}about/index.html">完整介绍 →</a>
+    </div>
+  </section>
+
+  {{/* ============ 底部 CTA（参考 super.so）：写信 + 订阅 RSS ============ */}}
+  <section class="home-cta section-wrap reveal" aria-labelledby="ctaTitle">
+    <h2 id="ctaTitle" class="home-cta__title">有想法？来聊聊吧</h2>
+    <p class="home-cta__desc">新文章会第一时间出现在 RSS 里。想交流技术、实习，或者只是打个招呼，都欢迎来信。</p>
+    <div class="home-cta__links">
+      {{ with site.Params.email }}<a class="btn btn-primary btn-lg" href="mailto:{{ . }}">给我写信</a>{{ end }}
+      {{ with site.Home.OutputFormats.Get "rss" }}<a class="btn btn-lg" href="{{ $up }}{{ strings.TrimPrefix "/" .RelPermalink }}">订阅 RSS</a>{{ end }}
+      {{ with site.Params.github }}<a class="btn btn-ghost btn-lg" href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
     </div>
   </section>
 </div>

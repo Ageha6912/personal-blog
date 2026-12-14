@@ -97,11 +97,79 @@
 .page-subtitle { color: var(--text-2); font-size: .95rem; margin: 0; line-height: 1.6; }
 
 /* ============================================================
-   首页：Notion 页面（封面 + 页面图标 + 标题）
+   首页：居中首屏（参考 super.so）；横幅封面（关于页）
    ============================================================ */
 .home { padding-top: 0; }
 
-/* 封面：铺满宽度；裁切位置由模板内联 object-position（hugo.toml 的 coverPosition）决定 */
+.home-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 4.5rem 0 4rem;
+}
+
+/* 公告胶囊：自动指向最新一篇文章 */
+.announce {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    max-width: 100%;
+    padding: .3rem .85rem .3rem .35rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    color: var(--text-2);
+    font-size: .85rem;
+    text-decoration: none;
+    transition: background var(--transition);
+}
+.announce:hover { background: var(--card-2); }
+.announce__badge {
+    flex: none;
+    padding: .1rem .55rem;
+    border-radius: var(--radius-pill);
+    background: var(--text);
+    color: var(--bg);
+    font-size: .75rem;
+    font-weight: 600;
+}
+.announce__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.announce__arrow { flex: none; color: var(--text-3); }
+
+.home-hero__avatar {
+    width: 64px;
+    height: 64px;
+    margin: 2rem 0 1.25rem;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--card-2);
+    box-shadow: var(--card-ring);
+}
+.home-hero__avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* 超大紧凑标题（参考 super.so） */
+.home-hero__title {
+    max-width: 14em;
+    margin: 0;
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    color: var(--text);
+    text-wrap: balance;
+}
+.home-hero__subtitle {
+    max-width: 34em;
+    margin: 1.1rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--text-2);
+}
+.home-hero__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 2rem; }
+.btn-lg { padding: .65rem 1.35rem; font-size: 1rem; }
+
+/* 横幅封面（关于页）：铺满宽度；裁切位置由模板内联 object-position（hugo.toml 的 coverPosition）决定 */
 .page-cover {
     height: 280px;
     overflow: hidden;
@@ -116,35 +184,6 @@
 /* 深色模式稍微调暗，避免大面积亮图刺眼 */
 html.dark .page-cover img { filter: brightness(.82); }
 
-/* 页面头部：头像作为页面图标压在封面下沿，下面是标题、简介、链接 */
-.home-head { padding: 0 0 3rem; }
-
-.page-icon {
-    width: 96px;
-    height: 96px;
-    margin: 3rem 0 1.25rem;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 3px solid var(--bg);
-    background: var(--card-2);
-}
-.page-cover + .home-head .page-icon {
-    position: relative;
-    margin-top: -48px;
-}
-.page-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
-
-.home-head__title {
-    margin: 0 0 .5rem;
-    font-size: clamp(2rem, 5vw, 2.6rem);
-    font-weight: 800;
-    letter-spacing: -.02em;
-    line-height: 1.25;
-    color: var(--text);
-}
-.home-head__bio { margin: 0 0 1.25rem; color: var(--text-2); font-size: 1rem; line-height: 1.7; }
-.home-head__links { display: flex; flex-wrap: wrap; gap: .5rem; }
-
 .sr-only {
     position: absolute;
     width: 1px;
@@ -158,7 +197,7 @@ html.dark .page-cover img { filter: brightness(.82); }
 }
 
 /* ============================================================
-   首页：技能栈（# 内联标签）
+   首页：区块、技能网格、关于预览、底部 CTA
    ============================================================ */
 /* 首页区块：用极浅的灰色顶部分隔线划分，内边距充裕 */
 .home .stack,
@@ -171,7 +210,7 @@ html.dark .page-cover img { filter: brightness(.82); }
 .home .stack { padding-bottom: 2.5rem; }
 .home #posts { padding-bottom: 4rem; }
 
-.about-preview { padding-bottom: 5rem; }
+.about-preview { padding-bottom: 3.5rem; }
 
 .about-preview__bio {
     max-width: 58ch;
@@ -186,74 +225,158 @@ html.dark .page-cover img { filter: brightness(.82); }
     flex-wrap: wrap;
 }
 
-.tech-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
 }
 
-/* 技能标签：灰色 Notion 选项底 */
-.tech-tag {
-    display: inline-flex;
+/* 技能卡片（参考 super.so 功能网格）：品牌色字母图标 + 名称 + 一句说明 */
+.tech-card {
+    display: flex;
     align-items: center;
-    height: 26px;
-    padding: 0 9px;
-    border-radius: var(--radius-sm);
-    background: var(--tag-gray);
-    color: var(--tag-text);
+    gap: .75rem;
+    min-width: 0;
+    padding: .7rem .85rem;
+    border-radius: var(--radius-card);
+    background: var(--card);
+    box-shadow: var(--card-ring);
+    color: var(--text);
     text-decoration: none;
-    font-size: .85rem;
-    font-weight: 500;
-    transition: opacity var(--transition);
+    transition: background var(--transition);
 }
-.tech-tag:hover { opacity: .8; }
+.tech-card:hover { background: var(--card-2); }
+.tech-card__icon {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--c) 16%, transparent);
+    color: color-mix(in srgb, var(--c) 70%, var(--text));
+    font-size: 1rem;
+    font-weight: 600;
+}
+.tech-card__text { display: flex; flex-direction: column; min-width: 0; }
+.tech-card__name { font-size: .92rem; font-weight: 600; line-height: 1.35; }
+.tech-card__desc {
+    font-size: .78rem;
+    line-height: 1.4;
+    color: var(--text-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 底部 CTA（参考 super.so）：渐变底大卡片 */
+.home-cta {
+    margin: 1rem auto 4rem;
+    padding: clamp(2.5rem, 6vw, 4rem) clamp(1.25rem, 4vw, 3rem);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(180deg, var(--card-2), var(--bg));
+    box-shadow: var(--card-ring);
+    text-align: center;
+}
+.home-cta__title {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.025em;
+    color: var(--text);
+}
+.home-cta__desc { max-width: 32em; margin: .9rem auto 0; color: var(--text-2); line-height: 1.7; }
+.home-cta__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.75rem; }
 
 /* ============================================================
-   文章卡片（首页最近文章 / 列表页共用）：平铺行 + 细分隔线
+   文章卡片（Notion 画廊视图）：封面 + 标题 + 摘要 + 日期/标签。首页、列表页共用
    ============================================================ */
 .home-posts-grid,
 .posts-grid {
     display: grid;
-    gap: 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
 }
-
-.home-posts-grid { grid-template-columns: repeat(2, 1fr); }
-.posts-grid { grid-template-columns: 1fr; }
 
 .post-card {
     position: relative;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.5rem;
+    border-radius: var(--radius-card);
+    box-shadow: var(--card-ring);
     transition: background var(--transition);
 }
-/* 悬停：只换背景色（同 Notion 列表项），不上浮、不加投影 */
+/* 悬停：只换背景色，不上浮、不加投影 */
 .home-posts-grid .post-card:hover,
 .posts-grid .post-card:hover { background: var(--card-2); }
+/* 整张卡片可点击（标题链接铺满卡片），键盘焦点框画在卡片上 */
+.post-card:has(.post-card__title a:focus-visible) { outline: 2px solid var(--link); outline-offset: 2px; }
+.post-card__title a:focus-visible { outline: none; }
+
+/* 封面：有 cover 用图片；否则用第一个标签的颜色做底，中间放大号 emoji */
+.post-card__cover {
+    --cover-bg: var(--tag-gray);
+    height: 200px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--cover-bg);
+}
+.post-card__cover[data-color="brown"] { --cover-bg: var(--tag-brown); }
+.post-card__cover[data-color="orange"] { --cover-bg: var(--tag-orange); }
+.post-card__cover[data-color="yellow"] { --cover-bg: var(--tag-yellow); }
+.post-card__cover[data-color="green"] { --cover-bg: var(--tag-green); }
+.post-card__cover[data-color="blue"] { --cover-bg: var(--tag-blue); }
+.post-card__cover[data-color="purple"] { --cover-bg: var(--tag-purple); }
+.post-card__cover[data-color="pink"] { --cover-bg: var(--tag-pink); }
+.post-card__cover[data-color="red"] { --cover-bg: var(--tag-red); }
+.post-card__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.post-card__icon { font-size: 3.5rem; line-height: 1; }
 
 .post-card__body {
-    position: relative;
-    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: .55rem;
+    gap: .4rem;
     flex: 1;
+    padding: .85rem 1rem 1rem;
+}
+
+.post-card__title {
+    margin: 0;
+    font-size: .98rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -.005em;
+}
+.post-card__title a { color: var(--text); text-decoration: none; }
+.post-card__title a::after { content: ""; position: absolute; inset: 0; }
+
+.post-card__summary {
+    margin: 0;
+    color: var(--text-2);
+    font-size: .85rem;
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .post-card__meta {
     display: flex;
     align-items: center;
-    gap: .85rem;
+    gap: .5rem;
     flex-wrap: wrap;
-    font-size: .8rem;
+    margin-top: auto;
+    padding-top: .35rem;
+    font-size: .78rem;
     color: var(--text-3);
-    margin-bottom: .35rem;
 }
 
-/* 标签：Notion 选项色底，颜色由 data-color 决定（见 layouts/partials/tag.html、data/tags.toml） */
+/* 标签：Notion 选项色底，颜色由 data-color 决定（见 layouts/partials/tag-color.html、data/tags.toml） */
 .post-card__tag {
     --tag-bg: var(--tag-gray);
     display: inline-flex;
@@ -277,51 +400,14 @@ html.dark .page-cover img { filter: brightness(.82); }
 .post-card__tag[data-color="pink"] { --tag-bg: var(--tag-pink); }
 .post-card__tag[data-color="red"] { --tag-bg: var(--tag-red); }
 
-.post-card__title {
-    margin: 0;
-    font-size: 1.12rem;
-    font-weight: 650;
-    line-height: 1.45;
-    letter-spacing: -.01em;
+@media (max-width: 860px) {
+    .home-posts-grid,
+    .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-.post-card__title a {
-    color: var(--text);
-    text-decoration: none;
-    transition: color var(--transition);
-}
-.post-card__title a:hover {
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-thickness: 1px;
-}
-
-.post-card__summary {
-    margin: 0;
-    color: var(--text-2);
-    font-size: .92rem;
-    line-height: 1.8;
-}
-
-/* 底部：阅读全文链接 */
-.post-card__foot {
-    display: flex;
-    margin-top: auto;
-    padding-top: .75rem;
-}
-
-.post-card__more {
-    font-size: .85rem;
-    font-weight: 500;
-    color: var(--text-2);
-    text-decoration: none;
-    transition: color var(--transition);
-}
-.post-card__more:hover {
-    color: var(--text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+@media (max-width: 560px) {
+    .home-posts-grid,
+    .posts-grid { grid-template-columns: 1fr; }
+    .post-card__cover { height: 160px; }
 }
 
 .scroll-stack-end {
@@ -590,6 +676,9 @@ html.dark .page-cover img { filter: brightness(.82); }
    关于页
    ============================================================ */
 .about-page { padding-top: 2.5rem; }
+/* 横幅封面贴着顶栏铺满宽度，下方卡片压在封面下沿 */
+.about-page > .page-cover { margin-top: -2.5rem; }
+.page-cover + .surface { position: relative; margin-top: -72px; }
 
 .about-page .surface {
     background: var(--card);
@@ -949,10 +1038,9 @@ html.dark .page-cover img { filter: brightness(.82); }
 @media (max-width: 640px) {
     .section-wrap { width: min(100% - 2.5rem, 720px); }
     .page-cover { height: 160px; }
-    .page-icon { width: 72px; height: 72px; }
-    .page-cover + .home-head .page-icon { margin-top: -36px; }
-    .home-posts-grid { grid-template-columns: 1fr; }
-    .post-card { padding: 1.25rem; }
+    .page-cover + .surface { margin-top: -48px; }
+    .home-hero { padding: 3rem 0; }
+    .tech-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .single-page .post-head,
     .single-page .post-body,
     .single-page .post-nav { width: calc(100% - 2.5rem); }

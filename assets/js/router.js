@@ -74,58 +74,54 @@ window.App = {
 
     /* ---- 骨架屏占位（按目标页类型） ---- */
     const SKELETON = {
-        /* 首页：封面 + 页面图标 + 标题 + 最近文章（两列卡片）+ 技能栈（标签）+ 关于预览 */
+        /* 首页：居中首屏（公告胶囊 + 头像 + 大标题 + 按钮）+ 画廊卡片 + 技能网格 + 底部 CTA */
         home: `
-            <div class="sk skeleton__cover"></div>
-            <div class="sk skeleton__icon"></div>
-            <div class="sk skeleton__page-title"></div>
-            <div class="sk skeleton__line skeleton__line--sm"></div>
-            <div class="skeleton__btns">
-                <div class="sk skeleton__btn skeleton__btn--sm"></div>
-                <div class="sk skeleton__btn skeleton__btn--sm"></div>
-                <div class="sk skeleton__btn skeleton__btn--sm"></div>
-            </div>
-            <div class="skeleton__section">
-                <div class="sk skeleton__section-title"></div>
-                <div class="skeleton__row">
-                    <div class="sk skeleton__hcard"></div>
-                    <div class="sk skeleton__hcard"></div>
-                    <div class="sk skeleton__hcard"></div>
-                    <div class="sk skeleton__hcard"></div>
-                </div>
-            </div>
-            <div class="skeleton__section">
-                <div class="sk skeleton__section-title"></div>
-                <div class="skeleton__tags">
-                    <div class="sk skeleton__tag"></div>
-                    <div class="sk skeleton__tag"></div>
-                    <div class="sk skeleton__tag"></div>
-                    <div class="sk skeleton__tag"></div>
-                    <div class="sk skeleton__tag"></div>
-                    <div class="sk skeleton__tag"></div>
-                </div>
-            </div>
-            <div class="skeleton__section">
-                <div class="sk skeleton__section-title"></div>
-                <div class="sk skeleton__line"></div>
-                <div class="sk skeleton__line skeleton__line--short"></div>
+            <div class="skeleton__intro">
+                <div class="sk skeleton__pill"></div>
+                <div class="sk skeleton__avatar"></div>
+                <div class="sk skeleton__display"></div>
+                <div class="sk skeleton__line skeleton__line--sm"></div>
                 <div class="skeleton__btns">
-                    <div class="sk skeleton__btn skeleton__btn--sm"></div>
-                    <div class="sk skeleton__btn skeleton__btn--sm"></div>
+                    <div class="sk skeleton__btn"></div>
+                    <div class="sk skeleton__btn"></div>
                 </div>
-            </div>`,
-        /* 文章列表：页头 + 搜索栏 + 堆叠卡片 */
+            </div>
+            <div class="skeleton__section">
+                <div class="sk skeleton__section-title"></div>
+                <div class="skeleton__gallery">
+                    <div class="sk skeleton__gcard"></div>
+                    <div class="sk skeleton__gcard"></div>
+                    <div class="sk skeleton__gcard"></div>
+                </div>
+            </div>
+            <div class="skeleton__section">
+                <div class="sk skeleton__section-title"></div>
+                <div class="skeleton__tiles">
+                    <div class="sk skeleton__tile"></div>
+                    <div class="sk skeleton__tile"></div>
+                    <div class="sk skeleton__tile"></div>
+                    <div class="sk skeleton__tile"></div>
+                    <div class="sk skeleton__tile"></div>
+                    <div class="sk skeleton__tile"></div>
+                </div>
+            </div>
+            <div class="skeleton__section"><div class="sk skeleton__cta"></div></div>`,
+        /* 文章列表：页头 + 搜索栏 + 画廊卡片 */
         posts: `
             <div class="skeleton__head"><div class="sk skeleton__title"></div></div>
             <div class="sk skeleton__line skeleton__line--short"></div>
             <div class="sk skeleton__search"></div>
-            <div class="skeleton__stack">
-                <div class="sk skeleton__card"></div>
-                <div class="sk skeleton__card"></div>
-                <div class="sk skeleton__card"></div>
+            <div class="skeleton__gallery">
+                <div class="sk skeleton__gcard"></div>
+                <div class="sk skeleton__gcard"></div>
+                <div class="sk skeleton__gcard"></div>
+                <div class="sk skeleton__gcard"></div>
+                <div class="sk skeleton__gcard"></div>
+                <div class="sk skeleton__gcard"></div>
             </div>`,
-        /* 关于：头像 + 标题副标题 + 正文行 + 联系按钮 */
+        /* 关于：横幅封面 + 头像 + 标题副标题 + 正文行 + 联系按钮 */
         about: `
+            <div class="sk skeleton__cover"></div>
             <div class="skeleton__head">
                 <div class="sk"></div>
                 <div class="sk skeleton__lines"><div class="sk skeleton__title"></div><div class="sk skeleton__sub"></div></div>

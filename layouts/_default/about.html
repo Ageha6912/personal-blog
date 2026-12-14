@@ -1,6 +1,8 @@
 {{ define "main" }}
 {{ $up := partial "up-path.html" . }}
 <div class="about-page">
+  {{/* 横幅封面（原首页封面），下方卡片压在封面下沿 */}}
+  {{ partial "page-cover.html" . }}
   <article class="surface section-wrap reveal">
     <header class="about-head">
       <div class="about-avatar-wrap">

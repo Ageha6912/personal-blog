@@ -1,0 +1,14 @@
+{{- /* 横幅封面（Notion 页面封面）：生成 800 / 1440 宽的 WebP，按屏幕宽度选用；裁切位置读 hugo.toml 的 coverPosition */ -}}
+{{ $up := partial "up-path.html" . }}
+{{ with resources.Get (site.Params.cover | default "images/cover.jpg") }}
+{{ $sm := .Resize "800x webp q78" }}
+{{ $lg := .Resize "1440x webp q80" }}
+{{ $pos := site.Params.coverPosition | default "center 40%" }}
+<div class="page-cover">
+  <img src="{{ $up }}{{ strings.TrimPrefix "/" $lg.RelPermalink }}"
+       srcset="{{ $up }}{{ strings.TrimPrefix "/" $sm.RelPermalink }} {{ $sm.Width }}w, {{ $up }}{{ strings.TrimPrefix "/" $lg.RelPermalink }} {{ $lg.Width }}w"
+       sizes="100vw" width="{{ $lg.Width }}" height="{{ $lg.Height }}"
+       alt="" fetchpriority="high" decoding="async"
+       style="object-position: {{ $pos | safeCSS }}">
+</div>
+{{ end }}
