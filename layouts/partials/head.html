@@ -1,4 +1,16 @@
 {{ $up := partial "up-path.html" . }}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ site.Params.bio }}{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with .OutputFormats.Get "rss" -}}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+{{ end -}}
+{{/* 地址栏颜色：浅色、深色各一个。用户手动选过主题时，由下方脚本和 common.js 改成当前主题色 */}}
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
+
 {{/* CSS 全部走 Hugo 资产管线：合并 → 压缩 → 指纹（自动缓存失效）。
      relativeURLs=true 时资源链接自动变为页内相对路径，file:// 双击也可用。 */}}
 {{ $css := slice
@@ -9,15 +21,6 @@
     | minify
     | fingerprint }}
 <link rel="stylesheet" href="{{ $up }}{{ strings.TrimPrefix "/" $css.RelPermalink }}">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
-<meta name="description" content="{{ with .Summary }}{{ . | plainify | truncate 160 }}{{ else }}{{ site.Params.bio }}{{ end }}">
-<link rel="canonical" href="{{ .Permalink }}">
-{{ with .OutputFormats.Get "rss" -}}
-  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
-{{ end -}}
-<meta name="theme-color" content="#ffffff">
 
 {{/* 首帧前设置主题，避免深浅色闪烁 */}}
 <script>
@@ -29,6 +32,10 @@
     var dark = stored === 'dark' ||
         (stored === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
     if (dark) document.documentElement.classList.add('dark');
+    if (stored) {
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', dark ? '#191919' : '#ffffff');
+    }
 })();
 </script>
 

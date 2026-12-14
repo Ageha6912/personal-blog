@@ -1,7 +1,7 @@
 /* ============================================================
    顶部导航：Notion 极简顶栏
    - 左侧站点名称，右侧导航链接 + GitHub 图标 + 主题切换
-   - 1px 细分隔线，无圆角、无阴影、无毛玻璃
+   - 1px 细分隔线，无阴影、无毛玻璃；链接和按钮 4px 圆角
    ============================================================ */
 
 .pill-nav-wrap {
@@ -80,7 +80,7 @@
     align-items: center;
     justify-content: center;
     padding: 7px 10px;
-    border-radius: 0;
+    border-radius: var(--radius-sm);
     color: var(--text-2);
     text-decoration: none;
     font-size: .9rem;
@@ -118,7 +118,7 @@
 .pill-theme-toggle {
     width: 34px;
     height: 34px;
-    border-radius: 0;
+    border-radius: var(--radius-sm);
     border: none;
     background: transparent;
     color: var(--text-2);
@@ -148,7 +148,7 @@
 .mobile-menu-button {
     width: 34px;
     height: 34px;
-    border-radius: 0;
+    border-radius: var(--radius-sm);
     border: none;
     background: transparent;
     color: var(--text-2);
@@ -193,8 +193,8 @@
     z-index: 899;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 0;
-    box-shadow: none;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
     padding: 6px;
     opacity: 0;
     visibility: hidden;
@@ -221,7 +221,7 @@
 .mobile-menu-link {
     display: block;
     padding: 10px 14px;
-    border-radius: 0;
+    border-radius: var(--radius-sm);
     color: var(--text-2);
     background: transparent;
     text-decoration: none;

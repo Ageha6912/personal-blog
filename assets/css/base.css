@@ -24,12 +24,26 @@
     --shadow-sm: 0 1px 2px rgba(15, 15, 15, 0.05);
     --shadow-md: 0 1px 3px rgba(15, 15, 15, 0.06);
     --shadow-lg: 0 6px 20px rgba(15, 15, 15, 0.07);
-    --radius: 0px;
-    --radius-sm: 0px;
+    --radius: 6px;      /* 卡片、输入框、代码块 */
+    --radius-sm: 4px;   /* 按钮、标签、导航链接 */
     --max-width: 760px;
     --content-width: 720px;
     --transition: 0.2s ease;
     --code-bg: #f7f7f7;
+    /* 强调色（Notion 蓝）：只用于链接、焦点框、目录当前项 */
+    --link: #2383e2;
+    --link-ring: rgba(35, 131, 226, 0.2);
+    /* 标签色板（Notion 选项色）：底色 + 统一文字色 */
+    --tag-text: #32302c;
+    --tag-gray: #e3e2e0;
+    --tag-brown: #eee0da;
+    --tag-orange: #fadec9;
+    --tag-yellow: #fdecc8;
+    --tag-green: #dbeddb;
+    --tag-blue: #d3e5ef;
+    --tag-purple: #e8deee;
+    --tag-pink: #f5e0e9;
+    --tag-red: #ffe2dd;
 }
 
 /* ---- 深色主题（中性炭黑）：复用若依模式，以 <html>.dark 类切换 ---- */
@@ -55,6 +69,18 @@ html.dark {
     --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.45);
     --shadow-lg: 0 6px 20px rgba(0, 0, 0, 0.5);
     --code-bg: #262626;
+    --link: #529cca;
+    --link-ring: rgba(82, 156, 202, 0.3);
+    --tag-text: rgba(255, 255, 255, 0.81);
+    --tag-gray: #5a5a5a;
+    --tag-brown: #603b2c;
+    --tag-orange: #854c1d;
+    --tag-yellow: #89632a;
+    --tag-green: #2b593f;
+    --tag-blue: #28456c;
+    --tag-purple: #492f64;
+    --tag-pink: #69314c;
+    --tag-red: #6e3630;
 }
 
 /* ---- 全局 ---- */
@@ -142,7 +168,8 @@ html.dark .sk::after {
 
 /* 按页面类型的骨架布局 */
 .skeleton__head { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-.skeleton__head .sk { height: 64px; width: 64px; border-radius: 8px; flex: none; }
+/* 关于页头像占位（列表页、致谢页的标题占位不受影响） */
+.skeleton__head > .sk:not(.skeleton__title) { height: 64px; width: 64px; border-radius: 50%; flex: none; }
 .skeleton__head .skeleton__lines { flex: 1; display: flex; flex-direction: column; gap: 10px; }
 .skeleton__title { height: 26px; width: 40%; }
 .skeleton__sub { height: 16px; width: 65%; }
@@ -165,20 +192,22 @@ html.dark .sk::after {
 
 /* 模块化骨架：占位结构与各页真实模块对应（首页四模块 / 文章列表 / 关于 / 致谢） */
 .skeleton__hero { padding: 44px 0 28px; text-align: center; }
-.skeleton__hero-title { height: 36px; width: 62%; margin: 0 auto 14px; border-radius: 8px; }
+.skeleton__hero-title { height: 36px; width: 62%; margin: 0 auto 14px; border-radius: var(--radius-sm); }
 .skeleton__hero-title--short { width: 44%; margin-bottom: 0; }
 .skeleton__hero-cta { display: flex; justify-content: center; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
-.skeleton__btn { height: 40px; width: 124px; border-radius: 999px; }
+.skeleton__btn { height: 36px; width: 124px; border-radius: var(--radius-sm); }
 .skeleton__btn--sm { height: 36px; width: 100px; }
 .skeleton__section { margin-top: 48px; }
 .skeleton__section-title { height: 22px; width: 34%; margin-bottom: 20px; }
 .skeleton__row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .skeleton__hcard { height: 150px; }
 .skeleton__tags { display: flex; flex-wrap: wrap; gap: 10px; }
-.skeleton__tag { height: 28px; width: 78px; border-radius: 999px; }
-.skeleton__search { height: 44px; border-radius: 8px; margin-bottom: 20px; }
+.skeleton__tag { height: 24px; width: 72px; border-radius: var(--radius-sm); }
+.skeleton__search { height: 44px; border-radius: var(--radius); margin-bottom: 20px; }
 .skeleton__btns { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
-.skeleton__linkcard { height: 84px; border-radius: 10px; }
+.skeleton__linkcard { height: 84px; border-radius: var(--radius); }
+/* 卡片类占位与真实卡片一致，同为 6px */
+.skeleton__card, .skeleton__hcard, .skeleton__grid .sk { border-radius: var(--radius); }
 
 @media (max-width: 640px) {
     .skeleton__grid { grid-template-columns: 1fr; }
@@ -203,6 +232,14 @@ html.dark .sk::after {
     border: 1px solid var(--border);
     border-radius: var(--radius);
 }
+
+/* 键盘焦点：Notion 蓝描边（鼠标点击不显示） */
+:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+}
+/* 搜索框由外框 .search-bar__wrap 显示焦点 */
+.search-bar__input:focus-visible { outline: none; }
 
 /* 锚点跳转时给悬浮导航让位 */
 section[id] { scroll-margin-top: 96px; }

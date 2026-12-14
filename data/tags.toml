@@ -1,0 +1,7 @@
+# 标签颜色（Notion 色板）：gray brown orange yellow green blue purple pink red
+# 没写在这里的标签会按名字哈希出一个固定颜色
+[colors]
+"前端开发" = "blue"
+"大数据" = "orange"
+"学习笔记" = "green"
+"生活杂谈" = "pink"

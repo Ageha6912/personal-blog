@@ -21,8 +21,10 @@ const themeToggle = $('#themeToggle');
 function syncThemeUI(theme) {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     if (themeToggle) themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#191919' : '#ffffff');
+    /* 浅色、深色两个 theme-color 都改成当前主题色，手动切换后地址栏颜色也跟着变 */
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+        m.setAttribute('content', theme === 'dark' ? '#191919' : '#ffffff');
+    });
 }
 
 /* 初始同步：读取记忆值（或跟随系统），只更新 UI，不写入记忆，

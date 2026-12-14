@@ -7,7 +7,7 @@
   <div class="post-card__body">
     <div class="post-card__meta">
       <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
-      {{ range $p.Params.tags }}<span class="post-card__tag">#{{ . }}</span>{{ end }}
+      {{ range $p.Params.tags }}{{ partial "tag.html" . }}{{ end }}
     </div>
     <h3 class="post-card__title">
       <a href="{{ $rel }}index.html">{{ $p.Title }}</a>

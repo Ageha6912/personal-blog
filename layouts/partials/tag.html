@@ -1,0 +1,9 @@
+{{- /* 单个标签。颜色取 data/tags.toml 的 [colors]；没配置或配置无效时按名字哈希到 Notion 色板，保证同名同色 */ -}}
+{{- $palette := slice "gray" "brown" "orange" "yellow" "green" "blue" "purple" "pink" "red" -}}
+{{- $name := . -}}
+{{- $color := "" -}}
+{{- with hugo.Data.tags }}{{ with .colors }}{{ with index . $name }}{{ $color = . }}{{ end }}{{ end }}{{ end -}}
+{{- if not (in $palette $color) -}}
+  {{- $color = index $palette (mod (hash.FNV32a $name) (len $palette)) -}}
+{{- end -}}
+<span class="post-card__tag" data-color="{{ $color }}">{{ $name }}</span>

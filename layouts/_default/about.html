@@ -7,7 +7,7 @@
         <img class="about-avatar" src="{{ $up }}{{ strings.TrimPrefix "/" (site.Params.avatar | default "/avatar.png") }}" alt="{{ site.Params.author }}">
       </div>
       <div>
-        <h1 class="page-title">👤 {{ .Title }}</h1>
+        <h1 class="page-title"><span class="title-icon" aria-hidden="true">👤</span>{{ .Title }}</h1>
         <p class="page-subtitle">{{ site.Params.subtitle }}</p>
       </div>
     </header>

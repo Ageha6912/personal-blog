@@ -13,10 +13,7 @@
 }
 
 .section-title {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .35rem;
+    display: block;
     font-size: 1.35rem;
     font-weight: 700;
     letter-spacing: -.01em;
@@ -25,40 +22,53 @@
 }
 
 .section-title small {
+    display: block;
+    margin-top: .35rem;
     font-size: .85rem;
     font-weight: 400;
     color: var(--text-3);
     letter-spacing: .01em;
 }
 
+/* 标题前的 emoji（Notion 页面图标）：统一间距，不参与加粗 */
+.title-icon {
+    display: inline-block;
+    margin-right: .35em;
+    font-weight: 400;
+    line-height: 1;
+}
+
 .section-more { text-align: center; margin-top: 2rem; }
 
+/* 按钮：4px 圆角，悬停换底色（Notion 次级按钮） */
 .btn {
     display: inline-flex;
     align-items: center;
     gap: .35rem;
-    padding: .2rem 0;
-    border-radius: 0;
-    font-size: .95rem;
+    padding: .4rem .8rem;
+    border-radius: var(--radius-sm);
+    font-size: .92rem;
     font-weight: 500;
+    line-height: 1.4;
     text-decoration: none;
-    border: none;
-    border-bottom: 1px solid transparent;
-    background: transparent;
+    border: 1px solid var(--border);
+    background: var(--card);
     color: var(--text);
-    transition: border-color var(--transition), color var(--transition), opacity var(--transition);
+    cursor: pointer;
+    transition: background var(--transition), opacity var(--transition);
 }
-.btn:hover { background: transparent; border-bottom-color: var(--text); }
+.btn:hover { background: var(--card-2); }
 .btn:active { opacity: .7; }
 
 .btn-primary {
-    border-bottom: 1px solid var(--text);
-    color: var(--text);
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
 }
-.btn-primary:hover { opacity: .75; }
+.btn-primary:hover { background: var(--text); opacity: .85; }
 
-.btn-ghost { color: var(--text); }
-.btn-ghost:hover { background: transparent; border-bottom-color: var(--text); color: var(--text); }
+.btn-ghost { background: transparent; }
+.btn-ghost:hover { background: var(--card-2); }
 
 /* 页脚导航（关于 / 致谢页的返回首页按钮） */
 .page-foot-nav { margin-top: 3rem; }
@@ -119,7 +129,7 @@
     line-height: 1.8;
 }
 
-.hero-cta { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.75rem; flex-wrap: wrap; }
+.hero-cta { display: flex; justify-content: center; gap: .75rem; margin-top: 1.75rem; flex-wrap: wrap; }
 
 .sr-only {
     position: absolute;
@@ -158,24 +168,31 @@
 
 .about-preview__links {
     display: flex;
-    gap: 1.5rem;
+    gap: .6rem;
     flex-wrap: wrap;
 }
 
 .tech-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: .35rem 1.1rem;
+    gap: .5rem;
 }
 
+/* 技能标签：灰色 Notion 选项底 */
 .tech-tag {
-    color: var(--text-2);
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: var(--radius-sm);
+    background: var(--tag-gray);
+    color: var(--tag-text);
     text-decoration: none;
-    font-size: .95rem;
+    font-size: .85rem;
     font-weight: 500;
-    transition: color var(--transition);
+    transition: opacity var(--transition);
 }
-.tech-tag:hover { color: var(--text); }
+.tech-tag:hover { opacity: .8; }
 
 /* ============================================================
    文章卡片（首页最近文章 / 列表页共用）：平铺行 + 细分隔线
@@ -195,25 +212,13 @@
     flex-direction: column;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 0;
+    border-radius: var(--radius);
     padding: 1.5rem;
-    transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow .28s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color var(--transition), background var(--transition);
+    transition: background var(--transition);
 }
-/* 悬浮：卡片轻轻上浮 + 背景变色 + 柔和投影。
-   用网格容器提升特异性，确保压过首页卡片的 .reveal.visible{transform:translateY(0)}（后者声明更靠后）。 */
+/* 悬停：只换背景色（同 Notion 列表项），不上浮、不加投影 */
 .home-posts-grid .post-card:hover,
-.posts-grid .post-card:hover {
-    transform: translateY(-5px);
-    background: var(--card-2);
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-lg);
-}
-@media (prefers-reduced-motion: reduce) {
-    .home-posts-grid .post-card:hover,
-    .posts-grid .post-card:hover { transform: none; }
-}
+.posts-grid .post-card:hover { background: var(--card-2); }
 
 .post-card__body {
     position: relative;
@@ -234,16 +239,29 @@
     margin-bottom: .35rem;
 }
 
-/* 标签：纯文本 # 前缀，无底色圆角框 */
+/* 标签：Notion 选项色底，颜色由 data-color 决定（见 layouts/partials/tag.html、data/tags.toml） */
 .post-card__tag {
-    display: inline;
-    background: transparent;
-    color: var(--text-2);
-    padding: 0;
-    border-radius: 0;
-    font-size: inherit;
-    font-weight: 400;
+    --tag-bg: var(--tag-gray);
+    display: inline-flex;
+    align-items: center;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--radius-sm);
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: .75rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
 }
+.post-card__tag[data-color="brown"] { --tag-bg: var(--tag-brown); }
+.post-card__tag[data-color="orange"] { --tag-bg: var(--tag-orange); }
+.post-card__tag[data-color="yellow"] { --tag-bg: var(--tag-yellow); }
+.post-card__tag[data-color="green"] { --tag-bg: var(--tag-green); }
+.post-card__tag[data-color="blue"] { --tag-bg: var(--tag-blue); }
+.post-card__tag[data-color="purple"] { --tag-bg: var(--tag-purple); }
+.post-card__tag[data-color="pink"] { --tag-bg: var(--tag-pink); }
+.post-card__tag[data-color="red"] { --tag-bg: var(--tag-red); }
 
 .post-card__title {
     margin: 0;
@@ -314,14 +332,14 @@
     align-items: center;
     gap: .6rem;
     padding: .65rem .9rem;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     background: var(--card);
     border: 1px solid var(--border);
     transition: border-color var(--transition), box-shadow var(--transition);
 }
 .search-bar__wrap:focus-within {
-    border-color: var(--text-3);
-    box-shadow: 0 0 0 3px rgba(55, 53, 47, 0.06);
+    border-color: var(--link);
+    box-shadow: 0 0 0 3px var(--link-ring);
 }
 
 .search-bar__icon { color: var(--text-3); flex: none; }
@@ -340,7 +358,7 @@
     flex: none;
     width: 1.6rem;
     height: 1.6rem;
-    border-radius: 0;
+    border-radius: var(--radius-sm);
     border: none;
     background: var(--card-2);
     color: var(--text-2);
@@ -414,12 +432,13 @@
 .prose h3 { font-size: 1.12rem; }
 .prose p { line-height: 1.75; }
 .prose a {
-    color: var(--text);
+    color: var(--link);
     text-decoration: underline;
     text-underline-offset: 3px;
-    text-decoration-color: var(--text-3);
+    text-decoration-color: var(--link-ring);
+    transition: text-decoration-color var(--transition);
 }
-.prose a:hover { text-decoration-color: var(--text); }
+.prose a:hover { text-decoration-color: var(--link); }
 .prose strong { font-weight: 650; }
 .prose ul { padding-left: 1.3em; }
 .prose ol { padding-left: 1.4em; }
@@ -427,7 +446,7 @@
 .prose pre {
     background: var(--code-bg);
     border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius);
     padding: 1rem 1.1rem;
     overflow-x: auto;
     font-size: .86rem;
@@ -437,7 +456,7 @@
 .prose :not(pre) > code {
     background: var(--card-2);
     border: 1px solid var(--border);
-    border-radius: .35rem;
+    border-radius: var(--radius-sm);
     padding: .1rem .35rem;
     font-size: .88em;
 }
@@ -450,7 +469,7 @@
     border-radius: 0;
 }
 .prose hr { border: none; border-top: 1px solid var(--border); margin: 2.5em 0; }
-.prose img { max-width: 100%; border-radius: var(--radius-sm); }
+.prose img { max-width: 100%; border-radius: var(--radius); }
 .prose table { border-collapse: collapse; width: 100%; font-size: .92rem; }
 .prose th, .prose td { border: 1px solid var(--border); padding: .45rem .7rem; text-align: left; }
 .prose th { background: var(--card-2); font-weight: 600; }
@@ -470,13 +489,14 @@
     display: flex;
     flex-direction: column;
     gap: .3rem;
-    padding: .5rem 0;
-    border-radius: 0;
+    padding: .6rem .75rem;
+    border-radius: var(--radius);
     background: transparent;
     border: none;
     text-decoration: none;
+    transition: background var(--transition);
 }
-.post-nav__item:hover { background: transparent; }
+.post-nav__item:hover { background: var(--card-2); }
 .post-nav__item small { color: var(--text-3); font-size: .78rem; }
 .post-nav__item span { color: var(--text); font-weight: 600; font-size: .92rem; }
 .post-nav__item--next { text-align: right; }
@@ -507,7 +527,7 @@
     flex: none;
     width: 76px;
     height: 76px;
-    border-radius: var(--radius);
+    border-radius: 50%;
     overflow: hidden;
     border: 1px solid var(--border);
     background: var(--card-2);
@@ -659,19 +679,9 @@
     border-radius: var(--radius);
     text-decoration: none;
     color: var(--text);
-    transition: transform .28s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow .28s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color var(--transition), background var(--transition);
+    transition: background var(--transition);
 }
-.thanks-link:hover {
-    transform: translateY(-4px);
-    background: var(--card-2);
-    border-color: var(--border-strong);
-    box-shadow: var(--shadow-lg);
-}
-@media (prefers-reduced-motion: reduce) {
-    .thanks-link:hover { transform: none; }
-}
+.thanks-link:hover { background: var(--card-2); }
 
 .thanks-link__name {
     font-size: 1.05rem;

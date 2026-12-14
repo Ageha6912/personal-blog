@@ -14,7 +14,7 @@
 
   {{/* ============ 最近文章（横向卡片） ============ */}}
   <section id="posts" class="section-wrap">
-    <h2 class="section-title reveal">📝 最近文章<small>近期的思考与手记</small></h2>
+    <h2 class="section-title reveal"><span class="title-icon" aria-hidden="true">📝</span>最近文章<small>近期的思考与手记</small></h2>
     <div id="postsGrid" class="home-posts-grid">
       {{ $page := . }}
       {{ $recent := where site.RegularPages "Section" "posts" | first 4 }}
@@ -29,17 +29,17 @@
 
   {{/* ============ 技能栈 ============ */}}
   <section id="stack" class="stack section-wrap" aria-label="技术栈">
-    <h2 class="section-title reveal">🧰 技能栈<small>我在使用的工具与语言</small></h2>
+    <h2 class="section-title reveal"><span class="title-icon" aria-hidden="true">🧰</span>技能栈<small>我在使用的工具与语言</small></h2>
     <div class="tech-tags reveal">
       {{ range hugo.Data.tech.tech }}
-      <a class="tech-tag" href="{{ .href }}" target="_blank" rel="noopener">#{{ .title }}</a>
+      <a class="tech-tag" href="{{ .href }}" target="_blank" rel="noopener">{{ .title }}</a>
       {{ end }}
     </div>
   </section>
 
   {{/* ============ 关于预览 ============ */}}
   <section id="about" class="section-wrap about-preview">
-    <h2 class="section-title reveal">👤 关于我<small>认识一下</small></h2>
+    <h2 class="section-title reveal"><span class="title-icon" aria-hidden="true">👤</span>关于我<small>认识一下</small></h2>
     <p class="about-preview__bio reveal">{{ site.Params.bio }}</p>
     <div class="about-preview__links reveal">
       {{ with site.Params.email }}<a class="btn btn-ghost" href="mailto:{{ . }}">发邮件</a>{{ end }}
