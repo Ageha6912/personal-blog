@@ -21,6 +21,19 @@ jobs:
           hugo-version: '0.164.0'
           extended: true
 
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install test dependencies
+        run: npm ci
+
+      # 测试不通过则后续步骤不会执行，坏版本不会被部署
+      - name: Test
+        run: npm test
+
       - name: Build site
         run: hugo --gc
 

@@ -39,7 +39,7 @@
   <section id="stack" class="stack section-wrap" aria-label="技术栈">
     <h2 class="section-title reveal">🧰 技能栈<small>我在使用的工具与语言</small></h2>
     <div class="tech-tags reveal">
-      {{ range site.Data.tech.tech }}
+      {{ range hugo.Data.tech.tech }}
       <a class="tech-tag" href="{{ .href }}" target="_blank" rel="noopener">#{{ .title }}</a>
       {{ end }}
     </div>

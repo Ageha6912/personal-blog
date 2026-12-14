@@ -1,0 +1,16 @@
+{
+  "name": "personal-blog",
+  "private": true,
+  "description": "Ageha 的个人博客（Hugo 静态站点）",
+  "type": "module",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build:test": "node scripts/build-for-test.mjs",
+    "test": "node scripts/build-for-test.mjs && node --test --test-reporter=spec test/*.test.mjs"
+  },
+  "devDependencies": {
+    "node-html-parser": "^9.0.22"
+  }
+}

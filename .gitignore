@@ -3,3 +3,5 @@ public/
 resources/_gen/
 .wrangler/
 .hugo-server.*.log
+node_modules/
+.test-build/
