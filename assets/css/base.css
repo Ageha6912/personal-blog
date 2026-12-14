@@ -33,6 +33,9 @@
     /* 强调色（Notion 蓝）：只用于链接、焦点框、目录当前项 */
     --link: #2383e2;
     --link-ring: rgba(35, 131, 226, 0.2);
+    /* 行内代码（Notion 红字灰底） */
+    --code-inline: #eb5757;
+    --code-inline-bg: rgba(135, 131, 120, 0.15);
     /* 标签色板（Notion 选项色）：底色 + 统一文字色 */
     --tag-text: #32302c;
     --tag-gray: #e3e2e0;
@@ -71,6 +74,8 @@ html.dark {
     --code-bg: #262626;
     --link: #529cca;
     --link-ring: rgba(82, 156, 202, 0.3);
+    --code-inline: #ff7369;
+    --code-inline-bg: rgba(135, 131, 120, 0.25);
     --tag-text: rgba(255, 255, 255, 0.81);
     --tag-gray: #5a5a5a;
     --tag-brown: #603b2c;

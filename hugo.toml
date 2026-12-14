@@ -14,3 +14,13 @@ relativeURLs = true
   bio = "这里记录我在大数据、前端开发与日常学习中的思考与探索。喜欢用代码创造有趣的东西，也享受把一路上的收获写成文字、分享给你。"
   tagline = ["大数据专业学生", "前端开发爱好者", "终身学习践行者"]
   skills = ["HTML / CSS", "JavaScript", "Python", "Hadoop", "Spark", "SQL", "Git", "Vue.js"]
+
+[markup]
+  # 代码高亮输出 class，不内联颜色；样式见 assets/css/syntax.css（浅色、深色各一套）
+  [markup.highlight]
+    noClasses = false
+  # 文章目录：收录 h2、h3
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false

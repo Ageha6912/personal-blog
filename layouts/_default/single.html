@@ -1,5 +1,7 @@
 {{ define "main" }}
 {{ $up := partial "up-path.html" . }}
+{{/* 正文里带 id 的 h2/h3（由 layouts/_markup/render-heading.html 输出），不少于 3 个才生成目录 */}}
+{{ $headings := findRE `<h[23][^>]* id="` .Content }}
 <article class="single-page">
   <header class="post-head section-wrap reveal">
     <div class="post-head__meta">
@@ -12,8 +14,17 @@
     {{ end }}
   </header>
 
-  <div class="surface section-wrap reveal">
-    <div class="prose">{{ .Content }}</div>
+  <div class="post-body section-wrap">
+    <div class="prose reveal">{{ .Content }}</div>
+    {{ if ge (len $headings) 3 }}
+    {{/* 宽屏（≥1280px）挂在正文栏右侧并随滚动吸顶，窄屏不显示 */}}
+    <nav class="toc" aria-label="文章目录">
+      <div class="toc__inner">
+        <p class="toc__title">目录</p>
+        {{ .TableOfContents | replaceRE `</?nav[^>]*>` "" | safeHTML }}
+      </div>
+    </nav>
+    {{ end }}
   </div>
 
   <nav class="post-nav section-wrap" aria-label="文章导航">

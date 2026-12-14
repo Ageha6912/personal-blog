@@ -9,7 +9,7 @@
     "tags": {{ $p.Params.tags | jsonify }},
     "date": {{ $p.Date.Format "2006-01-02" | jsonify }},
     "url": {{ (printf "%s%sindex.html" $up (strings.TrimPrefix "/" $p.RelPermalink)) | jsonify }},
-    "body": {{ $p.Content | plainify | jsonify }}
+    "body": {{ replaceRE `<a class="heading-anchor"[^>]*>#</a>` "" $p.Content | plainify | jsonify }}
   }{{ if lt (add $i 1) (len $posts) }},{{ end }}
 {{ end }}
 ]

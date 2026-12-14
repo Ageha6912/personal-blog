@@ -1,0 +1,2 @@
+{{- /* 标题渲染钩子：输出带 id 的标题，末尾附锚点链接（悬停显示 #，点击复制本节链接，见 assets/js/article.js） */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ with .Attributes.class }} class="{{ . }}"{{ end }}>{{ .Text }}<a class="heading-anchor" href="#{{ .Anchor }}" aria-label="复制本节链接">#</a></h{{ .Level }}>

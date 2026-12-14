@@ -16,6 +16,7 @@
 {{ $css := slice
     (resources.Get "css/base.css")
     (resources.Get "css/pages.css")
+    (resources.Get "css/syntax.css")
     (resources.Get "css/pill-nav.css")
     | resources.Concat "css/bundle.css"
     | minify

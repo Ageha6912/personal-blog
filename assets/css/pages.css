@@ -409,28 +409,32 @@
     margin: 0;
 }
 
-/* 正文容器：纯白无框（Notion 正文块） */
-.single-page .surface {
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: 0;
-    padding: 0;
-}
+/* 正文区：标题、正文、上下篇统一收窄到阅读宽度（约 720px）；宽屏时目录挂在正文栏右侧 */
+.single-page .post-head,
+.single-page .post-body,
+.single-page .post-nav { width: min(var(--content-width), calc(100% - 3rem)); }
 
-/* ---- 正文排版 ---- */
-.prose { color: var(--text); font-size: 1rem; line-height: 1.75; }
-.prose > * + * { margin-top: 1.1em; }
+.post-body { position: relative; }
+
+/* ---- 正文排版（中文：行高 1.8、段距 1em） ---- */
+.prose {
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.8;
+    overflow-wrap: break-word;
+}
+.prose > * + * { margin-top: 1em; }
+.prose > :first-child { margin-top: 0; }
 .prose h1, .prose h2, .prose h3 {
     font-weight: 700;
     letter-spacing: -.01em;
-    line-height: 1.35;
-    margin-top: 2em;
+    line-height: 1.4;
+    scroll-margin-top: 80px;
 }
-.prose h1 { font-size: 1.65rem; }
-.prose h2 { font-size: 1.35rem; }
-.prose h3 { font-size: 1.12rem; }
-.prose p { line-height: 1.75; }
+.prose h1 { font-size: 1.75rem; margin-top: 2em; }
+.prose h2 { font-size: 1.45rem; margin-top: 1.9em; }
+.prose h3 { font-size: 1.18rem; margin-top: 1.6em; }
+.prose h1 + *, .prose h2 + *, .prose h3 + * { margin-top: .5em; }
 .prose a {
     color: var(--link);
     text-decoration: underline;
@@ -440,38 +444,39 @@
 }
 .prose a:hover { text-decoration-color: var(--link); }
 .prose strong { font-weight: 650; }
-.prose ul { padding-left: 1.3em; }
-.prose ol { padding-left: 1.4em; }
-.prose li { margin: .35em 0; line-height: 1.75; }
+.prose ul, .prose ol { padding-left: 1.5em; }
+.prose li { margin: .25em 0; }
+.prose li::marker { color: var(--text-3); }
 .prose pre {
     background: var(--code-bg);
-    border: 1px solid var(--border);
+    border: none;
     border-radius: var(--radius);
-    padding: 1rem 1.1rem;
+    padding: 1rem 1.2rem;
     overflow-x: auto;
     font-size: .86rem;
-    line-height: 1.7;
+    line-height: 1.65;
+    tab-size: 4;
 }
 .prose code { font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, monospace; }
 .prose :not(pre) > code {
-    background: var(--card-2);
-    border: 1px solid var(--border);
+    background: var(--code-inline-bg);
+    color: var(--code-inline);
     border-radius: var(--radius-sm);
-    padding: .1rem .35rem;
-    font-size: .88em;
+    padding: .15em .4em;
+    font-size: .86em;
 }
 .prose blockquote {
-    border-left: 3px solid var(--border-strong);
-    margin: 1.5em 0;
-    padding: .2em 0 .2em 1em;
-    color: var(--text-2);
-    background: transparent;
-    border-radius: 0;
+    margin: 1.2em 0 0;
+    padding: .1em 0 .1em 1em;
+    border-left: 3px solid var(--text);
+    color: var(--text);
+    font-size: 1.05em;
 }
-.prose hr { border: none; border-top: 1px solid var(--border); margin: 2.5em 0; }
-.prose img { max-width: 100%; border-radius: var(--radius); }
-.prose table { border-collapse: collapse; width: 100%; font-size: .92rem; }
-.prose th, .prose td { border: 1px solid var(--border); padding: .45rem .7rem; text-align: left; }
+.prose hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+.prose img { max-width: 100%; height: auto; border-radius: var(--radius); }
+/* 表格过宽时横向滚动，不撑破手机屏幕 */
+.prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: .92rem; }
+.prose th, .prose td { border: 1px solid var(--border); padding: .45rem .7rem; text-align: left; vertical-align: top; }
 .prose th { background: var(--card-2); font-weight: 600; }
 
 /* 上一篇 / 下一篇 */
@@ -502,6 +507,70 @@
 .post-nav__item--next { text-align: right; }
 
 .post-back { margin: 0 auto 4rem; width: max-content; display: flex; }
+
+/* ---- 标题锚点：悬停标题时显示 #，点击复制本节链接 ---- */
+.prose .heading-anchor {
+    margin-left: .3em;
+    padding: 0 .2em;
+    border-radius: var(--radius-sm);
+    color: var(--text-3);
+    font-weight: 400;
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity var(--transition), background var(--transition);
+}
+.prose h2:hover .heading-anchor,
+.prose h3:hover .heading-anchor,
+.prose .heading-anchor:focus-visible,
+.prose .heading-anchor.is-copied { opacity: 1; }
+.prose .heading-anchor:hover { background: var(--card-2); color: var(--text-2); }
+.prose .heading-anchor.is-copied::after {
+    content: "已复制";
+    margin-left: .4em;
+    font-size: .75rem;
+    color: var(--text-3);
+}
+
+/* ---- 目录：只在宽屏显示，挂在正文栏右侧并吸顶 ---- */
+.toc { display: none; }
+@media (min-width: 1280px) {
+    .toc {
+        display: block;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(100% + 3rem);
+        width: 200px;
+    }
+}
+.toc__inner {
+    position: sticky;
+    top: 88px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+.toc__title {
+    margin: 0 0 .4rem;
+    padding: 0 .5rem;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--text-3);
+    letter-spacing: .02em;
+}
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc ul ul { padding-left: .9rem; }
+.toc a {
+    display: block;
+    padding: .25rem .5rem;
+    border-radius: var(--radius-sm);
+    font-size: .84rem;
+    line-height: 1.5;
+    color: var(--text-2);
+    text-decoration: none;
+    transition: background var(--transition), color var(--transition);
+}
+.toc a:hover { background: var(--card-2); color: var(--text); }
+.toc a.is-active { color: var(--link); font-weight: 500; }
 
 /* ============================================================
    关于页
@@ -869,4 +938,7 @@
     .home { padding-top: 1.5rem; }
     .home-posts-grid { grid-template-columns: 1fr; }
     .post-card { padding: 1.25rem; }
+    .single-page .post-head,
+    .single-page .post-body,
+    .single-page .post-nav { width: calc(100% - 2.5rem); }
 }
