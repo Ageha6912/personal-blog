@@ -101,16 +101,9 @@
     align-items: center;
 }
 
-/* 扭曲文字容器：停用 three.js 画布，直接显示静态加粗标题 */
-.warp-text {
-    position: relative;
-    min-width: 0;
-    display: block;
-}
-#warpText canvas { display: none !important; }
-
-.warp-fallback {
-    display: block !important;
+/* 首页标题 */
+.hero-title {
+    margin: 0;
     font-size: clamp(2.2rem, 5.5vw, 3.2rem);
     font-weight: 800;
     letter-spacing: -.02em;
@@ -126,40 +119,7 @@
     line-height: 1.8;
 }
 
-.hero-typed {
-    min-height: 1.6em;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--text-2);
-    margin: .25rem 0 0;
-}
-
 .hero-cta { display: flex; justify-content: center; gap: 1.5rem; margin-top: 1.75rem; flex-wrap: wrap; }
-
-/* 离屏渲染容器与标尺（供 warp-text.js 使用，无视觉效果） */
-.warp-sandbox {
-    position: fixed;
-    left: -9999px;
-    top: 0;
-    width: 640px;
-    height: 220px;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: -1;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-}
-
-.warp-label {
-    position: absolute;
-    top: 110px;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 64px;
-    font-weight: 800;
-    letter-spacing: -.02em;
-    white-space: nowrap;
-    color: #000;
-}
 
 .sr-only {
     position: absolute;
@@ -255,9 +215,6 @@
     .posts-grid .post-card:hover { transform: none; }
 }
 
-.post-card__bar,
-.post-card__num { display: none; }
-
 .post-card__body {
     position: relative;
     z-index: 1;
@@ -315,7 +272,7 @@
     line-height: 1.8;
 }
 
-/* 底部：Read More 纯文字链接（阅读量等装饰元数据隐藏） */
+/* 底部：阅读全文链接 */
 .post-card__foot {
     display: flex;
     margin-top: auto;
@@ -334,8 +291,6 @@
     text-decoration: underline;
     text-underline-offset: 3px;
 }
-
-.post-views { display: none; }
 
 .scroll-stack-end {
     text-align: center;
@@ -850,10 +805,6 @@
 }
 .back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
 .back-top:hover { background: var(--card-2); color: var(--text); }
-
-/* 小火箭特效：Notion 极简风格下停用 */
-.back-top__ring,
-.back-top-rocket { display: none; }
 
 /* ============================================================
    站点头部（具体样式见 pill-nav.css）

@@ -1,12 +1,10 @@
 {{ define "main" }}
 {{ $up := partial "up-path.html" . }}
-{{ $viewsKey := replaceRE "\\\\" "/" (strings.TrimSuffix ".md" .File.Path) }}
 <article class="single-page">
   <header class="post-head section-wrap reveal">
     <div class="post-head__meta">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 年 01 月 02 日" }}</time>
       {{ range .Params.tags }}<span class="post-card__tag">#{{ . }}</span>{{ end }}
-      <span id="postViews" class="post-views" data-views="{{ $viewsKey }}">👁 0 次阅读</span>
     </div>
     <h1 class="post-head__title">{{ .Title }}</h1>
     {{ with .Params.summary }}

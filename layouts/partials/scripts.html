@@ -1,24 +1,14 @@
 {{ $up := partial "up-path.html" . }}
-{{/* 核心脚本走 Hugo 资产管线（合并+指纹），第三方库 async 异步加载。
-     即使 CDN 被墙/超时，主题、加载动画、reveal 等基础功能也始终可用。 */}}
+{{/* 站点脚本全部走 Hugo 资产管线：合并 → 压缩 → 指纹（自动缓存失效），不依赖第三方 CDN。
+     router.js 必须位于首位，供其他脚本注册按页 mount 函数。 */}}
 {{ $js := slice
     (resources.Get "js/router.js")
     (resources.Get "js/common.js")
-    (resources.Get "js/specular-button.js")
-    (resources.Get "js/border-glow.js")
-    (resources.Get "js/cardnav.js")
-    (resources.Get "js/typed.js")
     (resources.Get "js/sidebar.js")
-    (resources.Get "js/logo-loop.js")
-    (resources.Get "js/warp-text.js")
-    (resources.Get "js/scroll-smooth.js")
-    (resources.Get "js/scroll-stack.js")
-    (resources.Get "js/views-search.js")
+    (resources.Get "js/search.js")
     (resources.Get "js/trail-explorer.js")
     (resources.Get "js/pill-nav.js")
     | resources.Concat "js/bundle.js"
+    | minify
     | fingerprint }}
 <script defer src="{{ $up }}{{ strings.TrimPrefix "/" $js.RelPermalink }}"></script>
-<script async src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script async src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script async src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>

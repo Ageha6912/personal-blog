@@ -27,7 +27,6 @@ window.App = {
     teardown() {
         this._cleanups.forEach((c) => { try { c(); } catch (e) { /* 忽略 */ } });
         this._cleanups = [];
-        if (window.__lenis) { try { window.__lenis.destroy(); } catch (e) { /* 忽略 */ } window.__lenis = null; }
     }
 };
 
@@ -211,10 +210,6 @@ window.App = {
         if (btn) btn.classList.remove('is-open');
         if (popover) popover.classList.remove('is-open');
         document.documentElement.classList.remove('mobile-menu-open');
-        const cardNav = document.getElementById('cardNav');
-        if (cardNav && cardNav.classList.contains('open')) {
-            document.documentElement.classList.remove('card-nav-locked');
-        }
     }
 
     /* ---- 拉取并替换目标页 ---- */
@@ -293,7 +288,7 @@ window.App = {
     setTimeout(hideSkeleton, 2500); /* 兜底：CDN 卡死也不永久遮住 */
 
     /* 首屏 mount 需放在宏任务里执行：本文件位于 bundle 首位，若在此处同步
-       调用 App.mount，此时其他脚本（common/typed/warp-text 等）尚未注册，
+       调用 App.mount，此时其他脚本（common/sidebar/search 等）尚未注册，
        registry 为空导致页面级特效不生效。延迟到当前脚本执行完再挂载。 */
     setTimeout(() => App.mount(getCurrentKey()), 0);
 })();

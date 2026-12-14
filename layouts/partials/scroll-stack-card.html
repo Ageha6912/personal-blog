@@ -2,10 +2,8 @@
 {{ $p := .Post }}
 {{ $i := .Index }}
 {{ $up := partial "up-path.html" .Page }}
-{{ $viewsKey := replaceRE "\\\\" "/" (strings.TrimSuffix ".md" $p.File.Path) }}
 {{ $rel := printf "%s%s" $up (strings.TrimPrefix "/" $p.RelPermalink) }}
 <article class="post-card" data-index="{{ $i }}">
-  <div class="post-card__bar" aria-hidden="true"></div>
   <div class="post-card__body">
     <div class="post-card__meta">
       <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006.01.02" }}</time>
@@ -17,7 +15,6 @@
     <p class="post-card__summary">{{ $p.Params.summary | default $p.Summary | plainify | truncate 140 }}</p>
     <div class="post-card__foot">
       <a class="post-card__more" href="{{ $rel }}index.html">阅读全文 →</a>
-      <span class="post-views" data-views="{{ $viewsKey }}">👁 0 次阅读</span>
     </div>
   </div>
 </article>

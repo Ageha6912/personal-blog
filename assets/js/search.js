@@ -1,34 +1,8 @@
 /* ============================================================
-   阅读量统计（localStorage 本地记录）+
    文章搜索（标题/摘要/标签/日期/正文，数据源为模板注入的 postsIndex JSON）
-   阅读量刷新注册为全站 mount（路由换页后对新卡片重算）；
-   搜索注册为文章页 mount。
+   注册为文章页 mount（路由换页后重新挂载）。
    ============================================================ */
 'use strict';
-
-/* ---------- 阅读量 ---------- */
-const viewCountKey = (key) => 'view-count-' + key;
-const readCount = (key) => parseInt(localStorage.getItem(viewCountKey(key)) || 0, 10);
-
-/* 列表页/首页：刷新卡片上的阅读量徽标（每次换页后对新卡片重算） */
-window.App && App.register('*', function () {
-    $$('.post-views[data-views]').forEach(el => {
-        const key = el.getAttribute('data-views');
-        el.textContent = '👁 ' + readCount(key) + ' 次阅读';
-    });
-});
-
-/* 文章详情页：打开一次 +1，并同步徽标。
-   单篇正文不走客户端路由，此逻辑只在整页加载时执行一次即可。 */
-(function () {
-    const viewBadge = $('#postViews');
-    if (!viewBadge) return;
-    const key = viewBadge.getAttribute('data-views');
-    if (!key) return;
-    const views = readCount(key) + 1;
-    localStorage.setItem(viewCountKey(key), views);
-    viewBadge.textContent = '👁 ' + views + ' 次阅读';
-})();
 
 /* ---------- 搜索 ---------- */
 window.App && App.register('posts', function () {

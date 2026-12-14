@@ -64,13 +64,9 @@ window.App && App.register('about', function () {
     const onResize = () => render();
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onResize, { passive: true });
-    const lenis = window.__lenis;
-    if (lenis) lenis.on('scroll', onScroll);
 
     return () => {
         removeEventListener('scroll', onScroll);
         removeEventListener('resize', onResize);
-        const l2 = window.__lenis;
-        if (l2 && l2.off) l2.off('scroll', onScroll);
     };
 });

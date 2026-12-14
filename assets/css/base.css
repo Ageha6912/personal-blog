@@ -20,16 +20,6 @@
     --border-strong: #c9c9c7;
     --glow-1: rgba(55, 53, 47, 0.08);
     --glow-2: rgba(55, 53, 47, 0.05);
-    --particle-1: 120, 119, 116;
-    --particle-2: 170, 168, 164;
-    --border-glow-c1: #787774;
-    --border-glow-c2: #9b9a97;
-    --border-glow-c3: #b3b1ac;
-    --border-glow-c4: #c9c9c7;
-    --border-glow-c5: #d4d2cf;
-    --border-glow-h: 40;
-    --border-glow-s: 10%;
-    --border-glow-l: 60%;
     --shadow: 0 1px 2px rgba(15, 15, 15, 0.04);
     --shadow-sm: 0 1px 2px rgba(15, 15, 15, 0.05);
     --shadow-md: 0 1px 3px rgba(15, 15, 15, 0.06);
@@ -60,16 +50,6 @@ html.dark {
     --border-strong: #4d4d4b;
     --glow-1: rgba(255, 255, 255, 0.07);
     --glow-2: rgba(255, 255, 255, 0.05);
-    --particle-1: 155, 153, 149;
-    --particle-2: 210, 208, 204;
-    --border-glow-c1: #9b9a97;
-    --border-glow-c2: #787774;
-    --border-glow-c3: #5d5d5b;
-    --border-glow-c4: #4d4d4b;
-    --border-glow-c5: #3f3f3e;
-    --border-glow-h: 40;
-    --border-glow-s: 8%;
-    --border-glow-l: 55%;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 1px 3px rgba(0, 0, 0, 0.45);
@@ -81,10 +61,6 @@ html.dark {
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 html { scroll-behavior: smooth; }
-
-/* Lenis 平滑滚动激活时关闭 CSS 平滑，避免双重平滑 */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 body {
     font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
@@ -102,12 +78,9 @@ body {
     overflow-x: hidden;
 }
 
-a, button, .post-card, .theme-toggle, .menu-btn, .back-top, .hamburger-menu {
+a, button, .post-card, .back-top {
     touch-action: manipulation;
 }
-
-/* 背景粒子：Notion 极简风格下完全停用 */
-#particleBg { display: none; }
 
 main { position: relative; z-index: 1; }
 

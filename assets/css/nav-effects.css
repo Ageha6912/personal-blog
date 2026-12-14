@@ -1,25 +1,6 @@
 /* ============================================================
-   导航效果层：Notion 极简风格下停用装饰性导航
+   导航效果层
    ============================================================ */
 
-/* CardNav 悬浮卡片菜单：停用 */
-.card-nav { display: none !important; }
-
-/* LineSidebar 左侧章节导航：停用 */
+/* LineSidebar 左侧章节导航：暂时隐藏，去留待定 */
 .line-sidebar { display: none !important; }
-
-/* ---- 打字机光标 ---- */
-.typing-cursor {
-    display: inline-block;
-    width: 2px;
-    height: 1.1em;
-    margin-left: 2px;
-    vertical-align: text-bottom;
-    background: var(--text-2);
-    animation: cursor-blink 1s steps(1) infinite;
-}
-
-@keyframes cursor-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
-}

@@ -1,26 +1,38 @@
-# 我的个人博客
+# Ageha 的个人博客
 
-一个纯前端实现的个人博客主页，单 HTML 文件，无需构建、无需服务器，打开即用。
+基于 [Hugo](https://gohugo.io) 的静态博客，Notion 极简风格，部署在 Cloudflare Workers。
 
-## 功能
+## 本地开发
 
-- 深浅色主题（跟随系统 / 手动切换，localStorage 记忆）
-- 文章卡片由 JS 数据源自动生成，点击弹出文章详情
-- 阅读量统计（localStorage 本地记录）
-- 动态粒子背景：漂浮粒子 + 鼠标互动（近距连线、光标牵引）
-- 打字机副标题轮播、滚动进度条、回到顶部、导航高亮
-- 移动端适配：汉堡菜单、底部抽屉式文章弹窗、触屏反馈
+需要 Hugo extended 0.164+ 和 Node.js 20.11+。
 
-## 使用
-
-直接打开 `index.html` 即可，或用任意静态服务器托管：
-
-```
-npx serve .
+```bash
+hugo server   # 本地预览：http://localhost:1313
+npm ci        # 安装测试依赖（首次）
+npm test      # 构建到 .test-build/ 并运行页面检查
 ```
 
-## 自定义
+## 目录
 
-- 文章内容：修改 `index.html` 中 `posts` 数组
-- 个人信息：修改英雄区文案、社交链接
-- 背景主题色：修改 `:root` 与 `[data-theme="dark"]` 的 CSS 变量
+| 路径 | 内容 |
+|---|---|
+| `content/posts/` | 文章（Markdown，front matter 含 title / date / tags / summary） |
+| `content/about.md`、`content/acknowledgements.md` | 关于页、致谢页 |
+| `data/tech.toml` | 首页技能栈 |
+| `hugo.toml` | 站点信息：作者、邮箱、GitHub、简介等 |
+| `assets/css/`、`assets/js/` | 样式与脚本，由 Hugo 合并、压缩、加指纹 |
+| `layouts/` | 页面模板 |
+| `static/` | 原样复制的静态文件（头像、图标、致谢页图片） |
+| `test/` | `node:test` 页面检查 |
+
+## 写文章
+
+```bash
+hugo new posts/my-post.md
+```
+
+小标题请用 `##` / `###`，不要用单独成段的加粗文字。
+
+## 部署
+
+推送到 `main` 后，GitHub Actions 先运行 `npm test`，通过后执行 `hugo --gc` 并用 Wrangler 部署到 Cloudflare。测试不通过不会部署。
