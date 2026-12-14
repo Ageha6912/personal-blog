@@ -1,16 +1,33 @@
 {{ define "main" }}
 {{ $up := partial "up-path.html" . }}
 <div class="home">
-  {{/* ============ 英雄区 ============ */}}
-  <section id="home" class="hero section-wrap">
-    <div class="hero-inner reveal">
-      <h1 class="hero-title">你好，我是 {{ site.Params.author }}</h1>
-      <div class="hero-cta">
-        <a class="btn" href="{{ $up }}posts/index.html">阅读文章 →</a>
-        <a class="btn" href="{{ $up }}about/index.html">认识我 →</a>
-      </div>
+  {{/* ============ 封面（Notion 页面横幅）：生成 800 / 1440 宽的 WebP，按屏幕宽度选用 ============ */}}
+  {{ with resources.Get (site.Params.cover | default "images/cover.jpg") }}
+  {{ $sm := .Resize "800x webp q78" }}
+  {{ $lg := .Resize "1440x webp q80" }}
+  {{ $pos := site.Params.coverPosition | default "center 40%" }}
+  <div class="page-cover">
+    <img src="{{ $up }}{{ strings.TrimPrefix "/" $lg.RelPermalink }}"
+         srcset="{{ $up }}{{ strings.TrimPrefix "/" $sm.RelPermalink }} {{ $sm.Width }}w, {{ $up }}{{ strings.TrimPrefix "/" $lg.RelPermalink }} {{ $lg.Width }}w"
+         sizes="100vw" width="{{ $lg.Width }}" height="{{ $lg.Height }}"
+         alt="" fetchpriority="high" decoding="async"
+         style="object-position: {{ $pos | safeCSS }}">
+  </div>
+  {{ end }}
+
+  {{/* ============ 页面头部：头像作为页面图标 + 名字 + 一句简介 + 链接 ============ */}}
+  <header id="home" class="home-head section-wrap">
+    <div class="page-icon">
+      <img src="{{ $up }}{{ strings.TrimPrefix "/" (site.Params.avatar | default "/avatar.png") }}" alt="{{ site.Params.author }} 的头像" width="96" height="96">
     </div>
-  </section>
+    <h1 class="home-head__title">你好，我是 {{ site.Params.author }}</h1>
+    <p class="home-head__bio">{{ site.Params.subtitle }}</p>
+    <div class="home-head__links">
+      <a class="btn btn-primary" href="{{ $up }}posts/index.html">阅读文章 →</a>
+      {{ with site.Params.github }}<a class="btn" href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
+      {{ with site.Params.email }}<a class="btn" href="mailto:{{ . }}">发邮件</a>{{ end }}
+    </div>
+  </header>
 
   {{/* ============ 最近文章（横向卡片） ============ */}}
   <section id="posts" class="section-wrap">
@@ -37,13 +54,11 @@
     </div>
   </section>
 
-  {{/* ============ 关于预览 ============ */}}
+  {{/* ============ 关于预览（GitHub / 邮箱已在页面头部，这里不重复） ============ */}}
   <section id="about" class="section-wrap about-preview">
     <h2 class="section-title reveal"><span class="title-icon" aria-hidden="true">👤</span>关于我<small>认识一下</small></h2>
     <p class="about-preview__bio reveal">{{ site.Params.bio }}</p>
     <div class="about-preview__links reveal">
-      {{ with site.Params.email }}<a class="btn btn-ghost" href="mailto:{{ . }}">发邮件</a>{{ end }}
-      {{ with site.Params.github }}<a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
       <a class="btn btn-ghost" href="{{ $up }}about/index.html">完整介绍 →</a>
     </div>
   </section>

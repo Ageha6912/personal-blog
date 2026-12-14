@@ -74,15 +74,16 @@ window.App = {
 
     /* ---- 骨架屏占位（按目标页类型） ---- */
     const SKELETON = {
-        /* 首页：英雄区 + 最近文章（两列卡片）+ 技能栈（标签）+ 关于预览 */
+        /* 首页：封面 + 页面图标 + 标题 + 最近文章（两列卡片）+ 技能栈（标签）+ 关于预览 */
         home: `
-            <div class="skeleton__hero">
-                <div class="sk skeleton__hero-title"></div>
-                <div class="sk skeleton__hero-title skeleton__hero-title--short"></div>
-                <div class="skeleton__hero-cta">
-                    <div class="sk skeleton__btn"></div>
-                    <div class="sk skeleton__btn"></div>
-                </div>
+            <div class="sk skeleton__cover"></div>
+            <div class="sk skeleton__icon"></div>
+            <div class="sk skeleton__page-title"></div>
+            <div class="sk skeleton__line skeleton__line--sm"></div>
+            <div class="skeleton__btns">
+                <div class="sk skeleton__btn skeleton__btn--sm"></div>
+                <div class="sk skeleton__btn skeleton__btn--sm"></div>
+                <div class="sk skeleton__btn skeleton__btn--sm"></div>
             </div>
             <div class="skeleton__section">
                 <div class="sk skeleton__section-title"></div>
@@ -106,8 +107,8 @@ window.App = {
             </div>
             <div class="skeleton__section">
                 <div class="sk skeleton__section-title"></div>
-                <div class="skeleton__line"></div>
-                <div class="skeleton__line skeleton__line--short"></div>
+                <div class="sk skeleton__line"></div>
+                <div class="sk skeleton__line skeleton__line--short"></div>
                 <div class="skeleton__btns">
                     <div class="sk skeleton__btn skeleton__btn--sm"></div>
                     <div class="sk skeleton__btn skeleton__btn--sm"></div>
@@ -116,7 +117,7 @@ window.App = {
         /* 文章列表：页头 + 搜索栏 + 堆叠卡片 */
         posts: `
             <div class="skeleton__head"><div class="sk skeleton__title"></div></div>
-            <div class="skeleton__line skeleton__line--short"></div>
+            <div class="sk skeleton__line skeleton__line--short"></div>
             <div class="sk skeleton__search"></div>
             <div class="skeleton__stack">
                 <div class="sk skeleton__card"></div>
@@ -127,12 +128,12 @@ window.App = {
         about: `
             <div class="skeleton__head">
                 <div class="sk"></div>
-                <div class="skeleton__lines"><div class="sk skeleton__title"></div><div class="sk skeleton__sub"></div></div>
+                <div class="sk skeleton__lines"><div class="sk skeleton__title"></div><div class="sk skeleton__sub"></div></div>
             </div>
-            <div class="skeleton__line"></div>
-            <div class="skeleton__line"></div>
-            <div class="skeleton__line skeleton__line--short"></div>
-            <div class="skeleton__line skeleton__line--sm"></div>
+            <div class="sk skeleton__line"></div>
+            <div class="sk skeleton__line"></div>
+            <div class="sk skeleton__line skeleton__line--short"></div>
+            <div class="sk skeleton__line skeleton__line--sm"></div>
             <div class="skeleton__btns">
                 <div class="sk skeleton__btn skeleton__btn--sm"></div>
                 <div class="sk skeleton__btn skeleton__btn--sm"></div>
@@ -140,7 +141,7 @@ window.App = {
         /* 致谢：标题 + 两条好友链接卡 */
         thanks: `
             <div class="skeleton__head"><div class="sk skeleton__title"></div></div>
-            <div class="skeleton__line skeleton__line--short"></div>
+            <div class="sk skeleton__line skeleton__line--short"></div>
             <div class="skeleton__stack">
                 <div class="sk skeleton__linkcard"></div>
                 <div class="sk skeleton__linkcard"></div>

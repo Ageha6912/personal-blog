@@ -19,6 +19,8 @@ npm test      # 构建到 .test-build/ 并运行页面检查
 | `content/posts/` | 文章（Markdown，front matter 含 title / date / tags / summary） |
 | `content/about.md`、`content/acknowledgements.md` | 关于页、致谢页 |
 | `data/tech.toml` | 首页技能栈 |
+| `data/tags.toml` | 标签颜色（Notion 色板） |
+| `assets/images/cover.jpg` | 首页封面：换图直接替换文件，裁切位置改 `hugo.toml` 的 `coverPosition` |
 | `hugo.toml` | 站点信息：作者、邮箱、GitHub、简介等 |
 | `assets/css/`、`assets/js/` | 样式与脚本，由 Hugo 合并、压缩、加指纹 |
 | `layouts/` | 页面模板 |

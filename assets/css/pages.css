@@ -97,39 +97,53 @@
 .page-subtitle { color: var(--text-2); font-size: .95rem; margin: 0; line-height: 1.6; }
 
 /* ============================================================
-   首页：头部（头像 + 文字并排）
+   首页：Notion 页面（封面 + 页面图标 + 标题）
    ============================================================ */
-.home { padding-top: 2.5rem; }
+.home { padding-top: 0; }
 
-.hero { padding: 5rem 0 4.5rem; text-align: center; }
-
-.hero-inner {
-    max-width: 680px;
-    margin-inline: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* 封面：铺满宽度；裁切位置由模板内联 object-position（hugo.toml 的 coverPosition）决定 */
+.page-cover {
+    height: 280px;
+    overflow: hidden;
+    background: var(--card-2);
 }
+.page-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* 深色模式稍微调暗，避免大面积亮图刺眼 */
+html.dark .page-cover img { filter: brightness(.82); }
 
-/* 首页标题 */
-.hero-title {
-    margin: 0;
-    font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+/* 页面头部：头像作为页面图标压在封面下沿，下面是标题、简介、链接 */
+.home-head { padding: 0 0 3rem; }
+
+.page-icon {
+    width: 96px;
+    height: 96px;
+    margin: 3rem 0 1.25rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--bg);
+    background: var(--card-2);
+}
+.page-cover + .home-head .page-icon {
+    position: relative;
+    margin-top: -48px;
+}
+.page-icon img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.home-head__title {
+    margin: 0 0 .5rem;
+    font-size: clamp(2rem, 5vw, 2.6rem);
     font-weight: 800;
     letter-spacing: -.02em;
     line-height: 1.25;
     color: var(--text);
-    white-space: normal;
 }
-
-.hero-subtitle {
-    margin: 1.25rem 0 0;
-    color: var(--text-2);
-    font-size: 1rem;
-    line-height: 1.8;
-}
-
-.hero-cta { display: flex; justify-content: center; gap: .75rem; margin-top: 1.75rem; flex-wrap: wrap; }
+.home-head__bio { margin: 0 0 1.25rem; color: var(--text-2); font-size: 1rem; line-height: 1.7; }
+.home-head__links { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 .sr-only {
     position: absolute;
@@ -934,8 +948,9 @@
    ============================================================ */
 @media (max-width: 640px) {
     .section-wrap { width: min(100% - 2.5rem, 720px); }
-    .hero { padding: 3rem 0 3.5rem; }
-    .home { padding-top: 1.5rem; }
+    .page-cover { height: 160px; }
+    .page-icon { width: 72px; height: 72px; }
+    .page-cover + .home-head .page-icon { margin-top: -36px; }
     .home-posts-grid { grid-template-columns: 1fr; }
     .post-card { padding: 1.25rem; }
     .single-page .post-head,

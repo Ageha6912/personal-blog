@@ -10,6 +10,10 @@ relativeURLs = true
   email = "ageha6912@gmail.com"
   github = "https://github.com/Ageha6912"
   avatar = "/avatar.png"
+  # 首页封面（assets/ 下的路径），构建时生成 800 / 1440 宽的 WebP；换图直接替换文件
+  cover = "images/cover.jpg"
+  # 封面裁切位置（CSS object-position），换图后按需调整
+  coverPosition = "center 40%"
   subtitle = "大数据专业学生 · 前端开发爱好者 · 终身学习践行者"
   bio = "这里记录我在大数据、前端开发与日常学习中的思考与探索。喜欢用代码创造有趣的东西，也享受把一路上的收获写成文字、分享给你。"
   tagline = ["大数据专业学生", "前端开发爱好者", "终身学习践行者"]

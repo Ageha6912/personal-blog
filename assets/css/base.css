@@ -132,6 +132,7 @@ main { position: relative; z-index: 1; }
     opacity: 0;
     visibility: hidden;
     overflow-y: auto;
+    overflow-x: hidden; /* 封面占位铺满视口宽度，避免出现横向滚动 */
     transition: opacity 0.25s ease, visibility 0.25s ease;
     pointer-events: none;
 }
@@ -196,12 +197,10 @@ html.dark .sk::after {
 .skeleton__stack { display: flex; flex-direction: column; gap: 16px; }
 
 /* 模块化骨架：占位结构与各页真实模块对应（首页四模块 / 文章列表 / 关于 / 致谢） */
-.skeleton__hero { padding: 44px 0 28px; text-align: center; }
-.skeleton__hero-title { height: 36px; width: 62%; margin: 0 auto 14px; border-radius: var(--radius-sm); }
-.skeleton__hero-title--short { width: 44%; margin-bottom: 0; }
-.skeleton__hero-cta { display: flex; justify-content: center; gap: 14px; margin-top: 26px; flex-wrap: wrap; }
-.skeleton__btn { height: 36px; width: 124px; border-radius: var(--radius-sm); }
-.skeleton__btn--sm { height: 36px; width: 100px; }
+/* 首页：封面铺满宽度（与真实封面同高、同位置），页面图标压在封面下沿 */
+.skeleton__cover { height: 280px; margin: -40px calc(50% - 50vw) 0; border-radius: 0; }
+.skeleton__icon { width: 96px; height: 96px; margin: -48px 0 20px; border-radius: 50%; border: 3px solid var(--bg); }
+.skeleton__page-title { height: 36px; width: 48%; margin-bottom: 14px; }
 .skeleton__section { margin-top: 48px; }
 .skeleton__section-title { height: 22px; width: 34%; margin-bottom: 20px; }
 .skeleton__row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -217,7 +216,9 @@ html.dark .sk::after {
 @media (max-width: 640px) {
     .skeleton__grid { grid-template-columns: 1fr; }
     .skeleton__row { grid-template-columns: 1fr; }
-    .skeleton__hero-title { width: 84%; }
+    .skeleton__cover { height: 160px; }
+    .skeleton__icon { width: 72px; height: 72px; margin-top: -36px; }
+    .skeleton__page-title { width: 70%; }
 }
 
 /* ---- 滚动进度条（细线） ---- */

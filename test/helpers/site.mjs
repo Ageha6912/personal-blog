@@ -8,7 +8,7 @@ export const SITE = join(ROOT, '.test-build', 'site');
 
 // 已完成的阶段。未完成阶段的测试以 todo 运行：照常执行并显示结果，但失败不影响退出码。
 // 每完成一个阶段就把阶段号加进来，对应测试随即转为正式断言。
-const DONE = new Set([0, 1, 2, 3]);
+const DONE = new Set([0, 1, 2, 3, 4]);
 export const stage = (n) => (DONE.has(n) ? {} : { todo: `阶段 ${n} 完成后转正` });
 
 export const buildLog = () =>
