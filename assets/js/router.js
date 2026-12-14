@@ -111,6 +111,12 @@ window.App = {
             <div class="skeleton__head"><div class="sk skeleton__title"></div></div>
             <div class="sk skeleton__line skeleton__line--short"></div>
             <div class="sk skeleton__search"></div>
+            <div class="skeleton__chips">
+                <div class="sk skeleton__chip"></div>
+                <div class="sk skeleton__chip"></div>
+                <div class="sk skeleton__chip"></div>
+                <div class="sk skeleton__chip"></div>
+            </div>
             <div class="skeleton__gallery">
                 <div class="sk skeleton__gcard"></div>
                 <div class="sk skeleton__gcard"></div>

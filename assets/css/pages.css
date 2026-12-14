@@ -422,7 +422,7 @@ html.dark .page-cover img { filter: brightness(.82); }
    列表页：搜索框
    ============================================================ */
 .search-bar {
-    padding: 1.5rem 0 2.5rem;
+    padding: 1.5rem 0 1rem;
     max-width: 640px;
 }
 
@@ -470,7 +470,39 @@ html.dark .page-cover img { filter: brightness(.82); }
 }
 .search-bar__clear.show { opacity: 1; visibility: visible; }
 
-.search-empty { color: var(--text-2); text-align: center; font-size: .9rem; padding: .4rem 0; }
+.search-empty { color: var(--text-2); text-align: center; font-size: .9rem; padding: .4rem 0 1.5rem; }
+
+/* 标签筛选：胶囊形，选中时黑底白字；圆点颜色同标签 */
+.tag-filter { display: flex; flex-wrap: wrap; gap: .45rem; padding-bottom: 2rem; }
+.tag-filter__chip {
+    --dot: var(--tag-gray);
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    height: 30px;
+    padding: 0 .85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    background: var(--card);
+    color: var(--text-2);
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.tag-filter__chip:hover { background: var(--card-2); color: var(--text); }
+.tag-filter__chip.is-active { background: var(--text); border-color: var(--text); color: var(--bg); }
+.tag-filter__chip[data-color="brown"] { --dot: var(--tag-brown); }
+.tag-filter__chip[data-color="orange"] { --dot: var(--tag-orange); }
+.tag-filter__chip[data-color="yellow"] { --dot: var(--tag-yellow); }
+.tag-filter__chip[data-color="green"] { --dot: var(--tag-green); }
+.tag-filter__chip[data-color="blue"] { --dot: var(--tag-blue); }
+.tag-filter__chip[data-color="purple"] { --dot: var(--tag-purple); }
+.tag-filter__chip[data-color="pink"] { --dot: var(--tag-pink); }
+.tag-filter__chip[data-color="red"] { --dot: var(--tag-red); }
+.tag-filter__dot { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--dot) 70%, var(--text)); }
+.tag-filter__count { font-size: .75rem; opacity: .6; font-variant-numeric: tabular-nums; }
 
 /* ============================================================
    详情页（single）

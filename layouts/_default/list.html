@@ -1,8 +1,12 @@
 {{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{/* 所有标签，按首次出现的顺序去重 */}}
+{{ $tags := slice }}
+{{ range $posts }}{{ range .Params.tags }}{{ if not (in $tags .) }}{{ $tags = $tags | append . }}{{ end }}{{ end }}{{ end }}
 <div class="list-page">
   <header class="page-head section-wrap reveal">
     <h1 class="page-title"><span class="title-icon" aria-hidden="true">📚</span>文章</h1>
-    <p class="page-subtitle">共 {{ len (where site.RegularPages "Section" "posts") }} 篇，按时间倒序。支持 Ctrl+K / 输入即搜。</p>
+    <p class="page-subtitle">共 {{ len $posts }} 篇，按时间倒序。按 / 快速搜索，点标签筛选。</p>
   </header>
 
   <div class="search-bar section-wrap reveal">
@@ -14,12 +18,22 @@
       <input id="searchInput" class="search-bar__input" type="search" placeholder="搜索标题、标签或正文…" autocomplete="off">
       <button id="searchClear" class="search-bar__clear" type="button" aria-label="清空搜索">✕</button>
     </label>
-    <p id="searchEmpty" class="search-empty" hidden></p>
   </div>
+
+  {{/* 标签筛选（参考 super.so 模板库的分类标签）：与搜索同时生效，选中的标签写进地址栏 ?tag= */}}
+  <div id="tagFilter" class="tag-filter section-wrap reveal" role="group" aria-label="按标签筛选">
+    <button class="tag-filter__chip is-active" type="button" data-tag="" aria-pressed="true">全部<span class="tag-filter__count">{{ len $posts }}</span></button>
+    {{ range $tags }}
+    {{ $tag := . }}
+    {{ $n := 0 }}
+    {{ range $posts }}{{ with .Params.tags }}{{ if in . $tag }}{{ $n = add $n 1 }}{{ end }}{{ end }}{{ end }}
+    <button class="tag-filter__chip" type="button" data-tag="{{ $tag }}" data-color="{{ partial "tag-color.html" $tag }}" aria-pressed="false"><span class="tag-filter__dot" aria-hidden="true"></span>{{ $tag }}<span class="tag-filter__count">{{ $n }}</span></button>
+    {{ end }}
+  </div>
+  <p id="searchEmpty" class="search-empty section-wrap" aria-live="polite" hidden></p>
 
   <div id="postsGrid" class="posts-grid section-wrap">
     {{ $page := . }}
-    {{ $posts := where site.RegularPages "Section" "posts" }}
     {{ range $i, $p := $posts }}
       {{ partial "post-card.html" (dict "Post" $p "Index" $i "Page" $page "Heading" "h2") }}
     {{ end }}

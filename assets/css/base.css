@@ -220,6 +220,8 @@ html.dark .sk::after {
 .skeleton__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .skeleton__tile { height: 58px; border-radius: var(--radius-card); }
 .skeleton__cta { height: 220px; border-radius: var(--radius-lg); }
+.skeleton__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.skeleton__chip { height: 30px; width: 84px; border-radius: var(--radius-pill); }
 .skeleton__cover + .skeleton__head { margin-top: 24px; }
 .skeleton__section { margin-top: 48px; }
 .skeleton__section-title { height: 22px; width: 34%; margin-bottom: 20px; }
