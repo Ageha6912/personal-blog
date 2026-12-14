@@ -8,12 +8,13 @@
   <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
 {{ end -}}
 {{/* 地址栏颜色：浅色、深色各一个。用户手动选过主题时，由下方脚本和 common.js 改成当前主题色 */}}
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
 
 {{/* CSS 全部走 Hugo 资产管线：合并 → 压缩 → 指纹（自动缓存失效）。
      relativeURLs=true 时资源链接自动变为页内相对路径，file:// 双击也可用。 */}}
 {{ $css := slice
+    (resources.Get "css/fonts.css")
     (resources.Get "css/base.css")
     (resources.Get "css/pages.css")
     (resources.Get "css/syntax.css")
@@ -35,9 +36,13 @@
     if (dark) document.documentElement.classList.add('dark');
     if (stored) {
         var metas = document.querySelectorAll('meta[name="theme-color"]');
-        for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', dark ? '#191919' : '#ffffff');
+        for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', dark ? '#191919' : '#fdfdfc');
     }
 })();
 </script>
+
+{{/* 预加载最常用的两个字重，减少首屏字体闪动 */}}
+<link rel="preload" href="{{ $up }}fonts/inter-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ $up }}fonts/inter-latin-600.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="icon" href="{{ $up }}guitar.png">

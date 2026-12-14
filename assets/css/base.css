@@ -4,19 +4,19 @@
 
 /* ---- 主题变量：中性色系（默认浅色） ---- */
 :root {
-    --bg: #ffffff;
+    --bg: #fdfdfc;      /* 暖白底 */
     --surface: #ffffff;
     --card: #ffffff;
-    --card-2: #f7f7f7;
+    --card-2: #f4f4f2;  /* 悬停底色 */
     --card-bg: #ffffff;
-    --text: #191919;
+    --text: #37352f;    /* Notion 正文色 */
     --text-2: #787774;
     --text-3: #9b9a97;
     --text-secondary: #9b9a97;
     --accent: #37352f;
     --accent-2: #6b6a67;
     --accent-light: #f1f1ef;
-    --border: #e5e7eb;
+    --border: #e9e9e7;
     --border-strong: #c9c9c7;
     --glow-1: rgba(55, 53, 47, 0.08);
     --glow-2: rgba(55, 53, 47, 0.05);
@@ -25,11 +25,13 @@
     --shadow-md: 0 1px 3px rgba(15, 15, 15, 0.06);
     --shadow-lg: 0 6px 20px rgba(15, 15, 15, 0.07);
     --radius: 6px;      /* 卡片、输入框、代码块 */
-    --radius-sm: 4px;   /* 按钮、标签、导航链接 */
+    --radius-sm: 4px;   /* 标签、导航链接 */
+    --radius-pill: 999px; /* 按钮（胶囊形） */
+    --layout-width: 900px; /* 版心 */
     --max-width: 760px;
     --content-width: 720px;
     --transition: 0.2s ease;
-    --code-bg: #f7f7f7;
+    --code-bg: #f7f6f3;
     /* 强调色（Notion 蓝）：只用于链接、焦点框、目录当前项 */
     --link: #2383e2;
     --link-ring: rgba(35, 131, 226, 0.2);
@@ -94,7 +96,7 @@ html.dark {
 html { scroll-behavior: smooth; }
 
 body {
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    font-family: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
         "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
     background: var(--bg);
     color: var(--text);
@@ -209,6 +211,8 @@ html.dark .sk::after {
 .skeleton__tag { height: 24px; width: 72px; border-radius: var(--radius-sm); }
 .skeleton__search { height: 44px; border-radius: var(--radius); margin-bottom: 20px; }
 .skeleton__btns { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.skeleton__btn { height: 36px; width: 104px; border-radius: var(--radius-pill); }
+.skeleton__btn--sm { width: 88px; }
 .skeleton__linkcard { height: 84px; border-radius: var(--radius); }
 /* 卡片类占位与真实卡片一致，同为 6px */
 .skeleton__card, .skeleton__hcard, .skeleton__grid .sk { border-radius: var(--radius); }

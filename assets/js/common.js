@@ -23,7 +23,7 @@ function syncThemeUI(theme) {
     if (themeToggle) themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
     /* 浅色、深色两个 theme-color 都改成当前主题色，手动切换后地址栏颜色也跟着变 */
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
-        m.setAttribute('content', theme === 'dark' ? '#191919' : '#ffffff');
+        m.setAttribute('content', theme === 'dark' ? '#191919' : '#fdfdfc');
     });
 }
 

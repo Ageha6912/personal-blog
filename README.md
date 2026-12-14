@@ -24,7 +24,7 @@ npm test      # 构建到 .test-build/ 并运行页面检查
 | `hugo.toml` | 站点信息：作者、邮箱、GitHub、简介等 |
 | `assets/css/`、`assets/js/` | 样式与脚本，由 Hugo 合并、压缩、加指纹 |
 | `layouts/` | 页面模板 |
-| `static/` | 原样复制的静态文件（头像、图标、致谢页图片） |
+| `static/` | 原样复制的静态文件（头像、图标、致谢页图片、Inter 字体） |
 | `test/` | `node:test` 页面检查 |
 
 ## 写文章
